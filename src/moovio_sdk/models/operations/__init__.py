@@ -138,10 +138,6 @@ if TYPE_CHECKING:
         CreatePaymentLinkResponse,
         CreatePaymentLinkResponseTypedDict,
     )
-    from .createpaymenttoken import (
-        CreatePaymentTokenResponse,
-        CreatePaymentTokenResponseTypedDict,
-    )
     from .createproduct import (
         CreateProductRequest,
         CreateProductRequestTypedDict,
@@ -1327,8 +1323,6 @@ __all__ = [
     "CreatePaymentLinkRequestTypedDict",
     "CreatePaymentLinkResponse",
     "CreatePaymentLinkResponseTypedDict",
-    "CreatePaymentTokenResponse",
-    "CreatePaymentTokenResponseTypedDict",
     "CreateProductRequest",
     "CreateProductRequestTypedDict",
     "CreateProductResponse",
@@ -2161,8 +2155,6 @@ _dynamic_imports: dict[str, str] = {
     "CreatePaymentLinkRequestTypedDict": ".createpaymentlink",
     "CreatePaymentLinkResponse": ".createpaymentlink",
     "CreatePaymentLinkResponseTypedDict": ".createpaymentlink",
-    "CreatePaymentTokenResponse": ".createpaymenttoken",
-    "CreatePaymentTokenResponseTypedDict": ".createpaymenttoken",
     "CreateProductRequest": ".createproduct",
     "CreateProductRequestTypedDict": ".createproduct",
     "CreateProductResponse": ".createproduct",

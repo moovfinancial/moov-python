@@ -1,4 +1,4 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.814.2
 sources:
     dev:
         sourceNamespace: python-dev
@@ -8,42 +8,41 @@ sources:
             - latest
             - dev
     latest:
-        sourceNamespace: latest
-        sourceRevisionDigest: sha256:7bd50948e673c520ebde8cfd3e6e0fcaf8597dc307b1adb78d9939df55023bd7
-        sourceBlobDigest: sha256:c3453e7a5da153a4c0f7041e441b3de5bc4ad3d9cbfa078445e16f0e4b86dd70
+        sourceNamespace: python-v2027.01.00
+        sourceRevisionDigest: sha256:6e309525aebadbb7ed0f3dbe7b6382f657ca0723a19993eea0ad33ac3e026524
+        sourceBlobDigest: sha256:c9f77c6c40fc8dcae45bd4ea75f9deb1379abf0c347f3f3ea6590e9c05877f4c
         tags:
             - latest
-            - speakeasy-sdk-regen-1771028367
-            - latest
+            - v2027.01.00
 targets:
     latest:
-        source: dev
-        sourceNamespace: python-dev
-        sourceRevisionDigest: sha256:77950dd51767d428c34b1956914e92a70045ed15938ce657dbced58eedc69d5e
-        sourceBlobDigest: sha256:d0b870a6c52d230a639d38ae6deb8d22ff027399dc04d0bd1ef702716aee5aa0
-        codeSamplesNamespace: dev-python-code-samples
-        codeSamplesRevisionDigest: sha256:fc58d7aa9bbf5c93e5f6d956a2feb24b75e903ed7baed4f55cde84df93ccd59a
+        source: latest
+        sourceNamespace: python-v2027.01.00
+        sourceRevisionDigest: sha256:6e309525aebadbb7ed0f3dbe7b6382f657ca0723a19993eea0ad33ac3e026524
+        sourceBlobDigest: sha256:c9f77c6c40fc8dcae45bd4ea75f9deb1379abf0c347f3f3ea6590e9c05877f4c
+        codeSamplesNamespace: v2027.01.00-python-code-samples
+        codeSamplesRevisionDigest: sha256:6357e64280ab73764bf42b35751b35e31e90ff9e9cbbbb04bad1b1531e8284b5
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
     sources:
-        dev:
+        latest:
             inputs:
-                - location: registry.speakeasyapi.dev/moov/moov/api-dev
+                - location: registry.speakeasyapi.dev/moov/moov/api-v2027.01.00
             overlays:
                 - location: .speakeasy/speakeasy-modifications-overlay.yaml
             registry:
-                location: registry.speakeasyapi.dev/moov/moov/python-dev
+                location: registry.speakeasyapi.dev/moov/moov/python-v2027.01.00
     targets:
         latest:
             target: python
-            source: dev
+            source: latest
             publish:
                 pypi:
                     token: $pypi_token
             codeSamples:
                 registry:
-                    location: registry.speakeasyapi.dev/moov/moov/dev-python-code-samples
+                    location: registry.speakeasyapi.dev/moov/moov/v2027.01.00-python-code-samples
                 labelOverride:
                     fixedValue: Python (SDK)
                 blocking: false
