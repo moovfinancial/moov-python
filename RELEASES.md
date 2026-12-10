@@ -1817,3 +1817,13 @@ Based on:
 - [python v26.10.0-dev.11] .
 ### Releases
 - [PyPI v26.10.0-dev.11] https://pypi.org/project/moovio_sdk/26.10.0-dev.11 - .
+
+## 2026-12-10 15:57:42
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v26.10.0] .
+### Releases
+- [PyPI v26.10.0] https://pypi.org/project/moovio_sdk/26.10.0 - .

@@ -3,12 +3,10 @@
 import importlib.metadata
 
 __title__: str = "moovio_sdk"
-__version__: str = "26.10.0-dev.11"
+__version__: str = "26.10.0"
 __openapi_doc_version__: str = "v2026.10.00"
-__gen_version__: str = "2.968.1"
-__user_agent__: str = (
-    "speakeasy-sdk/python 26.10.0-dev.11 2.968.1 v2026.10.00 moovio_sdk"
-)
+__gen_version__: str = "2.970.2"
+__user_agent__: str = "speakeasy-sdk/python 26.10.0 2.970.2 v2026.10.00 moovio_sdk"
 
 try:
     if __package__ is not None:

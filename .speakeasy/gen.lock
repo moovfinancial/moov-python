@@ -3,17 +3,17 @@ id: d059afa4-1f18-44f7-bd12-4e2a2a82c9fb
 management:
   docChecksum: 2f70b36300659ee03aa3cc424c55b733
   docVersion: v2026.10.00
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 26.10.0-dev.11
-  configChecksum: 5270b5fc55e03513afe46e607b21eb2d
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 26.10.0
+  configChecksum: 1f1d375ff7a8ff23df364d22d9cf70c2
   repoURL: https://github.com/moovfinancial/moov-python.git
   installationURL: https://github.com/moovfinancial/moov-python.git
   published: true
 persistentEdits:
-  generation_id: 15e6dbfd-ce05-40ac-b6be-70f8be3b822b
-  pristine_commit_hash: c37fbcaceea185079830c86b3a1ae1525478b82f
-  pristine_tree_hash: 21a2187cde020e3e99001be1f1e7fd4be176c500
+  generation_id: fdf61c7e-2429-4ab0-9cd1-d837f86337a4
+  pristine_commit_hash: d78d13d9270513a8833c2553d08ccdb8d3553fed
+  pristine_tree_hash: cc467727a0cfa9f7bf182f292f7ed63db1e4c754
 features:
   python:
     acceptHeaders: 3.0.0
@@ -5463,8 +5463,8 @@ trackedFiles:
     pristine_git_object: 68b6361e4a22b7fd00d6f5a72e25278ebf35ba6d
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:8e0595f26e27c78c0fd581cbe4d6bb34e778b88e
-    pristine_git_object: ac660751aeaf77cf676a6550999db24c7fe8a87b
+    last_write_checksum: sha1:71f36fae2ad18669634966bf05e8d625416bce50
+    pristine_git_object: 3feeb78e56855ad069dd8570d24add241203607c
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:bbaa58b6cb731743837d56d3aab4af7de8f015e2
@@ -5495,8 +5495,8 @@ trackedFiles:
     pristine_git_object: 076df3d6ae03d62035a26c8ac4f1cfb3ddd1bc74
   src/moovio_sdk/_version.py:
     id: d3cd5fbf2a6a
-    last_write_checksum: sha1:a70833c3a6c7815dcc49293f2e6e3c034517184e
-    pristine_git_object: dd9e4329acbe3f7cadd93f73d4f72aa1fcc4d2ff
+    last_write_checksum: sha1:9b9edbcfcc0845dcd7d9631cbbb15db3a20aaba4
+    pristine_git_object: 4215ad9f4331729e85677ddaeac115fc9559c9af
   src/moovio_sdk/account_terminal_applications.py:
     id: dd1e96750f65
     last_write_checksum: sha1:c1d6f7135eda3b166bafa5754614318f905dd5ef
@@ -12988,7 +12988,6 @@ examples:
           application/json: [{"eventID": "ns2eh7abvvjv3llz7dwklgo7tu_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "pending"}}, "occurredOn": "2026-08-25T14:00:00Z"}, {"eventID": "lgplcwrtejix5bfoxym5sbn4uy_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:01Z"}, {"eventID": "2eujpmsezbo2dfqsauwm6vsjqe_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:02Z"}, {"eventID": "2bt3eg7khziuvkwvrpfgbr6bmm_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "initiated"}}, "occurredOn": "2026-08-25T14:00:03Z"}, {"eventID": "2cefzpmzqzp2blzqdpjbk2p3ou_xfevt", "eventType": "ach-credit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achCredit": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:04Z"}, {"eventID": "uww2s3fd3vnvtcbd4wyh7vxpou_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "completed"}}, "occurredOn": "2026-08-25T14:00:05Z"}, {"eventID": "2hlvny5xbvoddagp27onxermj4_xfevt", "eventType": "ach-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"achDebit": {"status": "returned"}}, "occurredOn": "2026-08-25T14:05:00Z"}, {"eventID": "rolfxjseibjolp5gqenmpx3a4a_xfevt", "eventType": "wallet-debit", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"walletDebit": {"accountID": "7e4b26c2-b399-49ef-8390-50e1ea44d550", "walletID": "4a1e1e9b-e711-42cb-9558-dad3e40d9e3c", "transactionID": "fffee6fa-7359-4a96-9c95-f09df39f139d", "transactionType": "ach-reversal"}}, "occurredOn": "2026-08-25T14:05:01Z"}, {"eventID": "rkirb4ummrokbnhrknhh7srx6q_xfevt", "eventType": "transfer", "amount": {"currency": "USD", "valueDecimal": "100.00"}, "details": {"transfer": {"status": "reversed"}}, "occurredOn": "2026-08-25T14:05:02Z"}]
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Python SDK Changes:\n* `moov.invoices.update_invoice()`:  `request.status` **Changed** (Breaking ⚠️)\n* `moov.transfers.list_transfer_events()`: **Added**\n* `moov.invoices.get_invoice()`:  `response.status[200].content[application/pdf` **Added**\n* `moov.statements.list()`:  `response.[].ach_fees.bank_account_risk_verification` **Added**\n* `moov.statements.get()`:  `response.ach_fees.bank_account_risk_verification` **Added**\n* `moov.transfers.create()`: \n  *  `request.options.card_payment` **Changed**\n  *  `response` **Changed**\n  *  `error` **Changed**\n* `moov.transfers.list()`:  `response.[]` **Changed**\n* `moov.transfers.batch_get_transfers()`:  `response.Map<Transfer>` **Changed**\n* `moov.transfers.get()`:  `response` **Changed**\n* `moov.transfers.update()`:  `response` **Changed**\n* `moov.transfers.create_reversal()`:  `request.amount` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .vscode/settings.json
