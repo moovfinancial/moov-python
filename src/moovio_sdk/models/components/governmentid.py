@@ -15,14 +15,22 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class SsnTypedDict(TypedDict):
+    r"""Social security number."""
+
     full: NotRequired[str]
+    r"""Full social security number."""
     last_four: NotRequired[str]
+    r"""Last four digits of social security number."""
 
 
 class Ssn(BaseModel):
+    r"""Social security number."""
+
     full: Optional[str] = None
+    r"""Full social security number."""
 
     last_four: Annotated[Optional[str], pydantic.Field(alias="lastFour")] = None
+    r"""Last four digits of social security number."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -49,14 +57,22 @@ class Ssn(BaseModel):
 
 
 class ItinTypedDict(TypedDict):
+    r"""Individual taxpayer identification number."""
+
     full: NotRequired[str]
+    r"""Full individual taxpayer identification number."""
     last_four: NotRequired[str]
+    r"""Last four digits of individual taxpayer identification number."""
 
 
 class Itin(BaseModel):
+    r"""Individual taxpayer identification number."""
+
     full: Optional[str] = None
+    r"""Full individual taxpayer identification number."""
 
     last_four: Annotated[Optional[str], pydantic.Field(alias="lastFour")] = None
+    r"""Last four digits of individual taxpayer identification number."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -84,13 +100,17 @@ class Itin(BaseModel):
 
 class GovernmentIDTypedDict(TypedDict):
     ssn: NotRequired[SsnTypedDict]
+    r"""Social security number."""
     itin: NotRequired[ItinTypedDict]
+    r"""Individual taxpayer identification number."""
 
 
 class GovernmentID(BaseModel):
     ssn: Optional[Ssn] = None
+    r"""Social security number."""
 
     itin: Optional[Itin] = None
+    r"""Individual taxpayer identification number."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

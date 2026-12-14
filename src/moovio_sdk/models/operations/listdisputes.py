@@ -31,9 +31,9 @@ class ListDisputesRequestTypedDict(TypedDict):
     end_date_time: NotRequired[datetime]
     r"""Optional date-time parameter to filter all disputes created on and before the provided date and time."""
     respond_start_date_time: NotRequired[datetime]
-    r"""Optional date-time which exclusively filters all disputes with respond by before this date-time."""
+    r"""Optional date-time which filters all disputes with respond by at or after this date-time."""
     respond_end_date_time: NotRequired[datetime]
-    r"""Optional date-time which exclusively filters all disputes with respond by before this date-time."""
+    r"""Optional date-time which filters all disputes with respond by before this date-time."""
     status: NotRequired[components_disputestatus.DisputeStatus]
     r"""Optional dispute status by which to filter the disputes."""
     merchant_account_id: NotRequired[str]
@@ -84,14 +84,14 @@ class ListDisputesRequest(BaseModel):
         pydantic.Field(alias="respondStartDateTime"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Optional date-time which exclusively filters all disputes with respond by before this date-time."""
+    r"""Optional date-time which filters all disputes with respond by at or after this date-time."""
 
     respond_end_date_time: Annotated[
         Optional[datetime],
         pydantic.Field(alias="respondEndDateTime"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Optional date-time which exclusively filters all disputes with respond by before this date-time."""
+    r"""Optional date-time which filters all disputes with respond by before this date-time."""
 
     status: Annotated[
         Optional[components_disputestatus.DisputeStatus],
