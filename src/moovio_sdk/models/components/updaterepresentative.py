@@ -147,14 +147,22 @@ class UpdateRepresentativeBirthDate(BaseModel):
 
 
 class UpdateRepresentativeSsnTypedDict(TypedDict):
+    r"""Social security number."""
+
     full: NotRequired[str]
+    r"""Full social security number."""
     last_four: NotRequired[str]
+    r"""Last four digits of social security number."""
 
 
 class UpdateRepresentativeSsn(BaseModel):
+    r"""Social security number."""
+
     full: Optional[str] = None
+    r"""Full social security number."""
 
     last_four: Annotated[Optional[str], pydantic.Field(alias="lastFour")] = None
+    r"""Last four digits of social security number."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -181,14 +189,22 @@ class UpdateRepresentativeSsn(BaseModel):
 
 
 class UpdateRepresentativeItinTypedDict(TypedDict):
+    r"""Individual taxpayer identification number."""
+
     full: NotRequired[str]
+    r"""Full individual taxpayer identification number."""
     last_four: NotRequired[str]
+    r"""Last four digits of individual taxpayer identification number."""
 
 
 class UpdateRepresentativeItin(BaseModel):
+    r"""Individual taxpayer identification number."""
+
     full: Optional[str] = None
+    r"""Full individual taxpayer identification number."""
 
     last_four: Annotated[Optional[str], pydantic.Field(alias="lastFour")] = None
+    r"""Last four digits of individual taxpayer identification number."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -216,13 +232,17 @@ class UpdateRepresentativeItin(BaseModel):
 
 class UpdateRepresentativeGovernmentIDTypedDict(TypedDict):
     ssn: NotRequired[UpdateRepresentativeSsnTypedDict]
+    r"""Social security number."""
     itin: NotRequired[UpdateRepresentativeItinTypedDict]
+    r"""Individual taxpayer identification number."""
 
 
 class UpdateRepresentativeGovernmentID(BaseModel):
     ssn: Optional[UpdateRepresentativeSsn] = None
+    r"""Social security number."""
 
     itin: Optional[UpdateRepresentativeItin] = None
+    r"""Individual taxpayer identification number."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

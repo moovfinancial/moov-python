@@ -76,10 +76,12 @@ class TransferData(BaseModel):
     refunded_amount: Annotated[
         Optional[components_amount.Amount], pydantic.Field(alias="refundedAmount")
     ] = None
+    r"""Total amount of refunds initiated against the transfer."""
     refunds: Optional[List[components_cardacquiringrefund.CardAcquiringRefund]] = None
     disputed_amount: Annotated[
         Optional[components_amount.Amount], pydantic.Field(alias="disputedAmount")
     ] = None
+    r"""Total amount of disputes initiated against the transfer."""
     disputes: Optional[List[components_cardacquiringdispute.CardAcquiringDispute]] = (
         None
     )

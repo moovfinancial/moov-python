@@ -27,6 +27,10 @@ class BusinessProfileTypedDict(TypedDict):
     legal_business_name: str
     r"""The legal name under which the entity is registered."""
     owners_provided: bool
+    r"""Whether individuals who own 25% or more of the business have been identified within representatives.
+
+    Once all representatives have been added, update `profile.business.ownersProvided` with the [update an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
+    """
     doing_business_as: NotRequired[str]
     r"""A registered trade name under which the business operates, if different from its legal name."""
     business_type: NotRequired[BusinessType]
@@ -39,6 +43,7 @@ class BusinessProfileTypedDict(TypedDict):
     tax_id_provided: NotRequired[bool]
     r"""Indicates whether a tax ID has been provided for this business."""
     representatives: NotRequired[List[RepresentativeTypedDict]]
+    r"""Add representatives with the [add a representative endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/)."""
     industry_codes: NotRequired[IndustryCodesTypedDict]
     industry: NotRequired[str]
     r"""Classification identifier for the industry. Use the [GET industries](https://docs.moov.io/api/enrichment/form-shortening/industries/get/) endpoint to retrieve an array of valid industry details for a merchant, inducing all industry field values."""
@@ -53,6 +58,10 @@ class BusinessProfile(BaseModel):
     r"""The legal name under which the entity is registered."""
 
     owners_provided: Annotated[bool, pydantic.Field(alias="ownersProvided")]
+    r"""Whether individuals who own 25% or more of the business have been identified within representatives.
+
+    Once all representatives have been added, update `profile.business.ownersProvided` with the [update an account endpoint](https://docs.moov.io/api/moov-accounts/accounts/patch/).
+    """
 
     doing_business_as: Annotated[
         Optional[str], pydantic.Field(alias="doingBusinessAs")
@@ -80,6 +89,7 @@ class BusinessProfile(BaseModel):
     r"""Indicates whether a tax ID has been provided for this business."""
 
     representatives: Optional[List[Representative]] = None
+    r"""Add representatives with the [add a representative endpoint](https://docs.moov.io/api/moov-accounts/representatives/create/)."""
 
     industry_codes: Annotated[
         Optional[IndustryCodes], pydantic.Field(alias="industryCodes")

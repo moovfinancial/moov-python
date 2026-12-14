@@ -34,6 +34,7 @@ class PatchBusinessTypedDict(TypedDict):
     tax_id: NotRequired[TaxIDUpdateTypedDict]
     r"""An EIN (employer identification number) for the business. For sole proprietors, an SSN can be used as the EIN."""
     owners_provided: NotRequired[bool]
+    r"""Whether individuals who own 25% or more of the business have been identified within representatives."""
     industry_codes: NotRequired[IndustryCodesTypedDict]
     industry: NotRequired[str]
     r"""Classification identifier for the industry. Use the [GET industries](https://docs.moov.io/api/enrichment/form-shortening/industries/get/) endpoint to retrieve an array of valid industry details for a merchant, inducing all industry field values."""
@@ -71,6 +72,7 @@ class PatchBusiness(BaseModel):
     owners_provided: Annotated[
         Optional[bool], pydantic.Field(alias="ownersProvided")
     ] = None
+    r"""Whether individuals who own 25% or more of the business have been identified within representatives."""
 
     industry_codes: Annotated[
         Optional[IndustryCodes], pydantic.Field(alias="industryCodes")

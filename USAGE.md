@@ -24,7 +24,7 @@ with Moov(
             "accepted_date": parse_datetime("2026-07-27T08:57:17.388Z"),
             "accepted_ip": "2001:db8::1",
             "accepted_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36",
-            "accepted_domain": "https://rundown-depot.org/",
+            "accepted_domain": "https://example.com",
         },
     }, customer_support={
         "phone": {
@@ -48,8 +48,8 @@ with Moov(
             "company_name": "WholeBodyFitness",
         },
     }, capabilities=[
-        components.CapabilityID.ISSUING_CARDHOLDER,
-        components.CapabilityID.PRODUCTION_APP,
+        components.CapabilityID.TRANSFERS,
+        components.CapabilityID.CARD_ISSUING,
     ], mode=components.Mode.PRODUCTION)
 
     # Handle response
@@ -87,7 +87,7 @@ async def main():
                 "accepted_date": parse_datetime("2026-07-27T08:57:17.388Z"),
                 "accepted_ip": "2001:db8::1",
                 "accepted_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36",
-                "accepted_domain": "https://rundown-depot.org/",
+                "accepted_domain": "https://example.com",
             },
         }, customer_support={
             "phone": {
@@ -111,7 +111,7 @@ async def main():
                 "company_name": "WholeBodyFitness",
             },
         }, capabilities=[
-            components.CapabilityID.WALLET,
+            components.CapabilityID.SEND_FUNDS,
             components.CapabilityID.PRODUCTION_APP,
         ], mode=components.Mode.PRODUCTION)
 
