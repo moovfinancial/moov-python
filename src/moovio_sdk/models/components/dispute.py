@@ -36,6 +36,7 @@ class DisputeTypedDict(TypedDict):
     """
     transfer: DisputeTransferDetailsTypedDict
     respond_by: datetime
+    r"""The deadline to respond to the dispute by accepting it or submitting evidence."""
     status: DisputeStatus
     r"""The status of a particular dispute.
 
@@ -67,6 +68,7 @@ class Dispute(BaseModel):
     transfer: DisputeTransferDetails
 
     respond_by: Annotated[datetime, pydantic.Field(alias="respondBy")]
+    r"""The deadline to respond to the dispute by accepting it or submitting evidence."""
 
     status: DisputeStatus
     r"""The status of a particular dispute.

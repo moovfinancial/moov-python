@@ -21,7 +21,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CreateRunTransferTypedDict(TypedDict):
-    r"""Defines the attributes of a transfer."""
+    r"""Details of the transfer to create when the occurrence runs."""
 
     amount: AmountTypedDict
     destination: SchedulePaymentMethodTypedDict
@@ -38,7 +38,7 @@ class CreateRunTransferTypedDict(TypedDict):
 
 
 class CreateRunTransfer(BaseModel):
-    r"""Defines the attributes of a transfer."""
+    r"""Details of the transfer to create when the occurrence runs."""
 
     amount: Amount
 

@@ -23,7 +23,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CreateTransferSourceTypedDict(TypedDict):
-    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`."""
+    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later)."""
 
     transfer_id: NotRequired[str]
     r"""A `transferID` is used to create a [transfer group](https://docs.moov.io/guides/money-movement/transfer-groups/),
@@ -31,12 +31,13 @@ class CreateTransferSourceTypedDict(TypedDict):
     """
     payment_method_id: NotRequired[str]
     payment_token: NotRequired[str]
+    r"""A single-use token that can be used to fund a transfer instead of a saved payment method."""
     card_details: NotRequired[CreateTransferSourceCardTypedDict]
     ach_details: NotRequired[CreateTransferSourceACHTypedDict]
 
 
 class CreateTransferSource(BaseModel):
-    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`."""
+    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later)."""
 
     transfer_id: Annotated[Optional[str], pydantic.Field(alias="transferID")] = None
     r"""A `transferID` is used to create a [transfer group](https://docs.moov.io/guides/money-movement/transfer-groups/),
@@ -48,6 +49,7 @@ class CreateTransferSource(BaseModel):
     ] = None
 
     payment_token: Annotated[Optional[str], pydantic.Field(alias="paymentToken")] = None
+    r"""A single-use token that can be used to fund a transfer instead of a saved payment method."""
 
     card_details: Annotated[
         Optional[CreateTransferSourceCard], pydantic.Field(alias="cardDetails")
