@@ -236,6 +236,12 @@ if TYPE_CHECKING:
         GetAccountCountriesResponse,
         GetAccountCountriesResponseTypedDict,
     )
+    from .getaccountnetworkids import (
+        GetAccountNetworkIDsRequest,
+        GetAccountNetworkIDsRequestTypedDict,
+        GetAccountNetworkIDsResponse,
+        GetAccountNetworkIDsResponseTypedDict,
+    )
     from .getaccountterminalapplication import (
         GetAccountTerminalApplicationRequest,
         GetAccountTerminalApplicationRequestTypedDict,
@@ -1161,6 +1167,10 @@ __all__ = [
     "GetAccountCountriesRequestTypedDict",
     "GetAccountCountriesResponse",
     "GetAccountCountriesResponseTypedDict",
+    "GetAccountNetworkIDsRequest",
+    "GetAccountNetworkIDsRequestTypedDict",
+    "GetAccountNetworkIDsResponse",
+    "GetAccountNetworkIDsResponseTypedDict",
     "GetAccountRequest",
     "GetAccountRequestTypedDict",
     "GetAccountResponse",
@@ -1845,6 +1855,10 @@ _dynamic_imports: dict[str, str] = {
     "GetAccountCountriesRequestTypedDict": ".getaccountcountries",
     "GetAccountCountriesResponse": ".getaccountcountries",
     "GetAccountCountriesResponseTypedDict": ".getaccountcountries",
+    "GetAccountNetworkIDsRequest": ".getaccountnetworkids",
+    "GetAccountNetworkIDsRequestTypedDict": ".getaccountnetworkids",
+    "GetAccountNetworkIDsResponse": ".getaccountnetworkids",
+    "GetAccountNetworkIDsResponseTypedDict": ".getaccountnetworkids",
     "GetAccountTerminalApplicationRequest": ".getaccountterminalapplication",
     "GetAccountTerminalApplicationRequestTypedDict": ".getaccountterminalapplication",
     "GetAccountTerminalApplicationResponse": ".getaccountterminalapplication",
