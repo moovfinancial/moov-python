@@ -57,9 +57,15 @@ class TransferDestinationTypedDict(TypedDict):
     card_details: NotRequired[CardTransactionDetailsTypedDict]
     r"""Card-specific details about the transaction."""
     rtp_details: NotRequired[RTPTransactionDetailsTypedDict]
-    r"""DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details about the transaction."""
+    r"""DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+
+    RTP specific details about the transaction.
+    """
     instant_bank_details: NotRequired[InstantBankTransactionDetailsTypedDict]
-    r"""Instant-bank specific details about the transaction."""
+    r"""Instant-bank specific details about the transaction.
+
+    WARNING: `instantBankDetails` is removed in all future API versions. Starting with API `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
+    """
 
 
 class TransferDestination(BaseModel):
@@ -104,13 +110,19 @@ class TransferDestination(BaseModel):
             alias="rtpDetails",
         ),
     ] = None
-    r"""DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details about the transaction."""
+    r"""DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+
+    RTP specific details about the transaction.
+    """
 
     instant_bank_details: Annotated[
         Optional[InstantBankTransactionDetails],
         pydantic.Field(alias="instantBankDetails"),
     ] = None
-    r"""Instant-bank specific details about the transaction."""
+    r"""Instant-bank specific details about the transaction.
+
+    WARNING: `instantBankDetails` is removed in all future API versions. Starting with API `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
+    """
 
     @field_serializer("payment_method_type")
     def serialize_payment_method_type(self, value):

@@ -15,6 +15,10 @@ class WalletAvailableBalanceTypedDict(TypedDict):
     In USD this is cents, for example, $12.04 is 1204 and $0.99 is 99.
     """
     value_decimal: str
+    r"""A decimal-formatted numerical string that represents up to 9 decimal place precision.
+
+    For example, $12.987654321 is '12.987654321'.
+    """
 
 
 class WalletAvailableBalance(BaseModel):
@@ -28,6 +32,10 @@ class WalletAvailableBalance(BaseModel):
     """
 
     value_decimal: Annotated[str, pydantic.Field(alias="valueDecimal")]
+    r"""A decimal-formatted numerical string that represents up to 9 decimal place precision.
+
+    For example, $12.987654321 is '12.987654321'.
+    """
 
 
 try:

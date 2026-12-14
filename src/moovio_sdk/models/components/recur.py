@@ -24,7 +24,7 @@ class RecurTypedDict(TypedDict):
     Generators available online at the following sites - https://freetools.textmagic.com/rrule-generator, https://jkbrzt.github.io/rrule/
     """
     run_transfer: CreateRunTransferTypedDict
-    r"""Defines the attributes of a transfer."""
+    r"""Details of the transfer to create when the occurrence runs."""
     indefinite: NotRequired[bool]
     r"""True if the RRule set runs indefinitely."""
     start: NotRequired[datetime]
@@ -39,7 +39,7 @@ class Recur(BaseModel):
     """
 
     run_transfer: Annotated[CreateRunTransfer, pydantic.Field(alias="runTransfer")]
-    r"""Defines the attributes of a transfer."""
+    r"""Details of the transfer to create when the occurrence runs."""
 
     indefinite: Optional[bool] = None
     r"""True if the RRule set runs indefinitely."""

@@ -9,9 +9,17 @@ class TerminalConfigurationTypedDict(TypedDict):
     r"""Describes a terminal configuration."""
 
     configuration: str
+    r"""An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+
+    The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
+    """
 
 
 class TerminalConfiguration(BaseModel):
     r"""Describes a terminal configuration."""
 
     configuration: str
+    r"""An opaque configuration value for the Moov Terminal SDK. Pass it to the SDK unmodified.
+
+    The value is sensitive and time-limited. Fetch it when needed rather than caching or logging it.
+    """

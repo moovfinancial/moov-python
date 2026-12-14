@@ -25,6 +25,7 @@ class ManualTermsOfServiceUpdateTypedDict(TypedDict):
     accepted_user_agent: NotRequired[str]
     r"""The user-agent of the user making the request."""
     accepted_domain: NotRequired[str]
+    r"""The URL of the website or app where the terms of service were accepted."""
 
 
 class ManualTermsOfServiceUpdate(BaseModel):
@@ -46,6 +47,7 @@ class ManualTermsOfServiceUpdate(BaseModel):
     accepted_domain: Annotated[
         Optional[str], pydantic.Field(alias="acceptedDomain")
     ] = None
+    r"""The URL of the website or app where the terms of service were accepted."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
