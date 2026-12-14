@@ -59,7 +59,10 @@ class TransferDestinationTypedDict(TypedDict):
     card_details: NotRequired[CardTransactionDetailsTypedDict]
     r"""Card-specific details about the transaction."""
     instant_bank_details: NotRequired[InstantBankTransactionDetailsTypedDict]
-    r"""Instant-bank specific details about the transaction."""
+    r"""Instant-bank specific details about the transaction.
+
+    WARNING: `instantBankDetails` is removed in all future API versions. Starting with API `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
+    """
 
 
 class TransferDestination(BaseModel):
@@ -106,7 +109,10 @@ class TransferDestination(BaseModel):
         Optional[InstantBankTransactionDetails],
         pydantic.Field(alias="instantBankDetails"),
     ] = None
-    r"""Instant-bank specific details about the transaction."""
+    r"""Instant-bank specific details about the transaction.
+
+    WARNING: `instantBankDetails` is removed in all future API versions. Starting with API `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
+    """
 
     @field_serializer("payment_method_type")
     def serialize_payment_method_type(self, value):
