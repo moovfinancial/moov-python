@@ -31,7 +31,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class CreateTransferTypedDict(TypedDict):
     source: CreateTransferSourceTypedDict
-    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`."""
+    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later)."""
     destination: CreateTransferDestinationTypedDict
     r"""The final stage of a transfer and the ultimate recipient of the funds."""
     amount: AmountTypedDict
@@ -53,7 +53,7 @@ class CreateTransferTypedDict(TypedDict):
 
 class CreateTransfer(BaseModel):
     source: CreateTransferSource
-    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`."""
+    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later)."""
 
     destination: CreateTransferDestination
     r"""The final stage of a transfer and the ultimate recipient of the funds."""

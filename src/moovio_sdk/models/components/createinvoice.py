@@ -33,6 +33,7 @@ class CreateInvoiceTypedDict(TypedDict):
     description: NotRequired[str]
     invoice_date: NotRequired[datetime]
     due_date: NotRequired[datetime]
+    r"""A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later."""
     payment: NotRequired[InvoicePaymentOptionsTypedDict]
     r"""Payment options for the invoice."""
     tax_amount: NotRequired[AmountDecimalTypedDict]
@@ -62,6 +63,7 @@ class CreateInvoice(BaseModel):
     )
 
     due_date: Annotated[Optional[datetime], pydantic.Field(alias="dueDate")] = None
+    r"""A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later."""
 
     payment: Optional[InvoicePaymentOptions] = None
     r"""Payment options for the invoice."""

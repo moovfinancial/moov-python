@@ -52,8 +52,8 @@ class Disputes(BaseSDK):
         :param count: Page size. When omitted, the server defaults to `200`.
         :param start_date_time: Optional date-time parameter to filter all disputes created on and after the provided date and time.
         :param end_date_time: Optional date-time parameter to filter all disputes created on and before the provided date and time.
-        :param respond_start_date_time: Optional date-time which exclusively filters all disputes with respond by before this date-time.
-        :param respond_end_date_time: Optional date-time which exclusively filters all disputes with respond by before this date-time.
+        :param respond_start_date_time: Optional date-time which filters all disputes with respond by at or after this date-time.
+        :param respond_end_date_time: Optional date-time which filters all disputes with respond by before this date-time.
         :param status: Optional dispute status by which to filter the disputes.
         :param merchant_account_id: Optional parameter to filter by merchant account ID.
         :param cardholder_account_id: Optional parameter to filter by cardholder account ID.
@@ -190,8 +190,8 @@ class Disputes(BaseSDK):
         :param count: Page size. When omitted, the server defaults to `200`.
         :param start_date_time: Optional date-time parameter to filter all disputes created on and after the provided date and time.
         :param end_date_time: Optional date-time parameter to filter all disputes created on and before the provided date and time.
-        :param respond_start_date_time: Optional date-time which exclusively filters all disputes with respond by before this date-time.
-        :param respond_end_date_time: Optional date-time which exclusively filters all disputes with respond by before this date-time.
+        :param respond_start_date_time: Optional date-time which filters all disputes with respond by at or after this date-time.
+        :param respond_end_date_time: Optional date-time which filters all disputes with respond by before this date-time.
         :param status: Optional dispute status by which to filter the disputes.
         :param merchant_account_id: Optional parameter to filter by merchant account ID.
         :param cardholder_account_id: Optional parameter to filter by cardholder account ID.

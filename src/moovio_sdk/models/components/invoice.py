@@ -59,6 +59,7 @@ class InvoiceTypedDict(TypedDict):
     r"""Payment made towards an invoice, will be either a transfer or an external payment."""
     invoice_date: NotRequired[datetime]
     due_date: NotRequired[datetime]
+    r"""A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later."""
     sent_on: NotRequired[datetime]
     paid_on: NotRequired[datetime]
     canceled_on: NotRequired[datetime]
@@ -133,6 +134,7 @@ class Invoice(BaseModel):
     )
 
     due_date: Annotated[Optional[datetime], pydantic.Field(alias="dueDate")] = None
+    r"""A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later."""
 
     sent_on: Annotated[Optional[datetime], pydantic.Field(alias="sentOn")] = None
 

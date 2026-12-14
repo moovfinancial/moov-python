@@ -56,7 +56,9 @@ class Error(BaseModel):
 
 class OccurrencesResponseTypedDict(TypedDict):
     run_on: datetime
+    r"""Timestamp the occurrence is scheduled to run its transfer after."""
     run_transfer: RunTransferTypedDict
+    r"""Details of the transfer to create when the occurrence runs."""
     schedule_id: NotRequired[str]
     occurrence_id: NotRequired[str]
     mode: NotRequired[Mode]
@@ -67,6 +69,7 @@ class OccurrencesResponseTypedDict(TypedDict):
     r"""True if the RRule set runs indefinitely."""
     canceled_on: NotRequired[datetime]
     ran_on: NotRequired[datetime]
+    r"""Timestamp when the occurrence ran. Present only after the occurrence has run."""
     ran_transfer_id: NotRequired[str]
     status: NotRequired[OccurrenceStatus]
     r"""Status of the completed occurrence."""
@@ -76,8 +79,10 @@ class OccurrencesResponseTypedDict(TypedDict):
 
 class OccurrencesResponse(BaseModel):
     run_on: Annotated[datetime, pydantic.Field(alias="runOn")]
+    r"""Timestamp the occurrence is scheduled to run its transfer after."""
 
     run_transfer: Annotated[RunTransfer, pydantic.Field(alias="runTransfer")]
+    r"""Details of the transfer to create when the occurrence runs."""
 
     schedule_id: Annotated[Optional[str], pydantic.Field(alias="scheduleID")] = None
 
@@ -97,6 +102,7 @@ class OccurrencesResponse(BaseModel):
     )
 
     ran_on: Annotated[Optional[datetime], pydantic.Field(alias="ranOn")] = None
+    r"""Timestamp when the occurrence ran. Present only after the occurrence has run."""
 
     ran_transfer_id: Annotated[Optional[str], pydantic.Field(alias="ranTransferID")] = (
         None

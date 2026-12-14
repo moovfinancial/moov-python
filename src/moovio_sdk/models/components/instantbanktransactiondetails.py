@@ -20,7 +20,10 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class InstantBankTransactionDetailsTypedDict(TypedDict):
-    r"""Instant-bank specific details about the transaction."""
+    r"""Instant-bank specific details about the transaction.
+
+    WARNING: `instantBankDetails` is removed in all future API versions. Starting with API `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
+    """
 
     network: InstantBankNetwork
     r"""The network that the transaction was processed on."""
@@ -38,7 +41,10 @@ class InstantBankTransactionDetailsTypedDict(TypedDict):
 
 
 class InstantBankTransactionDetails(BaseModel):
-    r"""Instant-bank specific details about the transaction."""
+    r"""Instant-bank specific details about the transaction.
+
+    WARNING: `instantBankDetails` is removed in all future API versions. Starting with API `v2026.10.00`, use `processingDetails.instantBankCredit` instead.
+    """
 
     network: InstantBankNetwork
     r"""The network that the transaction was processed on."""

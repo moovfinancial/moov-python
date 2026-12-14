@@ -60,8 +60,10 @@ class CreatedTransferTypedDict(TypedDict):
     group_id: NotRequired[str]
     cancellations: NotRequired[List[CancellationTypedDict]]
     refunded_amount: NotRequired[AmountTypedDict]
+    r"""Total amount of refunds initiated against the transfer."""
     refunds: NotRequired[List[CardAcquiringRefundTypedDict]]
     disputed_amount: NotRequired[AmountTypedDict]
+    r"""Total amount of disputes initiated against the transfer."""
     disputes: NotRequired[List[CardAcquiringDisputeTypedDict]]
     sweep_id: NotRequired[str]
     schedule_id: NotRequired[str]
@@ -142,12 +144,14 @@ class CreatedTransfer(BaseModel):
     refunded_amount: Annotated[
         Optional[Amount], pydantic.Field(alias="refundedAmount")
     ] = None
+    r"""Total amount of refunds initiated against the transfer."""
 
     refunds: Optional[List[CardAcquiringRefund]] = None
 
     disputed_amount: Annotated[
         Optional[Amount], pydantic.Field(alias="disputedAmount")
     ] = None
+    r"""Total amount of disputes initiated against the transfer."""
 
     disputes: Optional[List[CardAcquiringDispute]] = None
 
