@@ -22,7 +22,10 @@ from typing_extensions import Annotated, NotRequired, TypedDict, deprecated
     "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
 )
 class RTPTransactionDetailsTypedDict(TypedDict):
-    r"""DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details about the transaction."""
+    r"""DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+
+    RTP specific details about the transaction.
+    """
 
     status: NotRequired[RTPTransactionStatus]
     r"""Status of a transaction within the RTP lifecycle."""
@@ -40,7 +43,10 @@ class RTPTransactionDetailsTypedDict(TypedDict):
     "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
 )
 class RTPTransactionDetails(BaseModel):
-    r"""DEPRECATED: use `InstantBankTransactionDetails` instead (v2026.04.00 or later). RTP specific details about the transaction."""
+    r"""DEPRECATED: Update to API `v2026.10.00` and use `processingDetails.instantBankCredit` instead.
+
+    RTP specific details about the transaction.
+    """
 
     status: Optional[RTPTransactionStatus] = None
     r"""Status of a transaction within the RTP lifecycle."""

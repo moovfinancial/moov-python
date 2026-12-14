@@ -17,6 +17,7 @@ class ManualTermsOfServiceTypedDict(TypedDict):
     accepted_user_agent: str
     r"""The user-agent of the user making the request."""
     accepted_domain: str
+    r"""The URL of the website or app where the terms of service were accepted."""
 
 
 class ManualTermsOfService(BaseModel):
@@ -32,6 +33,7 @@ class ManualTermsOfService(BaseModel):
     r"""The user-agent of the user making the request."""
 
     accepted_domain: Annotated[str, pydantic.Field(alias="acceptedDomain")]
+    r"""The URL of the website or app where the terms of service were accepted."""
 
 
 try:
