@@ -28,7 +28,7 @@ class OccurrenceTypedDict(TypedDict):
     run_on: NotRequired[datetime]
     r"""Timestamp to run the transfer after. Value must be into the future."""
     run_transfer: NotRequired[CreateRunTransferTypedDict]
-    r"""Defines the attributes of a transfer."""
+    r"""Details of the transfer to create when the occurrence runs."""
 
 
 class Occurrence(BaseModel):
@@ -48,7 +48,7 @@ class Occurrence(BaseModel):
     run_transfer: Annotated[
         Optional[CreateRunTransfer], pydantic.Field(alias="runTransfer")
     ] = None
-    r"""Defines the attributes of a transfer."""
+    r"""Details of the transfer to create when the occurrence runs."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -15,6 +15,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class AchDetailsTypedDict(TypedDict):
+    r"""ACH-specific options to apply to scheduled transfers."""
+
     company_entry_description: NotRequired[str]
     r"""An optional override of the default NACHA company entry description for a transfer."""
     originating_company_name: NotRequired[str]
@@ -22,6 +24,8 @@ class AchDetailsTypedDict(TypedDict):
 
 
 class AchDetails(BaseModel):
+    r"""ACH-specific options to apply to scheduled transfers."""
+
     company_entry_description: Annotated[
         Optional[str], pydantic.Field(alias="companyEntryDescription")
     ] = None
@@ -57,11 +61,15 @@ class AchDetails(BaseModel):
 
 
 class CardDetailsTypedDict(TypedDict):
+    r"""Card-specific options to apply to scheduled transfers."""
+
     dynamic_descriptor: NotRequired[str]
     r"""An optional override of the default card statement descriptor for a transfer. Accounts must be enabled by Moov to set this field."""
 
 
 class CardDetails(BaseModel):
+    r"""Card-specific options to apply to scheduled transfers."""
+
     dynamic_descriptor: Annotated[
         Optional[str], pydantic.Field(alias="dynamicDescriptor")
     ] = None
@@ -94,7 +102,9 @@ class CardDetails(BaseModel):
 class SchedulePaymentMethodTypedDict(TypedDict):
     payment_method_id: str
     ach_details: NotRequired[AchDetailsTypedDict]
+    r"""ACH-specific options to apply to scheduled transfers."""
     card_details: NotRequired[CardDetailsTypedDict]
+    r"""Card-specific options to apply to scheduled transfers."""
 
 
 class SchedulePaymentMethod(BaseModel):
@@ -103,10 +113,12 @@ class SchedulePaymentMethod(BaseModel):
     ach_details: Annotated[Optional[AchDetails], pydantic.Field(alias="achDetails")] = (
         None
     )
+    r"""ACH-specific options to apply to scheduled transfers."""
 
     card_details: Annotated[
         Optional[CardDetails], pydantic.Field(alias="cardDetails")
     ] = None
+    r"""Card-specific options to apply to scheduled transfers."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

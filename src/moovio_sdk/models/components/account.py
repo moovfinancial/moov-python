@@ -37,7 +37,9 @@ class AccountTypedDict(TypedDict):
     verification: VerificationTypedDict
     r"""Describes identity verification status and relevant identity verification documents."""
     created_on: datetime
+    r"""The date and time the account was created."""
     updated_on: datetime
+    r"""The date and time the account was updated."""
     metadata: NotRequired[Dict[str, str]]
     r"""Free-form key-value pair list. Useful for storing information that is not captured elsewhere."""
     terms_of_service: NotRequired[TermsOfServiceTypedDict]
@@ -52,6 +54,7 @@ class AccountTypedDict(TypedDict):
     settings: NotRequired[SettingsTypedDict]
     r"""User provided settings to manage an account."""
     disconnected_on: NotRequired[datetime]
+    r"""The date and time the account was disconnected."""
 
 
 class Account(BaseModel):
@@ -73,8 +76,10 @@ class Account(BaseModel):
     r"""Describes identity verification status and relevant identity verification documents."""
 
     created_on: Annotated[datetime, pydantic.Field(alias="createdOn")]
+    r"""The date and time the account was created."""
 
     updated_on: Annotated[datetime, pydantic.Field(alias="updatedOn")]
+    r"""The date and time the account was updated."""
 
     metadata: Optional[Dict[str, str]] = None
     r"""Free-form key-value pair list. Useful for storing information that is not captured elsewhere."""
@@ -102,6 +107,7 @@ class Account(BaseModel):
     disconnected_on: Annotated[
         Optional[datetime], pydantic.Field(alias="disconnectedOn")
     ] = None
+    r"""The date and time the account was disconnected."""
 
     @field_serializer("mode")
     def serialize_mode(self, value):

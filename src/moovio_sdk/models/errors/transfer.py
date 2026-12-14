@@ -85,10 +85,12 @@ class TransferData(BaseModel):
         Optional[components_amountdecimal.AmountDecimal],
         pydantic.Field(alias="refundedAmount"),
     ] = None
+    r"""Total amount of refunds initiated against the transfer."""
     disputed_amount: Annotated[
         Optional[components_amountdecimal.AmountDecimal],
         pydantic.Field(alias="disputedAmount"),
     ] = None
+    r"""Total amount of disputes initiated against the transfer."""
     sweep_id: Annotated[Optional[str], pydantic.Field(alias="sweepID")] = None
     r"""ID of the sweep that created this transfer."""
     schedule_id: Annotated[Optional[str], pydantic.Field(alias="scheduleID")] = None
@@ -117,9 +119,7 @@ class TransferData(BaseModel):
     authorization: Optional[components_transferauthorization.TransferAuthorization] = (
         None
     )
-    r"""Authorization amounts.
-    This field is present only for an auth-capture `card-payment` transfer.
-    """
+    r"""Authorization amounts. Only present for auth-capture `card-payment` transfers."""
 
 
 @dataclass(unsafe_hash=True)

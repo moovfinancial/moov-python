@@ -34,8 +34,7 @@ class CreateCardPaymentOptionsTypedDict(TypedDict):
     transaction_source: NotRequired[TransactionSource]
     r"""Specifies the nature and initiator of a transaction.
 
-    Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-    Omit for customer-initiated e-commerce transactions.
+    Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or `google-pay` payment method.
     """
     capture_method: NotRequired[CreateCardPaymentOptionsCaptureMethod]
     r"""How funds are captured. `automatic` (default) authorizes and captures the full amount right away.
@@ -65,8 +64,7 @@ class CreateCardPaymentOptions(BaseModel):
     ] = None
     r"""Specifies the nature and initiator of a transaction.
 
-    Crucial for recurring and merchant-initiated transactions as per card scheme rules.
-    Omit for customer-initiated e-commerce transactions.
+    Not supported in v2026.10 and later when the source is a `card-payment`, `apple-pay`, or `google-pay` payment method.
     """
 
     capture_method: Annotated[

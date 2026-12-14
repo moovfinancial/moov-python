@@ -13,6 +13,7 @@ if TYPE_CHECKING:
         AccountNameVerification,
         AccountNameVerificationTypedDict,
     )
+    from .accountnetworkids import AccountNetworkIDs, AccountNetworkIDsTypedDict
     from .accountterminalapplication import (
         AccountTerminalApplication,
         AccountTerminalApplicationTypedDict,
@@ -595,6 +596,8 @@ if TYPE_CHECKING:
     from .createtransferfacilitatorfee import (
         CreateTransferFacilitatorFee,
         CreateTransferFacilitatorFeeTypedDict,
+        Markup,
+        MarkupTypedDict,
     )
     from .createtransferlineitem import (
         CreateTransferLineItem,
@@ -1921,6 +1924,8 @@ __all__ = [
     "AccountFeesTypedDict",
     "AccountNameVerification",
     "AccountNameVerificationTypedDict",
+    "AccountNetworkIDs",
+    "AccountNetworkIDsTypedDict",
     "AccountTerminalApplication",
     "AccountTerminalApplicationTypedDict",
     "AccountType",
@@ -2666,6 +2671,8 @@ __all__ = [
     "ManualTermsOfServiceUpdate",
     "ManualTermsOfServiceUpdateTypedDict",
     "ManualTypedDict",
+    "Markup",
+    "MarkupTypedDict",
     "MerchantCategories",
     "MerchantCategoriesTypedDict",
     "MerchantCategory",
@@ -3371,6 +3378,8 @@ _dynamic_imports: dict[str, str] = {
     "AccountFeesTypedDict": ".accountfees",
     "AccountNameVerification": ".accountnameverification",
     "AccountNameVerificationTypedDict": ".accountnameverification",
+    "AccountNetworkIDs": ".accountnetworkids",
+    "AccountNetworkIDsTypedDict": ".accountnetworkids",
     "AccountTerminalApplication": ".accountterminalapplication",
     "AccountTerminalApplicationTypedDict": ".accountterminalapplication",
     "AccountType": ".accounttype",
@@ -3827,6 +3836,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateTransferDestinationCardTypedDict": ".createtransferdestinationcard",
     "CreateTransferFacilitatorFee": ".createtransferfacilitatorfee",
     "CreateTransferFacilitatorFeeTypedDict": ".createtransferfacilitatorfee",
+    "Markup": ".createtransferfacilitatorfee",
+    "MarkupTypedDict": ".createtransferfacilitatorfee",
     "CreateTransferLineItem": ".createtransferlineitem",
     "CreateTransferLineItemTypedDict": ".createtransferlineitem",
     "CreateTransferLineItemOption": ".createtransferlineitemoption",
