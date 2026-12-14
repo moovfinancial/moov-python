@@ -347,7 +347,7 @@ class Transfers(BaseSDK):
         :param x_idempotency_key: Identifies a unique request to create a transfer.
             In order to avoid creating duplicate transfers, the same idempotency key should be reused when retrying a request.
         :param account_id: Your Moov account ID.
-        :param source: Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`.
+        :param source: Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
         :param destination: The final stage of a transfer and the ultimate recipient of the funds.
         :param amount:
         :param x_wait_for: Optional header that indicates whether to return a synchronous response that includes full transfer and rail-specific details or an
@@ -557,7 +557,7 @@ class Transfers(BaseSDK):
         :param x_idempotency_key: Identifies a unique request to create a transfer.
             In order to avoid creating duplicate transfers, the same idempotency key should be reused when retrying a request.
         :param account_id: Your Moov account ID.
-        :param source: Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`.
+        :param source: Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later).
         :param destination: The final stage of a transfer and the ultimate recipient of the funds.
         :param amount:
         :param x_wait_for: Optional header that indicates whether to return a synchronous response that includes full transfer and rail-specific details or an

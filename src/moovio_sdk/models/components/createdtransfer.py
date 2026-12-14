@@ -64,7 +64,9 @@ class CreatedTransferTypedDict(TypedDict):
     r"""Processing and pass-through costs that add up to the moovFee."""
     group_id: NotRequired[str]
     refunded_amount: NotRequired[AmountDecimalTypedDict]
+    r"""Total amount of refunds initiated against the transfer."""
     disputed_amount: NotRequired[AmountDecimalTypedDict]
+    r"""Total amount of disputes initiated against the transfer."""
     sweep_id: NotRequired[str]
     schedule_id: NotRequired[str]
     occurrence_id: NotRequired[str]
@@ -80,9 +82,7 @@ class CreatedTransferTypedDict(TypedDict):
     For an auth-capture `card-payment` transfer, this is the aggregate of all captures' `amountDetails`.
     """
     authorization: NotRequired[TransferAuthorizationTypedDict]
-    r"""Authorization amounts.
-    This field is present only for an auth-capture `card-payment` transfer.
-    """
+    r"""Authorization amounts. Only present for auth-capture `card-payment` transfers."""
 
 
 class CreatedTransfer(BaseModel):
@@ -146,10 +146,12 @@ class CreatedTransfer(BaseModel):
     refunded_amount: Annotated[
         Optional[AmountDecimal], pydantic.Field(alias="refundedAmount")
     ] = None
+    r"""Total amount of refunds initiated against the transfer."""
 
     disputed_amount: Annotated[
         Optional[AmountDecimal], pydantic.Field(alias="disputedAmount")
     ] = None
+    r"""Total amount of disputes initiated against the transfer."""
 
     sweep_id: Annotated[Optional[str], pydantic.Field(alias="sweepID")] = None
 
@@ -179,9 +181,7 @@ class CreatedTransfer(BaseModel):
     """
 
     authorization: Optional[TransferAuthorization] = None
-    r"""Authorization amounts.
-    This field is present only for an auth-capture `card-payment` transfer.
-    """
+    r"""Authorization amounts. Only present for auth-capture `card-payment` transfers."""
 
     @field_serializer("transfer_type")
     def serialize_transfer_type(self, value):

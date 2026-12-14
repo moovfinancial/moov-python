@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .cardissuingnetwork import CardIssuingNetwork
 from .issuingauthorizationstatus import IssuingAuthorizationStatus
+from .issuingavsresult import IssuingAVSResult
 from .issuingdeclinereason import IssuingDeclineReason
 from .issuingmerchantdata import IssuingMerchantData, IssuingMerchantDataTypedDict
 from datetime import datetime
@@ -42,6 +43,8 @@ class IssuedCardAuthorizationTypedDict(TypedDict):
     r"""The reason an authorization or authorization event was declined. Only present if the
     authorization or event has been declined.
     """
+    avs_result: NotRequired[IssuingAVSResult]
+    r"""The result of Moov's address verification (AVS) check."""
 
 
 class IssuedCardAuthorization(BaseModel):
@@ -86,6 +89,11 @@ class IssuedCardAuthorization(BaseModel):
     authorization or event has been declined.
     """
 
+    avs_result: Annotated[
+        Optional[IssuingAVSResult], pydantic.Field(alias="avsResult")
+    ] = None
+    r"""The result of Moov's address verification (AVS) check."""
+
     @field_serializer("network")
     def serialize_network(self, value):
         if isinstance(value, str):
@@ -113,6 +121,15 @@ class IssuedCardAuthorization(BaseModel):
                 return value
         return value
 
+    @field_serializer("avs_result")
+    def serialize_avs_result(self, value):
+        if isinstance(value, str):
+            try:
+                return components.IssuingAVSResult(value)
+            except ValueError:
+                return value
+        return value
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -124,6 +141,7 @@ class IssuedCardAuthorization(BaseModel):
                 "authorizedUserAccountID",
                 "cardTransactions",
                 "declineReason",
+                "avsResult",
             ]
         )
         exclude_none = current_exclude_none()

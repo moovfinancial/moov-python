@@ -9,9 +9,47 @@ from moovio_sdk.types import (
     serialize_with_info,
 )
 from moovio_sdk.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict, deprecated
+
+
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
+class MarkupTypedDict(TypedDict):
+    r"""Markup facilitator fee. Only either `total` or `markup` can be set.
+
+    Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total` instead.
+    """
+
+    currency: str
+    r"""A 3-letter ISO 4217 currency code."""
+    value_decimal: str
+    r"""A decimal-formatted numerical string that represents up to 9 decimal place precision.
+
+    For example, $12.987654321 is '12.987654321'.
+    """
+
+
+@deprecated(
+    "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+)
+class Markup(BaseModel):
+    r"""Markup facilitator fee. Only either `total` or `markup` can be set.
+
+    Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total` instead.
+    """
+
+    currency: str
+    r"""A 3-letter ISO 4217 currency code."""
+
+    value_decimal: Annotated[str, pydantic.Field(alias="valueDecimal")]
+    r"""A decimal-formatted numerical string that represents up to 9 decimal place precision.
+
+    For example, $12.987654321 is '12.987654321'.
+    """
 
 
 class CreateTransferFacilitatorFeeTypedDict(TypedDict):
@@ -19,8 +57,11 @@ class CreateTransferFacilitatorFeeTypedDict(TypedDict):
 
     total: NotRequired[AmountDecimalTypedDict]
     r"""Total facilitator fee. Only either `total` or `markup` can be set."""
-    markup: NotRequired[AmountDecimalTypedDict]
-    r"""Markup facilitator fee. Only either `total` or `markup` can be set."""
+    markup: NotRequired[MarkupTypedDict]
+    r"""Markup facilitator fee. Only either `total` or `markup` can be set.
+
+    Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total` instead.
+    """
 
 
 class CreateTransferFacilitatorFee(BaseModel):
@@ -29,8 +70,16 @@ class CreateTransferFacilitatorFee(BaseModel):
     total: Optional[AmountDecimal] = None
     r"""Total facilitator fee. Only either `total` or `markup` can be set."""
 
-    markup: Optional[AmountDecimal] = None
-    r"""Markup facilitator fee. Only either `total` or `markup` can be set."""
+    markup: Annotated[
+        Optional[Markup],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Markup facilitator fee. Only either `total` or `markup` can be set.
+
+    Deprecated in v2026.10 and later: a card payment request that sets it returns a `400`. Use `total` instead.
+    """
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -54,3 +103,9 @@ class CreateTransferFacilitatorFee(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    Markup.model_rebuild()
+except NameError:
+    pass

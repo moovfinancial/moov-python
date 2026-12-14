@@ -27,6 +27,10 @@ class CreateSweepConfigTypedDict(TypedDict):
     statement_descriptor: NotRequired[str]
     r"""The text that appears on the banking statement. The default descriptor is a 10 character ID if an override is not set in the sweep configs statementDescriptor."""
     minimum_balance: NotRequired[str]
+    r"""A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money is pulled in.
+
+    If there is excess money above the minimumBalance, the amount is pushed out.
+    """
     schedule: NotRequired[SweepConfigScheduleTypedDict]
     r"""Overrides the time of day this wallet's sweep runs. Sweeps only run on US banking days."""
 
@@ -50,6 +54,10 @@ class CreateSweepConfig(BaseModel):
     minimum_balance: Annotated[
         Optional[str], pydantic.Field(alias="minimumBalance")
     ] = None
+    r"""A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money is pulled in.
+
+    If there is excess money above the minimumBalance, the amount is pushed out.
+    """
 
     schedule: Optional[SweepConfigSchedule] = None
     r"""Overrides the time of day this wallet's sweep runs. Sweeps only run on US banking days."""

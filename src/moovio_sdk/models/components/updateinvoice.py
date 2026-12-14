@@ -34,6 +34,7 @@ class UpdateInvoiceTypedDict(TypedDict):
     r"""A collection of line items for an invoice."""
     invoice_date: NotRequired[Nullable[datetime]]
     due_date: NotRequired[Nullable[datetime]]
+    r"""A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later."""
     status: NotRequired[UpdateInvoiceStatus]
     r"""The status can be updated to one of the following values under specific conditions:
     - `canceled`: Can only be set if the current status is `draft`, `unpaid`, or `overdue`. Canceling an invoice
@@ -62,6 +63,7 @@ class UpdateInvoice(BaseModel):
     due_date: Annotated[OptionalNullable[datetime], pydantic.Field(alias="dueDate")] = (
         UNSET
     )
+    r"""A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later."""
 
     status: Optional[UpdateInvoiceStatus] = None
     r"""The status can be updated to one of the following values under specific conditions:

@@ -42,7 +42,9 @@ class Sweeps(BaseSDK):
         :param push_payment_method_id: ID of the payment method.
         :param pull_payment_method_id: ID of the payment method.
         :param statement_descriptor: The text that appears on the banking statement. The default descriptor is a 10 character ID if an override is not set in the sweep configs statementDescriptor.
-        :param minimum_balance:
+        :param minimum_balance: A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money is pulled in.
+
+            If there is excess money above the minimumBalance, the amount is pushed out.
         :param schedule: Overrides the time of day this wallet's sweep runs. Sweeps only run on US banking days.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -183,7 +185,9 @@ class Sweeps(BaseSDK):
         :param push_payment_method_id: ID of the payment method.
         :param pull_payment_method_id: ID of the payment method.
         :param statement_descriptor: The text that appears on the banking statement. The default descriptor is a 10 character ID if an override is not set in the sweep configs statementDescriptor.
-        :param minimum_balance:
+        :param minimum_balance: A minimum target balance for the sweep wallet. If the balance falls below the minimumBalance, money is pulled in.
+
+            If there is excess money above the minimumBalance, the amount is pushed out.
         :param schedule: Overrides the time of day this wallet's sweep runs. Sweeps only run on US banking days.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

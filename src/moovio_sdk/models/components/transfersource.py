@@ -35,6 +35,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class TransferSourceTypedDict(TypedDict):
     transfer_id: NotRequired[str]
     r"""String present only if the transfer is part of a transfer group."""
+    capture_id: NotRequired[str]
+    r"""ID of the capture this transfer is chained off. Present only if the transfer was created with `source.captureID`, in which case `transferID` is omitted."""
     payment_method_id: NotRequired[str]
     payment_method_type: NotRequired[TransferPaymentMethodType]
     r"""The payment method type that represents a payment rail and directionality"""
@@ -55,6 +57,9 @@ class TransferSourceTypedDict(TypedDict):
 class TransferSource(BaseModel):
     transfer_id: Annotated[Optional[str], pydantic.Field(alias="transferID")] = None
     r"""String present only if the transfer is part of a transfer group."""
+
+    capture_id: Annotated[Optional[str], pydantic.Field(alias="captureID")] = None
+    r"""ID of the capture this transfer is chained off. Present only if the transfer was created with `source.captureID`, in which case `transferID` is omitted."""
 
     payment_method_id: Annotated[
         Optional[str], pydantic.Field(alias="paymentMethodID")
@@ -109,6 +114,7 @@ class TransferSource(BaseModel):
         optional_fields = set(
             [
                 "transferID",
+                "captureID",
                 "paymentMethodID",
                 "paymentMethodType",
                 "account",
