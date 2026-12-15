@@ -24,6 +24,8 @@ class PullFromCardTransferProcessingDetailsTypedDict(TypedDict):
     network_transaction_id: NotRequired[str]
     network_response_code: NotRequired[str]
     failure_code: NotRequired[CardTransactionFailureCode]
+    failure_description: NotRequired[str]
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
 
 
 class PullFromCardTransferProcessingDetails(BaseModel):
@@ -45,6 +47,11 @@ class PullFromCardTransferProcessingDetails(BaseModel):
     failure_code: Annotated[
         Optional[CardTransactionFailureCode], pydantic.Field(alias="failureCode")
     ] = None
+
+    failure_description: Annotated[
+        Optional[str], pydantic.Field(alias="failureDescription")
+    ] = None
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
 
     @field_serializer("status")
     def serialize_status(self, value):
@@ -75,6 +82,7 @@ class PullFromCardTransferProcessingDetails(BaseModel):
                 "networkTransactionID",
                 "networkResponseCode",
                 "failureCode",
+                "failureDescription",
             ]
         )
         exclude_none = current_exclude_none()

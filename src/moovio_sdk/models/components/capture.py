@@ -47,6 +47,8 @@ class CaptureTypedDict(TypedDict):
     The transfer's facilitator fee is the sum of its capture fees.
     """
     failure_code: NotRequired[CardTransactionFailureCode]
+    failure_description: NotRequired[str]
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
 
 
 class Capture(BaseModel):
@@ -95,6 +97,11 @@ class Capture(BaseModel):
         Optional[CardTransactionFailureCode], pydantic.Field(alias="failureCode")
     ] = None
 
+    failure_description: Annotated[
+        Optional[str], pydantic.Field(alias="failureDescription")
+    ] = None
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
+
     @field_serializer("status")
     def serialize_status(self, value):
         if isinstance(value, str):
@@ -127,6 +134,7 @@ class Capture(BaseModel):
                 "amountDetails",
                 "facilitatorFeeAmount",
                 "failureCode",
+                "failureDescription",
             ]
         )
         exclude_none = current_exclude_none()
