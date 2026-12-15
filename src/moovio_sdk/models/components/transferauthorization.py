@@ -18,7 +18,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class TransferAuthorizationTypedDict(TypedDict):
-    r"""Authorization and capture amounts for an auth-capture `card-payment` transfer."""
+    r"""Authorization amounts. Only present for auth-capture `card-payment` transfers."""
 
     authorization_id: str
     r"""Identifier for the authorization."""
@@ -43,7 +43,7 @@ class TransferAuthorizationTypedDict(TypedDict):
 
 
 class TransferAuthorization(BaseModel):
-    r"""Authorization and capture amounts for an auth-capture `card-payment` transfer."""
+    r"""Authorization amounts. Only present for auth-capture `card-payment` transfers."""
 
     authorization_id: Annotated[str, pydantic.Field(alias="authorizationID")]
     r"""Identifier for the authorization."""

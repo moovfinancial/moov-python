@@ -4,6 +4,37 @@
 
 ### Available Operations
 
+* [create_rta_config](#create_rta_config) - Create the account's real-time authorization (RTA) configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [get_rta_config](#get_rta_config) - Retrieve the account's real-time authorization configuration, including Moov's defaults where applicable for unset values.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [update_rta_config](#update_rta_config) - Update the account's real-time authorization configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [create_rta_signing_secret](#create_rta_signing_secret) - Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
+earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+
+Requires an existing configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [list_rta_signing_secrets](#list_rta_signing_secrets) - List the account's signing secrets. Secret values are not returned.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [retire_rta_signing_secret](#retire_rta_signing_secret) - Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing with it.
+
+If you do not retire it, Moov retires it when you generate the next secret.
+
+You cannot retire the primary secret. Generate a new one instead.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [list_activity](#list_activity) - List issued card activity associated with a Moov account.
 
 Activity includes authorizations and settlements in a single list.
@@ -34,6 +65,312 @@ you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) 
 you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+## create_rta_config
+
+Create the account's real-time authorization (RTA) configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="createRTAConfig" method="post" path="/issuing/real-time-authorization/{accountID}/config" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.create_rta_config(account_id="<id>", notification_url="https://royal-precedent.info")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                            | Type                                                                                                                                                 | Required                                                                                                                                             | Description                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                                                                         | *str*                                                                                                                                                | :heavy_check_mark:                                                                                                                                   | The Moov account that receives real-time authorization (RTA) messages.                                                                               |
+| `notification_url`                                                                                                                                   | *str*                                                                                                                                                | :heavy_check_mark:                                                                                                                                   | The HTTPS URL that receives authorization outcomes and notifications.                                                                                |
+| `notifications_enabled`                                                                                                                              | *Optional[bool]*                                                                                                                                     | :heavy_minus_sign:                                                                                                                                   | Whether Moov sends authorization outcomes and notifications to `notificationURL`.                                                                    |
+| `server_capem`                                                                                                                                       | *Optional[str]*                                                                                                                                      | :heavy_minus_sign:                                                                                                                                   | Optional PEM-encoded CA certificates that Moov trusts for the server certificates of `notificationURL` and `decisionURL`, in addition to public CAs. |
+| `decisions_enabled`                                                                                                                                  | *Optional[bool]*                                                                                                                                     | :heavy_minus_sign:                                                                                                                                   | Whether Moov sends authorization requests to `decisionURL`. Requires `notificationsEnabled`.                                                         |
+| `decision_url`                                                                                                                                       | *Optional[str]*                                                                                                                                      | :heavy_minus_sign:                                                                                                                                   | The HTTPS URL that receives authorization requests. Required when `decisionsEnabled` is `true`.                                                      |
+| `response_deadline_ms`                                                                                                                               | *Optional[int]*                                                                                                                                      | :heavy_minus_sign:                                                                                                                                   | How long, in milliseconds, Moov waits for a response to an authorization request.                                                                    |
+| `fallback`                                                                                                                                           | [Optional[components.CreateRTAFallback]](../../models/components/creatertafallback.md)                                                               | :heavy_minus_sign:                                                                                                                                   | Fallback settings for a new configuration. Unset settings use Moov's defaults.                                                                       |
+| `ledger_type`                                                                                                                                        | [Optional[components.RTALedgerType]](../../models/components/rtaledgertype.md)                                                                       | :heavy_minus_sign:                                                                                                                                   | Which system holds the card balances.                                                                                                                |
+| `retries`                                                                                                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                     | :heavy_minus_sign:                                                                                                                                   | Configuration to override the default retry behavior of the client.                                                                                  |
+
+### Response
+
+**[operations.CreateRTAConfigResponse](../../models/operations/creatertaconfigresponse.md)**
+
+### Errors
+
+| Error Type            | Status Code           | Content Type          |
+| --------------------- | --------------------- | --------------------- |
+| errors.GenericError   | 400, 409              | application/json      |
+| errors.RTAConfigError | 422                   | application/json      |
+| errors.APIError       | 4XX, 5XX              | \*/\*                 |
+
+## get_rta_config
+
+Retrieve the account's real-time authorization configuration, including Moov's defaults where applicable for unset values.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getRTAConfig" method="get" path="/issuing/real-time-authorization/{accountID}/config" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.get_rta_config(account_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |
+
+### Response
+
+**[operations.GetRTAConfigResponse](../../models/operations/getrtaconfigresponse.md)**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.APIError | 4XX, 5XX        | \*/\*           |
+
+## update_rta_config
+
+Update the account's real-time authorization configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="updateRTAConfig" method="patch" path="/issuing/real-time-authorization/{accountID}/config" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.update_rta_config(account_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                    | Type                                                                                                                                                                         | Required                                                                                                                                                                     | Description                                                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                                                                                                 | *str*                                                                                                                                                                        | :heavy_check_mark:                                                                                                                                                           | The Moov account that receives real-time authorization (RTA) messages.                                                                                                       |
+| `notifications_enabled`                                                                                                                                                      | *Optional[bool]*                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                           | Whether Moov sends authorization outcomes and notifications to `notificationURL`.<br/><br/>To pause all messages, set both `notificationsEnabled` and `decisionsEnabled` to `false`. |
+| `notification_url`                                                                                                                                                           | *Optional[str]*                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                           | The HTTPS URL that receives authorization outcomes and notifications.                                                                                                        |
+| `server_capem`                                                                                                                                                               | *OptionalNullable[str]*                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                                           | Optional PEM-encoded CA certificates that Moov trusts for the server certificates of `notificationURL` and `decisionURL`, in addition to public CAs.                         |
+| `decisions_enabled`                                                                                                                                                          | *Optional[bool]*                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                           | Whether Moov sends authorization requests to `decisionURL`. Requires `notificationsEnabled`.                                                                                 |
+| `decision_url`                                                                                                                                                               | *OptionalNullable[str]*                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                                           | The HTTPS URL that receives authorization requests. Required when `decisionsEnabled` is `true`.                                                                              |
+| `response_deadline_ms`                                                                                                                                                       | *OptionalNullable[int]*                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                                           | How long, in milliseconds, Moov waits for a response to an authorization request.                                                                                            |
+| `fallback`                                                                                                                                                                   | [Optional[components.UpdateRTAFallback]](../../models/components/updatertafallback.md)                                                                                       | :heavy_minus_sign:                                                                                                                                                           | Fallback settings to set. Send `null` to return a setting to Moov's default.                                                                                                 |
+| `ledger_type`                                                                                                                                                                | [OptionalNullable[components.LedgerType]](../../models/components/ledgertype.md)                                                                                             | :heavy_minus_sign:                                                                                                                                                           | N/A                                                                                                                                                                          |
+| `retries`                                                                                                                                                                    | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                             | :heavy_minus_sign:                                                                                                                                                           | Configuration to override the default retry behavior of the client.                                                                                                          |
+
+### Response
+
+**[operations.UpdateRTAConfigResponse](../../models/operations/updatertaconfigresponse.md)**
+
+### Errors
+
+| Error Type            | Status Code           | Content Type          |
+| --------------------- | --------------------- | --------------------- |
+| errors.GenericError   | 400, 409              | application/json      |
+| errors.RTAConfigError | 422                   | application/json      |
+| errors.APIError       | 4XX, 5XX              | \*/\*                 |
+
+## create_rta_signing_secret
+
+Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
+earlier secondary secret is retired. The response is the only time Moov returns the secret value.
+
+Requires an existing configuration.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="createRTASigningSecret" method="post" path="/issuing/real-time-authorization/{accountID}/signing-secrets" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.create_rta_signing_secret(account_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |
+
+### Response
+
+**[operations.CreateRTASigningSecretResponse](../../models/operations/creatertasigningsecretresponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| errors.GenericError | 400, 409            | application/json    |
+| errors.APIError     | 4XX, 5XX            | \*/\*               |
+
+## list_rta_signing_secrets
+
+List the account's signing secrets. Secret values are not returned.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="listRTASigningSecrets" method="get" path="/issuing/real-time-authorization/{accountID}/signing-secrets" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.list_rta_signing_secrets(account_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |
+
+### Response
+
+**[operations.ListRTASigningSecretsResponse](../../models/operations/listrtasigningsecretsresponse.md)**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.APIError | 4XX, 5XX        | \*/\*           |
+
+## retire_rta_signing_secret
+
+Retire a secondary signing secret after you stop using it to verify messages, so Moov stops signing with it.
+
+If you do not retire it, Moov retires it when you generate the next secret.
+
+You cannot retire the primary secret. Generate a new one instead.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="retireRTASigningSecret" method="delete" path="/issuing/real-time-authorization/{accountID}/signing-secrets/{signingSecretID}" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.retire_rta_signing_secret(account_id="<id>", signing_secret_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `signing_secret_id`                                                    | *str*                                                                  | :heavy_check_mark:                                                     | N/A                                                                    |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |
+
+### Response
+
+**[operations.RetireRTASigningSecretResponse](../../models/operations/retirertasigningsecretresponse.md)**
+
+### Errors
+
+| Error Type          | Status Code         | Content Type        |
+| ------------------- | ------------------- | ------------------- |
+| errors.GenericError | 400, 409            | application/json    |
+| errors.APIError     | 4XX, 5XX            | \*/\*               |
 
 ## list_activity
 

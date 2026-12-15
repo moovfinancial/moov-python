@@ -167,6 +167,7 @@ if TYPE_CHECKING:
         RevokeTokenRequestError,
         RevokeTokenRequestErrorData,
     )
+    from .rtaconfigerror import RTAConfigError, RTAConfigErrorData
     from .schedulevalidationerror import (
         ScheduleValidationError,
         ScheduleValidationErrorData,
@@ -319,6 +320,8 @@ __all__ = [
     "PatchWalletValidationErrorData",
     "ProductRequestValidationError",
     "ProductRequestValidationErrorData",
+    "RTAConfigError",
+    "RTAConfigErrorData",
     "RefundValidationError",
     "RefundValidationErrorData",
     "RepresentativeValidationError",
@@ -480,6 +483,8 @@ _dynamic_imports: dict[str, str] = {
     "ReversalValidationErrorData": ".reversalvalidationerror",
     "RevokeTokenRequestError": ".revoketokenrequesterror",
     "RevokeTokenRequestErrorData": ".revoketokenrequesterror",
+    "RTAConfigError": ".rtaconfigerror",
+    "RTAConfigErrorData": ".rtaconfigerror",
     "ScheduleValidationError": ".schedulevalidationerror",
     "ScheduleValidationErrorData": ".schedulevalidationerror",
     "TerminalApplicationError": ".terminalapplicationerror",

@@ -19,26 +19,34 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CreateTransferSourceTypedDict(TypedDict):
-    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`."""
+    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later)."""
 
     transfer_id: NotRequired[str]
     r"""A `transferID` is used to create a [transfer group](https://docs.moov.io/guides/money-movement/transfer-groups/),
     associating the new transfer with a parent transfer.
     """
+    capture_id: NotRequired[str]
+    r"""A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+    As with `transferID`, the new transfer executes when the capture completes and is canceled if the capture fails.
+    Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer with `captureID` returns a `422`.
+    """
     payment_method_id: NotRequired[str]
     payment_token: NotRequired[CreateTransferPaymentTokenTypedDict]
-    r"""A single-use payment token to use as the transfer's source.
-
-    The payment is authorized when the transfer is created.
-    """
+    r"""A single-use token that can be used to fund a transfer instead of a saved payment method."""
 
 
 class CreateTransferSource(BaseModel):
-    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, or `transferID`."""
+    r"""Where funds for a transfer originate. For the source, you must include exactly one of `paymentMethodID`, `paymentToken`, `transferID`, or `captureID` (v2026.10 and later)."""
 
     transfer_id: Annotated[Optional[str], pydantic.Field(alias="transferID")] = None
     r"""A `transferID` is used to create a [transfer group](https://docs.moov.io/guides/money-movement/transfer-groups/),
     associating the new transfer with a parent transfer.
+    """
+
+    capture_id: Annotated[Optional[str], pydantic.Field(alias="captureID")] = None
+    r"""A `captureID` is used to create a transfer group, associating the new transfer with a capture.
+    As with `transferID`, the new transfer executes when the capture completes and is canceled if the capture fails.
+    Requires a capture from a manual-capture card authorization (for example, a `card-payment` transfer with `captureMethod: manual`); attempting to chain off a capture from an automatic-capture transfer with `captureID` returns a `422`.
     """
 
     payment_method_id: Annotated[
@@ -48,17 +56,16 @@ class CreateTransferSource(BaseModel):
     payment_token: Annotated[
         Optional[CreateTransferPaymentToken], pydantic.Field(alias="paymentToken")
     ] = None
-    r"""A single-use payment token to use as the transfer's source.
-
-    The payment is authorized when the transfer is created.
-    """
+    r"""A single-use token that can be used to fund a transfer instead of a saved payment method."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["transferID", "paymentMethodID", "paymentToken"])
+        optional_fields = set(
+            ["transferID", "captureID", "paymentMethodID", "paymentToken"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

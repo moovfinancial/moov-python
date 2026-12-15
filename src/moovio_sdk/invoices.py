@@ -58,7 +58,7 @@ class Invoices(BaseSDK):
         :param invoice_number: Optional merchant-defined invoice number, up to 64 characters. Must be unique for the account. If omitted, empty, or whitespace-only, the next number in the INV-<n> sequence is assigned automatically.
         :param description:
         :param invoice_date:
-        :param due_date:
+        :param due_date: A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later.
         :param payment: Payment options for the invoice.
         :param amount_details:
         :param retries: Override the default retry configuration for this method
@@ -211,7 +211,7 @@ class Invoices(BaseSDK):
         :param invoice_number: Optional merchant-defined invoice number, up to 64 characters. Must be unique for the account. If omitted, empty, or whitespace-only, the next number in the INV-<n> sequence is assigned automatically.
         :param description:
         :param invoice_date:
-        :param due_date:
+        :param due_date: A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later.
         :param payment: Payment options for the invoice.
         :param amount_details:
         :param retries: Override the default retry configuration for this method
@@ -845,7 +845,7 @@ class Invoices(BaseSDK):
         :param description:
         :param line_items: A collection of line items for an invoice.
         :param invoice_date:
-        :param due_date:
+        :param due_date: A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later.
         :param status: The status can be updated to one of the following values under specific conditions:
             - `canceled`: Can only be set if the current status is `draft`, `unpaid`, or `overdue`. Canceling an invoice
             indicates the invoice is no longer expected to be paid (e.g., the charge was waived or terms changed).
@@ -1004,7 +1004,7 @@ class Invoices(BaseSDK):
         :param description:
         :param line_items: A collection of line items for an invoice.
         :param invoice_date:
-        :param due_date:
+        :param due_date: A notification email will be sent to the customer once the invoice is 24 hours past due, or 24 hours after the invoice is sent if that is later.
         :param status: The status can be updated to one of the following values under specific conditions:
             - `canceled`: Can only be set if the current status is `draft`, `unpaid`, or `overdue`. Canceling an invoice
             indicates the invoice is no longer expected to be paid (e.g., the charge was waived or terms changed).

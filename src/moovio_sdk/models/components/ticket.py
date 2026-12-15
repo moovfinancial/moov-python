@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .ticketcontact import TicketContact, TicketContactTypedDict
+from .ticketpaymentreport import TicketPaymentReport, TicketPaymentReportTypedDict
 from .ticketstatus import TicketStatus
 from datetime import datetime
 from moovio_sdk.models import components
@@ -29,6 +30,8 @@ class TicketTypedDict(TypedDict):
     latest_message_on: NotRequired[datetime]
     closed_on: NotRequired[datetime]
     foreign_id: NotRequired[str]
+    payment_report: NotRequired[TicketPaymentReportTypedDict]
+    r"""The reported payment and reason, present only on tickets created from a payment report."""
 
 
 class Ticket(BaseModel):
@@ -54,6 +57,11 @@ class Ticket(BaseModel):
 
     foreign_id: Annotated[Optional[str], pydantic.Field(alias="foreignID")] = None
 
+    payment_report: Annotated[
+        Optional[TicketPaymentReport], pydantic.Field(alias="paymentReport")
+    ] = None
+    r"""The reported payment and reason, present only on tickets created from a payment report."""
+
     @field_serializer("status")
     def serialize_status(self, value):
         if isinstance(value, str):
@@ -68,7 +76,9 @@ class Ticket(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["latestMessageOn", "closedOn", "foreignID"])
+        optional_fields = set(
+            ["latestMessageOn", "closedOn", "foreignID", "paymentReport"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

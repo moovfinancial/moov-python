@@ -1,0 +1,14 @@
+# CreatedRTASigningSecret
+
+A new signing secret, including its value. Moov returns the value only once when it is first created.
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `signing_secret_id`                                                                    | *str*                                                                                  | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `status`                                                                               | [components.RTASigningSecretStatus](../../models/components/rtasigningsecretstatus.md) | :heavy_check_mark:                                                                     | Where a signing secret is in its rotation.                                             |
+| `created_on`                                                                           | [date](https://docs.python.org/3/library/datetime.html#date-objects)                   | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `retired_on`                                                                           | [date](https://docs.python.org/3/library/datetime.html#date-objects)                   | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `secret`                                                                               | *str*                                                                                  | :heavy_check_mark:                                                                     | The secret value. Store it securely. Moov does not return it again.                    |
