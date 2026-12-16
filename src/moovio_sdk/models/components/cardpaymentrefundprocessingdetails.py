@@ -19,6 +19,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class CardPaymentRefundProcessingDetailsTypedDict(TypedDict):
     network_transaction_id: NotRequired[str]
     failure_code: NotRequired[CardTransactionFailureCode]
+    failure_description: NotRequired[str]
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
 
 
 class CardPaymentRefundProcessingDetails(BaseModel):
@@ -29,6 +31,11 @@ class CardPaymentRefundProcessingDetails(BaseModel):
     failure_code: Annotated[
         Optional[CardTransactionFailureCode], pydantic.Field(alias="failureCode")
     ] = None
+
+    failure_description: Annotated[
+        Optional[str], pydantic.Field(alias="failureDescription")
+    ] = None
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
 
     @field_serializer("failure_code")
     def serialize_failure_code(self, value):
@@ -44,7 +51,9 @@ class CardPaymentRefundProcessingDetails(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["networkTransactionID", "failureCode"])
+        optional_fields = set(
+            ["networkTransactionID", "failureCode", "failureDescription"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

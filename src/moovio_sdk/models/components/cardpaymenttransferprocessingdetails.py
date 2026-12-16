@@ -23,6 +23,8 @@ class CardPaymentTransferProcessingDetailsTypedDict(TypedDict):
     authorization_code: NotRequired[str]
     network_transaction_id: NotRequired[str]
     failure_code: NotRequired[CardTransactionFailureCode]
+    failure_description: NotRequired[str]
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
     retrieval_reference_number: NotRequired[str]
     r"""The retrieval reference number assigned by the card network to the card payment."""
 
@@ -42,6 +44,11 @@ class CardPaymentTransferProcessingDetails(BaseModel):
     failure_code: Annotated[
         Optional[CardTransactionFailureCode], pydantic.Field(alias="failureCode")
     ] = None
+
+    failure_description: Annotated[
+        Optional[str], pydantic.Field(alias="failureDescription")
+    ] = None
+    r"""A user-friendly description about the failure. Present only if failureCode is set."""
 
     retrieval_reference_number: Annotated[
         Optional[str], pydantic.Field(alias="retrievalReferenceNumber")
@@ -77,6 +84,7 @@ class CardPaymentTransferProcessingDetails(BaseModel):
                 "authorizationCode",
                 "networkTransactionID",
                 "failureCode",
+                "failureDescription",
                 "retrievalReferenceNumber",
             ]
         )
