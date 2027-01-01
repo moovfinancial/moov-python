@@ -21,8 +21,9 @@ class ListProductsRequestTypedDict(TypedDict):
     title: NotRequired[str]
     r"""Allows filtering products by title. This supports partial matches and is case-insensitive"""
     skip: NotRequired[int]
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
 
 class ListProductsRequest(BaseModel):
@@ -42,12 +43,13 @@ class ListProductsRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
 
     count: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

@@ -20,33 +20,45 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CollectFundsCardPaymentsTypedDict(TypedDict):
+    r"""Underwriting data for the `collect-funds.card-payments` capability."""
+
     card_acceptance_methods: NotRequired[CardAcceptanceMethodsTypedDict]
-    r"""Describes the distribution of card transactions by payment method."""
+    r"""How the business's card transactions are split across in-person, mail or phone, and online payments. The percentages must total 100."""
     currently_accepts_cards: NotRequired[bool]
+    r"""Whether the business currently accepts card payments."""
     estimated_activity: NotRequired[EstimatedActivityTypedDict]
+    r"""Estimated transaction activity for accepting card payments."""
     fulfillment: NotRequired[FulfillmentTypedDict]
+    r"""How and when customers receive what they purchase. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80."""
     refund_policy: NotRequired[RefundPolicy]
+    r"""The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80."""
 
 
 class CollectFundsCardPayments(BaseModel):
+    r"""Underwriting data for the `collect-funds.card-payments` capability."""
+
     card_acceptance_methods: Annotated[
         Optional[CardAcceptanceMethods], pydantic.Field(alias="cardAcceptanceMethods")
     ] = None
-    r"""Describes the distribution of card transactions by payment method."""
+    r"""How the business's card transactions are split across in-person, mail or phone, and online payments. The percentages must total 100."""
 
     currently_accepts_cards: Annotated[
         Optional[bool], pydantic.Field(alias="currentlyAcceptsCards")
     ] = None
+    r"""Whether the business currently accepts card payments."""
 
     estimated_activity: Annotated[
         Optional[EstimatedActivity], pydantic.Field(alias="estimatedActivity")
     ] = None
+    r"""Estimated transaction activity for accepting card payments."""
 
     fulfillment: Optional[Fulfillment] = None
+    r"""How and when customers receive what they purchase. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80."""
 
     refund_policy: Annotated[
         Optional[RefundPolicy], pydantic.Field(alias="refundPolicy")
     ] = None
+    r"""The business's refund policy. May be required when `cardAcceptanceMethods.inPersonPercentage` is less than 80."""
 
     @field_serializer("refund_policy")
     def serialize_refund_policy(self, value):

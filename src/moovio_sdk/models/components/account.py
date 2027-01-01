@@ -32,6 +32,7 @@ class AccountTypedDict(TypedDict):
     account_type: AccountType
     r"""The type of entity represented by this account."""
     display_name: str
+    r"""The account's display name, generated from its profile."""
     profile: ProfileTypedDict
     r"""Describes a Moov account profile. A profile will have a business, individual, or guest depending on the account's type."""
     verification: VerificationTypedDict
@@ -68,6 +69,7 @@ class Account(BaseModel):
     r"""The type of entity represented by this account."""
 
     display_name: Annotated[str, pydantic.Field(alias="displayName")]
+    r"""The account's display name, generated from its profile."""
 
     profile: Profile
     r"""Describes a Moov account profile. A profile will have a business, individual, or guest depending on the account's type."""

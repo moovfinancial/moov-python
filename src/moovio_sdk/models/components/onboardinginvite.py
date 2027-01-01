@@ -41,7 +41,7 @@ class OnboardingInviteTypedDict(TypedDict):
     return_url: NotRequired[str]
     r"""Optional URL to redirect the user to after they complete the onboarding process."""
     terms_of_service_url: NotRequired[str]
-    r"""The terms of service URL set by the inviter."""
+    r"""Your terms of service URL."""
     grant_scopes: NotRequired[List[ApplicationScope]]
     r"""List of [scopes](https://docs.moov.io/api/authentication/scopes/) you grant to allow being used
     by the new account on yourself. These values are used to determine what the account onboarded can do.
@@ -49,6 +49,7 @@ class OnboardingInviteTypedDict(TypedDict):
     redeemed_account_id: NotRequired[str]
     r"""The account ID of the account that redeemed the invite."""
     prefill: NotRequired[CreateAccountTypedDict]
+    r"""Account details used to prefill the onboarding form for the invitee, as set by the inviter."""
     partner: NotRequired[OnboardingPartnerAccountTypedDict]
     r"""The account that created the onboarding invite."""
     revoked_on: NotRequired[datetime]
@@ -83,7 +84,7 @@ class OnboardingInvite(BaseModel):
     terms_of_service_url: Annotated[
         Optional[str], pydantic.Field(alias="termsOfServiceURL")
     ] = None
-    r"""The terms of service URL set by the inviter."""
+    r"""Your terms of service URL."""
 
     grant_scopes: Annotated[
         Optional[List[ApplicationScope]], pydantic.Field(alias="grantScopes")
@@ -98,6 +99,7 @@ class OnboardingInvite(BaseModel):
     r"""The account ID of the account that redeemed the invite."""
 
     prefill: Optional[CreateAccount] = None
+    r"""Account details used to prefill the onboarding form for the invitee, as set by the inviter."""
 
     partner: Optional[OnboardingPartnerAccount] = None
     r"""The account that created the onboarding invite."""

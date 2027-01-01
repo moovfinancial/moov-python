@@ -22,6 +22,7 @@ class EnrichedBusinessProfileTypedDict(TypedDict):
     email: NotRequired[str]
     industry_codes: NotRequired[EnrichedIndustryCodesTypedDict]
     legal_business_name: NotRequired[str]
+    r"""The legal name under which the entity is registered."""
     phone: NotRequired[PhoneNumberTypedDict]
     website: NotRequired[str]
 
@@ -38,6 +39,7 @@ class EnrichedBusinessProfile(BaseModel):
     legal_business_name: Annotated[
         Optional[str], pydantic.Field(alias="legalBusinessName")
     ] = None
+    r"""The legal name under which the entity is registered."""
 
     phone: Optional[PhoneNumber] = None
 

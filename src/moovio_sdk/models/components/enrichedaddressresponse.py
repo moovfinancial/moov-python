@@ -9,7 +9,9 @@ from typing_extensions import TypedDict
 
 class EnrichedAddressResponseTypedDict(TypedDict):
     suggestions: List[AddressSuggestionTypedDict]
+    r"""A list of addresses that match the search criteria."""
 
 
 class EnrichedAddressResponse(BaseModel):
     suggestions: List[AddressSuggestion]
+    r"""A list of addresses that match the search criteria."""

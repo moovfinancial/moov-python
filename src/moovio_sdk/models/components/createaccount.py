@@ -28,6 +28,7 @@ class CreateAccountTypedDict(TypedDict):
     metadata: NotRequired[Dict[str, str]]
     r"""Free-form key-value pair list. Useful for storing information that is not captured elsewhere."""
     terms_of_service: NotRequired[TermsOfServicePayloadTypedDict]
+    r"""Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities."""
     foreign_id: NotRequired[str]
     r"""Optional alias from a foreign/external system which can be used to reference this resource."""
     customer_support: NotRequired[CustomerSupportTypedDict]
@@ -58,6 +59,7 @@ class CreateAccount(BaseModel):
     terms_of_service: Annotated[
         Optional[TermsOfServicePayload], pydantic.Field(alias="termsOfService")
     ] = None
+    r"""Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities."""
 
     foreign_id: Annotated[Optional[str], pydantic.Field(alias="foreignID")] = None
     r"""Optional alias from a foreign/external system which can be used to reference this resource."""
