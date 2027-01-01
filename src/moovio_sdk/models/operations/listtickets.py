@@ -25,7 +25,7 @@ class ListTicketsRequestTypedDict(TypedDict):
     account_id: str
     cursor: NotRequired[str]
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
     status: NotRequired[components_ticketstatus.TicketStatus]
     foreign_id: NotRequired[str]
 
@@ -46,7 +46,7 @@ class ListTicketsRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     status: Annotated[
         Optional[components_ticketstatus.TicketStatus],

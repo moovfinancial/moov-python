@@ -13,11 +13,11 @@ class CreateResolutionLinkTypedDict(TypedDict):
     r"""Request body for creating a resolution link."""
 
     recipient: ResolutionLinkRecipientTypedDict
-    r"""The recipient contact information for the resolution link."""
+    r"""Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but not both."""
 
 
 class CreateResolutionLink(BaseModel):
     r"""Request body for creating a resolution link."""
 
     recipient: ResolutionLinkRecipient
-    r"""The recipient contact information for the resolution link."""
+    r"""Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but not both."""

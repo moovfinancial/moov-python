@@ -14,17 +14,27 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class VolumeShareByCustomerTypeErrorTypedDict(TypedDict):
+    r"""Validation errors for `volumeShareByCustomerType`."""
+
     business: NotRequired[str]
+    r"""Error message for `business`."""
     consumer: NotRequired[str]
+    r"""Error message for `consumer`."""
     p2p: NotRequired[str]
+    r"""Error message for `p2p`."""
 
 
 class VolumeShareByCustomerTypeError(BaseModel):
+    r"""Validation errors for `volumeShareByCustomerType`."""
+
     business: Optional[str] = None
+    r"""Error message for `business`."""
 
     consumer: Optional[str] = None
+    r"""Error message for `consumer`."""
 
     p2p: Optional[str] = None
+    r"""Error message for `p2p`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

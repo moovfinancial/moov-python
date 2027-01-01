@@ -20,16 +20,24 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CollectFundsTypedDict(TypedDict):
+    r"""Underwriting data for the collect-funds capabilities, grouped by payment method."""
+
     ach: NotRequired[CollectFundsAchTypedDict]
+    r"""Underwriting data for the `collect-funds.ach` capability."""
     card_payments: NotRequired[CollectFundsCardPaymentsTypedDict]
+    r"""Underwriting data for the `collect-funds.card-payments` capability."""
 
 
 class CollectFunds(BaseModel):
+    r"""Underwriting data for the collect-funds capabilities, grouped by payment method."""
+
     ach: Optional[CollectFundsAch] = None
+    r"""Underwriting data for the `collect-funds.ach` capability."""
 
     card_payments: Annotated[
         Optional[CollectFundsCardPayments], pydantic.Field(alias="cardPayments")
     ] = None
+    r"""Underwriting data for the `collect-funds.card-payments` capability."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

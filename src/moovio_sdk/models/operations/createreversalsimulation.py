@@ -3,13 +3,21 @@
 from __future__ import annotations
 from moovio_sdk.models.components import (
     authorizationsimulationasyncresponse as components_authorizationsimulationasyncresponse,
+    createreversalsimulation as components_createreversalsimulation,
     issuedcardauthorization as components_issuedcardauthorization,
 )
-from moovio_sdk.types import BaseModel
-from moovio_sdk.utils import FieldMetadata, PathParamMetadata
+from moovio_sdk.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from moovio_sdk.types.basemodel import current_filtered_dump
+from moovio_sdk.utils import FieldMetadata, PathParamMetadata, RequestMetadata
 import pydantic
-from typing import Dict, List, Union
-from typing_extensions import Annotated, TypeAliasType, TypedDict
+from pydantic import model_serializer
+from typing import Dict, List, Optional, Union
+from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 class CreateReversalSimulationRequestTypedDict(TypedDict):
@@ -17,6 +25,9 @@ class CreateReversalSimulationRequestTypedDict(TypedDict):
     r"""The Moov business account for which the card was issued."""
     authorization_id: str
     r"""The ID of the authorization to reverse."""
+    create_reversal_simulation: NotRequired[
+        components_createreversalsimulation.CreateReversalSimulationTypedDict
+    ]
 
 
 class CreateReversalSimulationRequest(BaseModel):
@@ -33,6 +44,34 @@ class CreateReversalSimulationRequest(BaseModel):
         FieldMetadata(path=PathParamMetadata(style="simple", explode=False)),
     ]
     r"""The ID of the authorization to reverse."""
+
+    create_reversal_simulation: Annotated[
+        Optional[components_createreversalsimulation.CreateReversalSimulation],
+        FieldMetadata(request=RequestMetadata(media_type="application/json")),
+    ] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["CreateReversalSimulation"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
 
 
 CreateReversalSimulationResponseResultTypedDict = TypeAliasType(

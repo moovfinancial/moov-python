@@ -36,6 +36,8 @@ value = WebhookEventType.WILDCARD_
 | `INVOICE_CREATED`              | invoice.created                |
 | `INVOICE_UPDATED`              | invoice.updated                |
 | `NETWORK_ID_UPDATED`           | networkID.updated              |
+| `PAYMENT_LINK_CREATED`         | paymentLink.created            |
+| `PAYMENT_LINK_UPDATED`         | paymentLink.updated            |
 | `PAYMENT_METHOD_ENABLED`       | paymentMethod.enabled          |
 | `PAYMENT_METHOD_DISABLED`      | paymentMethod.disabled         |
 | `REFUND_CREATED`               | refund.created                 |

@@ -30,6 +30,8 @@ class IncurredFeeTypedDict(TypedDict):
     r"""Wallet ID associated with the fee."""
     created_on: NotRequired[datetime]
     r"""Timestamp when the fee was created."""
+    billed_on: NotRequired[datetime]
+    r"""The date and time the fee was billed. Determines which statement includes the fee. Statement periods start and end in Central Time (America/Chicago). Omitted until the fee is billed."""
     fee_name: NotRequired[str]
     r"""Name of the fee."""
     amount: NotRequired[AmountDecimalTypedDict]
@@ -60,6 +62,9 @@ class IncurredFee(BaseModel):
 
     created_on: Annotated[Optional[datetime], pydantic.Field(alias="createdOn")] = None
     r"""Timestamp when the fee was created."""
+
+    billed_on: Annotated[Optional[datetime], pydantic.Field(alias="billedOn")] = None
+    r"""The date and time the fee was billed. Determines which statement includes the fee. Statement periods start and end in Central Time (America/Chicago). Omitted until the fee is billed."""
 
     fee_name: Annotated[Optional[str], pydantic.Field(alias="feeName")] = None
     r"""Name of the fee."""
@@ -106,6 +111,7 @@ class IncurredFee(BaseModel):
                 "accountID",
                 "walletID",
                 "createdOn",
+                "billedOn",
                 "feeName",
                 "amount",
                 "generatedBy",

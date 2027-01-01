@@ -33,12 +33,13 @@ class OnboardingInviteRequestTypedDict(TypedDict):
     return_url: NotRequired[str]
     r"""Optional URL to redirect the user to after they complete the onboarding process."""
     terms_of_service_url: NotRequired[str]
-    r"""Optional URL to your organization's terms of service."""
+    r"""Your terms of service URL."""
     grant_scopes: NotRequired[List[ApplicationScope]]
     r"""List of [scopes](https://docs.moov.io/api/authentication/scopes/) you grant to allow being used
     by the new account on yourself. These values are used to determine what the account onboarded can do.
     """
     prefill: NotRequired[CreateAccountTypedDict]
+    r"""Optional account details used to prefill the onboarding form for the invitee."""
 
 
 class OnboardingInviteRequest(BaseModel):
@@ -63,7 +64,7 @@ class OnboardingInviteRequest(BaseModel):
     terms_of_service_url: Annotated[
         Optional[str], pydantic.Field(alias="termsOfServiceURL")
     ] = None
-    r"""Optional URL to your organization's terms of service."""
+    r"""Your terms of service URL."""
 
     grant_scopes: Annotated[
         Optional[List[ApplicationScope]], pydantic.Field(alias="grantScopes")
@@ -73,6 +74,7 @@ class OnboardingInviteRequest(BaseModel):
     """
 
     prefill: Optional[CreateAccount] = None
+    r"""Optional account details used to prefill the onboarding form for the invitee."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

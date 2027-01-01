@@ -16,6 +16,9 @@ class TerminalApplicationErrorData(BaseModel):
     package_name: Annotated[Optional[str], pydantic.Field(alias="packageName")] = None
     sha256_digest: Annotated[Optional[str], pydantic.Field(alias="sha256Digest")] = None
     version_code: Annotated[Optional[str], pydantic.Field(alias="versionCode")] = None
+    sha256_digests: Annotated[Optional[str], pydantic.Field(alias="sha256Digests")] = (
+        None
+    )
 
 
 @dataclass(unsafe_hash=True)

@@ -96,6 +96,10 @@ if TYPE_CHECKING:
     from .addresserror import AddressError, AddressErrorTypedDict
     from .addresssuggestion import AddressSuggestion, AddressSuggestionTypedDict
     from .addressupdate import AddressUpdate, AddressUpdateTypedDict
+    from .addterminalapplicationsigningdigests import (
+        AddTerminalApplicationSigningDigests,
+        AddTerminalApplicationSigningDigestsTypedDict,
+    )
     from .adjustment import Adjustment, AdjustmentTypedDict
     from .adjustmentfees import AdjustmentFees, AdjustmentFeesTypedDict
     from .allowedscheduleerror import (
@@ -433,6 +437,10 @@ if TYPE_CHECKING:
         CreateFeePlanAgreement,
         CreateFeePlanAgreementTypedDict,
     )
+    from .createincrementalauthorizationsimulation import (
+        CreateIncrementalAuthorizationSimulation,
+        CreateIncrementalAuthorizationSimulationTypedDict,
+    )
     from .createindividualerror import (
         CreateIndividualError,
         CreateIndividualErrorGovernmentID,
@@ -542,6 +550,10 @@ if TYPE_CHECKING:
         CreateResolutionLinkTypedDict,
     )
     from .createreversal import CreateReversal, CreateReversalTypedDict
+    from .createreversalsimulation import (
+        CreateReversalSimulation,
+        CreateReversalSimulationTypedDict,
+    )
     from .createruntransfer import CreateRunTransfer, CreateRunTransferTypedDict
     from .createscheduledtransferlineitem import (
         CreateScheduledTransferLineItem,
@@ -1434,6 +1446,8 @@ if TYPE_CHECKING:
     from .sentreceipt import SentReceipt, SentReceiptTypedDict
     from .settings import Settings, SettingsTypedDict
     from .sharescopes import ShareScopes, ShareScopesTypedDict
+    from .signingdigest import SigningDigest, SigningDigestTypedDict
+    from .signingdigeststatus import SigningDigestStatus
     from .simulationissuingmerchantdata import (
         SimulationIssuingMerchantData,
         SimulationIssuingMerchantDataTypedDict,
@@ -1441,6 +1455,14 @@ if TYPE_CHECKING:
     from .simulationissuingmerchantdatavalidationerror import (
         SimulationIssuingMerchantDataValidationError,
         SimulationIssuingMerchantDataValidationErrorTypedDict,
+    )
+    from .simulationverificationdata import (
+        SimulationVerificationData,
+        SimulationVerificationDataTypedDict,
+    )
+    from .simulationverificationdatavalidationerror import (
+        SimulationVerificationDataValidationError,
+        SimulationVerificationDataValidationErrorTypedDict,
     )
     from .sourcedestinationoptions import (
         SourceDestinationOptions,
@@ -1820,6 +1842,14 @@ if TYPE_CHECKING:
         WebhookDataNetworkIDUpdated,
         WebhookDataNetworkIDUpdatedTypedDict,
     )
+    from .webhookdatapaymentlinkcreated import (
+        WebhookDataPaymentLinkCreated,
+        WebhookDataPaymentLinkCreatedTypedDict,
+    )
+    from .webhookdatapaymentlinkupdated import (
+        WebhookDataPaymentLinkUpdated,
+        WebhookDataPaymentLinkUpdatedTypedDict,
+    )
     from .webhookdatapaymentmethoddisabled import (
         WebhookDataPaymentMethodDisabled,
         WebhookDataPaymentMethodDisabledTypedDict,
@@ -1998,6 +2028,8 @@ __all__ = [
     "AchPaymentTypedDict",
     "AddCapabilities",
     "AddCapabilitiesTypedDict",
+    "AddTerminalApplicationSigningDigests",
+    "AddTerminalApplicationSigningDigestsTypedDict",
     "Address",
     "AddressError",
     "AddressErrorTypedDict",
@@ -2289,6 +2321,8 @@ __all__ = [
     "CreateEvidenceTextTypedDict",
     "CreateFeePlanAgreement",
     "CreateFeePlanAgreementTypedDict",
+    "CreateIncrementalAuthorizationSimulation",
+    "CreateIncrementalAuthorizationSimulationTypedDict",
     "CreateIndividualError",
     "CreateIndividualErrorGovernmentID",
     "CreateIndividualErrorGovernmentIDTypedDict",
@@ -2356,6 +2390,8 @@ __all__ = [
     "CreateResolutionLink",
     "CreateResolutionLinkTypedDict",
     "CreateReversal",
+    "CreateReversalSimulation",
+    "CreateReversalSimulationTypedDict",
     "CreateReversalTypedDict",
     "CreateRunTransfer",
     "CreateRunTransferTypedDict",
@@ -3067,10 +3103,17 @@ __all__ = [
     "SettingsTypedDict",
     "ShareScopes",
     "ShareScopesTypedDict",
+    "SigningDigest",
+    "SigningDigestStatus",
+    "SigningDigestTypedDict",
     "SimulationIssuingMerchantData",
     "SimulationIssuingMerchantDataTypedDict",
     "SimulationIssuingMerchantDataValidationError",
     "SimulationIssuingMerchantDataValidationErrorTypedDict",
+    "SimulationVerificationData",
+    "SimulationVerificationDataTypedDict",
+    "SimulationVerificationDataValidationError",
+    "SimulationVerificationDataValidationErrorTypedDict",
     "SourceDestinationOptions",
     "SourceDestinationOptionsTypedDict",
     "SourceSystem",
@@ -3355,6 +3398,10 @@ __all__ = [
     "WebhookDataInvoiceUpdatedTypedDict",
     "WebhookDataNetworkIDUpdated",
     "WebhookDataNetworkIDUpdatedTypedDict",
+    "WebhookDataPaymentLinkCreated",
+    "WebhookDataPaymentLinkCreatedTypedDict",
+    "WebhookDataPaymentLinkUpdated",
+    "WebhookDataPaymentLinkUpdatedTypedDict",
     "WebhookDataPaymentMethodDisabled",
     "WebhookDataPaymentMethodDisabledTypedDict",
     "WebhookDataPaymentMethodEnabled",
@@ -3501,6 +3548,8 @@ _dynamic_imports: dict[str, str] = {
     "AddressSuggestionTypedDict": ".addresssuggestion",
     "AddressUpdate": ".addressupdate",
     "AddressUpdateTypedDict": ".addressupdate",
+    "AddTerminalApplicationSigningDigests": ".addterminalapplicationsigningdigests",
+    "AddTerminalApplicationSigningDigestsTypedDict": ".addterminalapplicationsigningdigests",
     "Adjustment": ".adjustment",
     "AdjustmentTypedDict": ".adjustment",
     "AdjustmentFees": ".adjustmentfees",
@@ -3785,6 +3834,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateEvidenceTextTypedDict": ".createevidencetext",
     "CreateFeePlanAgreement": ".createfeeplanagreement",
     "CreateFeePlanAgreementTypedDict": ".createfeeplanagreement",
+    "CreateIncrementalAuthorizationSimulation": ".createincrementalauthorizationsimulation",
+    "CreateIncrementalAuthorizationSimulationTypedDict": ".createincrementalauthorizationsimulation",
     "CreateIndividualError": ".createindividualerror",
     "CreateIndividualErrorGovernmentID": ".createindividualerror",
     "CreateIndividualErrorGovernmentIDTypedDict": ".createindividualerror",
@@ -3853,6 +3904,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateResolutionLinkTypedDict": ".createresolutionlink",
     "CreateReversal": ".createreversal",
     "CreateReversalTypedDict": ".createreversal",
+    "CreateReversalSimulation": ".createreversalsimulation",
+    "CreateReversalSimulationTypedDict": ".createreversalsimulation",
     "CreateRunTransfer": ".createruntransfer",
     "CreateRunTransferTypedDict": ".createruntransfer",
     "CreateScheduledTransferLineItem": ".createscheduledtransferlineitem",
@@ -4562,10 +4615,17 @@ _dynamic_imports: dict[str, str] = {
     "SettingsTypedDict": ".settings",
     "ShareScopes": ".sharescopes",
     "ShareScopesTypedDict": ".sharescopes",
+    "SigningDigest": ".signingdigest",
+    "SigningDigestTypedDict": ".signingdigest",
+    "SigningDigestStatus": ".signingdigeststatus",
     "SimulationIssuingMerchantData": ".simulationissuingmerchantdata",
     "SimulationIssuingMerchantDataTypedDict": ".simulationissuingmerchantdata",
     "SimulationIssuingMerchantDataValidationError": ".simulationissuingmerchantdatavalidationerror",
     "SimulationIssuingMerchantDataValidationErrorTypedDict": ".simulationissuingmerchantdatavalidationerror",
+    "SimulationVerificationData": ".simulationverificationdata",
+    "SimulationVerificationDataTypedDict": ".simulationverificationdata",
+    "SimulationVerificationDataValidationError": ".simulationverificationdatavalidationerror",
+    "SimulationVerificationDataValidationErrorTypedDict": ".simulationverificationdatavalidationerror",
     "SourceDestinationOptions": ".sourcedestinationoptions",
     "SourceDestinationOptionsTypedDict": ".sourcedestinationoptions",
     "SourceSystem": ".sourcesystem",
@@ -4854,6 +4914,10 @@ _dynamic_imports: dict[str, str] = {
     "WebhookDataInvoiceUpdatedTypedDict": ".webhookdatainvoiceupdated",
     "WebhookDataNetworkIDUpdated": ".webhookdatanetworkidupdated",
     "WebhookDataNetworkIDUpdatedTypedDict": ".webhookdatanetworkidupdated",
+    "WebhookDataPaymentLinkCreated": ".webhookdatapaymentlinkcreated",
+    "WebhookDataPaymentLinkCreatedTypedDict": ".webhookdatapaymentlinkcreated",
+    "WebhookDataPaymentLinkUpdated": ".webhookdatapaymentlinkupdated",
+    "WebhookDataPaymentLinkUpdatedTypedDict": ".webhookdatapaymentlinkupdated",
     "WebhookDataPaymentMethodDisabled": ".webhookdatapaymentmethoddisabled",
     "WebhookDataPaymentMethodDisabledTypedDict": ".webhookdatapaymentmethoddisabled",
     "WebhookDataPaymentMethodEnabled": ".webhookdatapaymentmethodenabled",

@@ -36,8 +36,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param statuses: Optional, comma-separated statuses of the activity to filter results.
@@ -159,8 +159,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param statuses: Optional, comma-separated statuses of the activity to filter results.
@@ -478,8 +478,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param start_date_time: Optional date-time which inclusively filters all authorizations created after this date-time.
@@ -599,8 +599,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param start_date_time: Optional date-time which inclusively filters all authorizations created after this date-time.
@@ -919,8 +919,8 @@ class IssuingTransactions(BaseSDK):
 
         :param account_id: The Moov business account for which cards have been issued.
         :param authorization_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1026,8 +1026,8 @@ class IssuingTransactions(BaseSDK):
 
         :param account_id: The Moov business account for which cards have been issued.
         :param authorization_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1136,8 +1136,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param merchant_name: Optional case-insensitive substring match on the merchant name to filter results.
@@ -1255,8 +1255,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param merchant_name: Optional case-insensitive substring match on the merchant name to filter results.

@@ -99,6 +99,10 @@ if TYPE_CHECKING:
         ImageRequestValidationError,
         ImageRequestValidationErrorData,
     )
+    from .incrementalauthorizationsimulationvalidationerror import (
+        IncrementalAuthorizationSimulationValidationError,
+        IncrementalAuthorizationSimulationValidationErrorData,
+    )
     from .invoicenotificationerror import (
         InvoiceNotificationError,
         InvoiceNotificationErrorData,
@@ -155,6 +159,10 @@ if TYPE_CHECKING:
     )
     from .requestcarderror import RequestCardError, RequestCardErrorData
     from .responsevalidationerror import ResponseValidationError
+    from .reversalsimulationvalidationerror import (
+        ReversalSimulationValidationError,
+        ReversalSimulationValidationErrorData,
+    )
     from .reversalvalidationerror import (
         ReversalValidationError,
         ReversalValidationErrorData,
@@ -279,6 +287,8 @@ __all__ = [
     "ImageMetadataValidationErrorData",
     "ImageRequestValidationError",
     "ImageRequestValidationErrorData",
+    "IncrementalAuthorizationSimulationValidationError",
+    "IncrementalAuthorizationSimulationValidationErrorData",
     "InvoiceNotificationError",
     "InvoiceNotificationErrorData",
     "InvoiceNotificationRateLimitedError",
@@ -320,6 +330,8 @@ __all__ = [
     "RequestCardError",
     "RequestCardErrorData",
     "ResponseValidationError",
+    "ReversalSimulationValidationError",
+    "ReversalSimulationValidationErrorData",
     "ReversalValidationError",
     "ReversalValidationErrorData",
     "RevokeTokenRequestError",
@@ -426,6 +438,8 @@ _dynamic_imports: dict[str, str] = {
     "ImageMetadataValidationErrorData": ".imagemetadatavalidationerror",
     "ImageRequestValidationError": ".imagerequestvalidationerror",
     "ImageRequestValidationErrorData": ".imagerequestvalidationerror",
+    "IncrementalAuthorizationSimulationValidationError": ".incrementalauthorizationsimulationvalidationerror",
+    "IncrementalAuthorizationSimulationValidationErrorData": ".incrementalauthorizationsimulationvalidationerror",
     "InvoiceNotificationError": ".invoicenotificationerror",
     "InvoiceNotificationErrorData": ".invoicenotificationerror",
     "InvoiceNotificationRateLimitedError": ".invoicenotificationratelimitederror",
@@ -468,6 +482,8 @@ _dynamic_imports: dict[str, str] = {
     "RequestCardError": ".requestcarderror",
     "RequestCardErrorData": ".requestcarderror",
     "ResponseValidationError": ".responsevalidationerror",
+    "ReversalSimulationValidationError": ".reversalsimulationvalidationerror",
+    "ReversalSimulationValidationErrorData": ".reversalsimulationvalidationerror",
     "ReversalValidationError": ".reversalvalidationerror",
     "ReversalValidationErrorData": ".reversalvalidationerror",
     "RevokeTokenRequestError": ".revoketokenrequesterror",

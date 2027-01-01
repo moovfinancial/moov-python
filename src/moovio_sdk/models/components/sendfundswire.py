@@ -16,13 +16,19 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class SendFundsWireTypedDict(TypedDict):
+    r"""Underwriting data for the `send-funds.wire` capability."""
+
     estimated_activity: NotRequired[EstimatedActivityTypedDict]
+    r"""Estimated transaction activity for sending funds by wire."""
 
 
 class SendFundsWire(BaseModel):
+    r"""Underwriting data for the `send-funds.wire` capability."""
+
     estimated_activity: Annotated[
         Optional[EstimatedActivity], pydantic.Field(alias="estimatedActivity")
     ] = None
+    r"""Estimated transaction activity for sending funds by wire."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

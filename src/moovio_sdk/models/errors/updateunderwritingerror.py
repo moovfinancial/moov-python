@@ -29,12 +29,15 @@ class UpdateUnderwritingErrorErrorTypedDict(TypedDict):
     volume_by_customer_type: NotRequired[
         components_volumebycustomertypeerror.VolumeByCustomerTypeErrorTypedDict
     ]
+    r"""Validation errors for `volumeByCustomerType`."""
     card_volume_distribution: NotRequired[
         components_cardvolumedistributionerror.CardVolumeDistributionErrorTypedDict
     ]
+    r"""Validation errors for `cardVolumeDistribution`."""
     fulfillment: NotRequired[
         components_fulfillmentdetailserror.FulfillmentDetailsErrorTypedDict
     ]
+    r"""Validation errors for `fulfillment`."""
 
 
 class UpdateUnderwritingErrorError(BaseModel):
@@ -54,15 +57,18 @@ class UpdateUnderwritingErrorError(BaseModel):
         Optional[components_volumebycustomertypeerror.VolumeByCustomerTypeError],
         pydantic.Field(alias="volumeByCustomerType"),
     ] = None
+    r"""Validation errors for `volumeByCustomerType`."""
 
     card_volume_distribution: Annotated[
         Optional[components_cardvolumedistributionerror.CardVolumeDistributionError],
         pydantic.Field(alias="cardVolumeDistribution"),
     ] = None
+    r"""Validation errors for `cardVolumeDistribution`."""
 
     fulfillment: Optional[
         components_fulfillmentdetailserror.FulfillmentDetailsError
     ] = None
+    r"""Validation errors for `fulfillment`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

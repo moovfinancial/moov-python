@@ -764,8 +764,8 @@ class Transfers(BaseSDK):
         :param authorization_i_ds: Optional comma-separated authorization IDs.
         :param invoice_i_ds: Optional comma-separated invoice IDs.
         :param transfer_types: Optional, comma-separated transfer types by which the response is filtered.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param cursor: Opaque cursor from a previous response's `X-Next-Cursor` header. Reuse the same filters and `count` between pages.
             Cannot be combined with a nonzero `skip`.
         :param retries: Override the default retry configuration for this method
@@ -929,8 +929,8 @@ class Transfers(BaseSDK):
         :param authorization_i_ds: Optional comma-separated authorization IDs.
         :param invoice_i_ds: Optional comma-separated invoice IDs.
         :param transfer_types: Optional, comma-separated transfer types by which the response is filtered.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param cursor: Opaque cursor from a previous response's `X-Next-Cursor` header. Reuse the same filters and `count` between pages.
             Cannot be combined with a nonzero `skip`.
         :param retries: Override the default retry configuration for this method

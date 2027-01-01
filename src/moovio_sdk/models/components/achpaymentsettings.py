@@ -7,13 +7,17 @@ from typing_extensions import Annotated, TypedDict
 
 
 class ACHPaymentSettingsTypedDict(TypedDict):
+    r"""User provided settings to manage ACH payments."""
+
     company_name: str
-    r"""The description that shows up on ACH transactions. This will default to the account's display name on account creation."""
+    r"""The description that shows up on ACH transactions. This will default to the account's display name on account creation. If `displayName` is longer than 16 characters, it will be truncated."""
 
 
 class ACHPaymentSettings(BaseModel):
+    r"""User provided settings to manage ACH payments."""
+
     company_name: Annotated[str, pydantic.Field(alias="companyName")]
-    r"""The description that shows up on ACH transactions. This will default to the account's display name on account creation."""
+    r"""The description that shows up on ACH transactions. This will default to the account's display name on account creation. If `displayName` is longer than 16 characters, it will be truncated."""
 
 
 try:
