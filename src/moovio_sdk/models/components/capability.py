@@ -41,6 +41,7 @@ class CapabilityTypedDict(TypedDict):
     requirements: NotRequired[CapabilityRequirementTypedDict]
     r"""Represents individual and business data necessary to facilitate the enabling of a capability for an account."""
     disabled_reason: NotRequired[str]
+    r"""The reason the capability was disabled. Present when `status` is `disabled`."""
     disabled_on: NotRequired[datetime]
 
 
@@ -74,6 +75,7 @@ class Capability(BaseModel):
     disabled_reason: Annotated[
         Optional[str], pydantic.Field(alias="disabledReason")
     ] = None
+    r"""The reason the capability was disabled. Present when `status` is `disabled`."""
 
     disabled_on: Annotated[Optional[datetime], pydantic.Field(alias="disabledOn")] = (
         None

@@ -32,6 +32,7 @@ class CreateRepresentativeTypedDict(TypedDict):
     address: NotRequired[AddressTypedDict]
     birth_date: NotRequired[BirthDateTypedDict]
     government_id: NotRequired[GovernmentIDTypedDict]
+    r"""A government ID, such as an SSN or ITIN."""
     responsibilities: NotRequired[RepresentativeResponsibilitiesTypedDict]
     r"""Describes the job responsibilities of a business representative."""
 
@@ -52,6 +53,7 @@ class CreateRepresentative(BaseModel):
     government_id: Annotated[
         Optional[GovernmentID], pydantic.Field(alias="governmentID")
     ] = None
+    r"""A government ID, such as an SSN or ITIN."""
 
     responsibilities: Optional[RepresentativeResponsibilities] = None
     r"""Describes the job responsibilities of a business representative."""

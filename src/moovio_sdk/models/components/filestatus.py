@@ -6,8 +6,6 @@ from moovio_sdk import utils
 
 
 class FileStatus(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""The file's status."""
-
     PENDING = "pending"
     APPROVED = "approved"
     REJECTED = "rejected"

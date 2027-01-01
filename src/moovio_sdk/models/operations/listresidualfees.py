@@ -21,8 +21,9 @@ class ListResidualFeesRequestTypedDict(TypedDict):
     residual_id: str
     r"""Unique identifier for this residual payment calculation."""
     skip: NotRequired[int]
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
     start_date_time: NotRequired[str]
     r"""Optional date-time to inclusively filter all fees created after this date-time."""
     end_date_time: NotRequired[str]
@@ -47,12 +48,13 @@ class ListResidualFeesRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
 
     count: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     start_date_time: Annotated[
         Optional[str],

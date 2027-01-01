@@ -15,7 +15,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class GeneratedByTypedDict(TypedDict):
-    r"""The entity that generated the fee."""
+    r"""Object indicating what generated the fee (TransferID, CardID, DisputeID, AccountID, or BankAccountID)."""
 
     transfer_id: NotRequired[str]
     r"""A unique identifier for a Moov resource. Supports UUID format (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx) or typed format with base32-encoded UUID and type suffix (e.g., kuoaydiojf7uszaokc2ggnaaaa_xfer)."""
@@ -32,7 +32,7 @@ class GeneratedByTypedDict(TypedDict):
 
 
 class GeneratedBy(BaseModel):
-    r"""The entity that generated the fee."""
+    r"""Object indicating what generated the fee (TransferID, CardID, DisputeID, AccountID, or BankAccountID)."""
 
     transfer_id: Annotated[Optional[str], pydantic.Field(alias="transferID")] = None
     r"""A unique identifier for a Moov resource. Supports UUID format (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx) or typed format with base32-encoded UUID and type suffix (e.g., kuoaydiojf7uszaokc2ggnaaaa_xfer)."""

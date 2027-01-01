@@ -14,7 +14,7 @@ class IndustryTaxonomyTypedDict(TypedDict):
     display_name: str
     r"""Display name of the industry"""
     category: str
-    r"""Category slug"""
+    r"""Identifier for the broader category the industry belongs to."""
     category_display_name: str
     r"""Human-readable category label"""
     default_mcc: str
@@ -31,7 +31,7 @@ class IndustryTaxonomy(BaseModel):
     r"""Display name of the industry"""
 
     category: str
-    r"""Category slug"""
+    r"""Identifier for the broader category the industry belongs to."""
 
     category_display_name: Annotated[str, pydantic.Field(alias="categoryDisplayName")]
     r"""Human-readable category label"""

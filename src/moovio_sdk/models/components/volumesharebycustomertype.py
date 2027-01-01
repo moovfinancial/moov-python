@@ -14,17 +14,27 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class VolumeShareByCustomerTypeTypedDict(TypedDict):
+    r"""The percentage of transactions by customer type. The percentages should total 100."""
+
     business: NotRequired[int]
+    r"""Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100."""
     consumer: NotRequired[int]
+    r"""Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100."""
     p2p: NotRequired[int]
+    r"""Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100."""
 
 
 class VolumeShareByCustomerType(BaseModel):
+    r"""The percentage of transactions by customer type. The percentages should total 100."""
+
     business: Optional[int] = None
+    r"""Percentage of transactions with business customers (B2B). Minimum value is 0, maximum is 100."""
 
     consumer: Optional[int] = None
+    r"""Percentage of transactions with consumers (B2C). Minimum value is 0, maximum is 100."""
 
     p2p: Optional[int] = None
+    r"""Percentage of transactions that are person-to-person (P2P). Minimum value is 0, maximum is 100."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
