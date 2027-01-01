@@ -24,8 +24,9 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class ListInvoicesRequestTypedDict(TypedDict):
     account_id: str
     skip: NotRequired[int]
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
     status: NotRequired[components_invoicestatus.InvoiceStatus]
     customer_account_id: NotRequired[str]
     created_start_date_time: NotRequired[datetime]
@@ -45,12 +46,13 @@ class ListInvoicesRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
 
     count: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     status: Annotated[
         Optional[components_invoicestatus.InvoiceStatus],

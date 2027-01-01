@@ -28,6 +28,7 @@ class PatchIndividualTypedDict(TypedDict):
     address: NotRequired[AddressUpdateTypedDict]
     birth_date: NotRequired[BirthDateUpdateTypedDict]
     government_id: NotRequired[GovernmentIDTypedDict]
+    r"""A government ID, such as an SSN or ITIN."""
 
 
 class PatchIndividual(BaseModel):
@@ -48,6 +49,7 @@ class PatchIndividual(BaseModel):
     government_id: Annotated[
         Optional[GovernmentID], pydantic.Field(alias="governmentID")
     ] = None
+    r"""A government ID, such as an SSN or ITIN."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

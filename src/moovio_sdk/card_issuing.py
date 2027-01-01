@@ -492,8 +492,8 @@ class CardIssuing(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which the cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param states: Optional, comma-separated states to filter the Moov list issued cards response. For example `active,closed`
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param retries: Override the default retry configuration for this method
@@ -600,8 +600,8 @@ class CardIssuing(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which the cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param states: Optional, comma-separated states to filter the Moov list issued cards response. For example `active,closed`
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param retries: Override the default retry configuration for this method

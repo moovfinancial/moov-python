@@ -39,10 +39,10 @@ class Onboarding(BaseSDK):
             account. These values are used to determine what information to collect from the user during onboarding.
         :param fee_plan_codes: List of fee plan codes to assign the account created by the invitee.
         :param return_url: Optional URL to redirect the user to after they complete the onboarding process.
-        :param terms_of_service_url: Optional URL to your organization's terms of service.
+        :param terms_of_service_url: Your terms of service URL.
         :param grant_scopes: List of [scopes](https://docs.moov.io/api/authentication/scopes/) you grant to allow being used
             by the new account on yourself. These values are used to determine what the account onboarded can do.
-        :param prefill:
+        :param prefill: Optional account details used to prefill the onboarding form for the invitee.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -174,10 +174,10 @@ class Onboarding(BaseSDK):
             account. These values are used to determine what information to collect from the user during onboarding.
         :param fee_plan_codes: List of fee plan codes to assign the account created by the invitee.
         :param return_url: Optional URL to redirect the user to after they complete the onboarding process.
-        :param terms_of_service_url: Optional URL to your organization's terms of service.
+        :param terms_of_service_url: Your terms of service URL.
         :param grant_scopes: List of [scopes](https://docs.moov.io/api/authentication/scopes/) you grant to allow being used
             by the new account on yourself. These values are used to determine what the account onboarded can do.
-        :param prefill:
+        :param prefill: Optional account details used to prefill the onboarding form for the invitee.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

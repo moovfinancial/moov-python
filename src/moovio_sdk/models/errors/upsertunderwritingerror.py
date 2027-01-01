@@ -23,9 +23,11 @@ class UpsertUnderwritingErrorData(BaseModel):
     geographic_reach: Annotated[
         Optional[str], pydantic.Field(alias="geographicReach")
     ] = None
+    r"""Error message for `geographicReach`."""
     business_presence: Annotated[
         Optional[str], pydantic.Field(alias="businessPresence")
     ] = None
+    r"""Error message for `businessPresence`."""
     pending_litigation: Annotated[
         Optional[str], pydantic.Field(alias="pendingLitigation")
     ] = None
@@ -35,6 +37,7 @@ class UpsertUnderwritingErrorData(BaseModel):
         ],
         pydantic.Field(alias="volumeShareByCustomerType"),
     ] = None
+    r"""Validation errors for `volumeShareByCustomerType`."""
     collect_funds: Annotated[
         Optional[components_collectfundserror.CollectFundsError],
         pydantic.Field(alias="collectFunds"),
@@ -43,6 +46,7 @@ class UpsertUnderwritingErrorData(BaseModel):
         Optional[components_moneytransfererror.MoneyTransferError],
         pydantic.Field(alias="moneyTransfer"),
     ] = None
+    r"""Validation errors for `moneyTransfer`."""
     send_funds: Annotated[
         Optional[components_sendfundserror.SendFundsError],
         pydantic.Field(alias="sendFunds"),
@@ -61,13 +65,16 @@ class UpsertUnderwritingErrorData(BaseModel):
         Optional[components_volumebycustomertypeerror.VolumeByCustomerTypeError],
         pydantic.Field(alias="volumeByCustomerType"),
     ] = None
+    r"""Validation errors for `volumeByCustomerType`."""
     card_volume_distribution: Annotated[
         Optional[components_cardvolumedistributionerror.CardVolumeDistributionError],
         pydantic.Field(alias="cardVolumeDistribution"),
     ] = None
+    r"""Validation errors for `cardVolumeDistribution`."""
     fulfillment: Optional[
         components_fulfillmentdetailserror.FulfillmentDetailsError
     ] = None
+    r"""Validation errors for `fulfillment`."""
 
 
 @dataclass(unsafe_hash=True)

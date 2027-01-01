@@ -15,18 +15,26 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class VolumeByCustomerTypeErrorTypedDict(TypedDict):
+    r"""Validation errors for `volumeByCustomerType`."""
+
     business_to_business_percentage: NotRequired[str]
+    r"""Error message for `businessToBusinessPercentage`."""
     consumer_to_business_percentage: NotRequired[str]
+    r"""Error message for `consumerToBusinessPercentage`."""
 
 
 class VolumeByCustomerTypeError(BaseModel):
+    r"""Validation errors for `volumeByCustomerType`."""
+
     business_to_business_percentage: Annotated[
         Optional[str], pydantic.Field(alias="businessToBusinessPercentage")
     ] = None
+    r"""Error message for `businessToBusinessPercentage`."""
 
     consumer_to_business_percentage: Annotated[
         Optional[str], pydantic.Field(alias="consumerToBusinessPercentage")
     ] = None
+    r"""Error message for `consumerToBusinessPercentage`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

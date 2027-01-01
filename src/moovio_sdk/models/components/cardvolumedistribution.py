@@ -7,26 +7,38 @@ from typing_extensions import Annotated, TypedDict
 
 
 class CardVolumeDistributionTypedDict(TypedDict):
+    r"""Describes the distribution of card transactions by payment type. Should total 100."""
+
     ecommerce_percentage: int
+    r"""Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum is 100."""
     card_present_percentage: int
+    r"""Percentage of card transactions that are in-person payments with the card present. Minimum value is 0, maximum is 100."""
     mail_or_phone_percentage: int
+    r"""Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100."""
     debt_repayment_percentage: int
+    r"""Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100."""
 
 
 class CardVolumeDistribution(BaseModel):
+    r"""Describes the distribution of card transactions by payment type. Should total 100."""
+
     ecommerce_percentage: Annotated[int, pydantic.Field(alias="ecommercePercentage")]
+    r"""Percentage of card transactions that are online (e-commerce) payments. Minimum value is 0, maximum is 100."""
 
     card_present_percentage: Annotated[
         int, pydantic.Field(alias="cardPresentPercentage")
     ]
+    r"""Percentage of card transactions that are in-person payments with the card present. Minimum value is 0, maximum is 100."""
 
     mail_or_phone_percentage: Annotated[
         int, pydantic.Field(alias="mailOrPhonePercentage")
     ]
+    r"""Percentage of card transactions that are mail or phone payments. Minimum value is 0, maximum is 100."""
 
     debt_repayment_percentage: Annotated[
         int, pydantic.Field(alias="debtRepaymentPercentage")
     ]
+    r"""Percentage of card transactions that are debt repayments. Minimum value is 0, maximum is 100."""
 
 
 try:
