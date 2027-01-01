@@ -17,7 +17,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class CreateFeePlanAgreementTypedDict(TypedDict):
     plan_id: str
     r"""A unique identifier for a fee plan: the pricing terms, such as flat-rate or cost-plus, that an account
-    is charged under its fee plan agreement. Use GET /accounts/{accountID}/fee-plans to list the fee plans
+    is charged under its fee plan agreement. Use [GET /accounts/{accountID}/fee-plans](https://docs.moov.io/api/moov-accounts/billing/list-plans/) to list the fee plans
     available to assign to a given account.
     """
     prior_agreement_id: NotRequired[str]
@@ -32,7 +32,7 @@ class CreateFeePlanAgreementTypedDict(TypedDict):
 class CreateFeePlanAgreement(BaseModel):
     plan_id: Annotated[str, pydantic.Field(alias="planID")]
     r"""A unique identifier for a fee plan: the pricing terms, such as flat-rate or cost-plus, that an account
-    is charged under its fee plan agreement. Use GET /accounts/{accountID}/fee-plans to list the fee plans
+    is charged under its fee plan agreement. Use [GET /accounts/{accountID}/fee-plans](https://docs.moov.io/api/moov-accounts/billing/list-plans/) to list the fee plans
     available to assign to a given account.
     """
 

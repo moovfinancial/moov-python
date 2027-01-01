@@ -22,6 +22,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CreateBusinessProfileTypedDict(TypedDict):
+    r"""Note - Sole proprietors need to be onboarded as business accounts."""
+
     legal_business_name: str
     r"""The legal name under which the entity is registered."""
     doing_business_as: NotRequired[str]
@@ -29,10 +31,12 @@ class CreateBusinessProfileTypedDict(TypedDict):
     business_type: NotRequired[BusinessType]
     r"""The type of entity represented by this business."""
     address: NotRequired[AddressTypedDict]
+    r"""Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent."""
     phone: NotRequired[PhoneNumberTypedDict]
     email: NotRequired[str]
     website: NotRequired[str]
     description: NotRequired[str]
+    r"""A short description of the business."""
     tax_id: NotRequired[TaxIDTypedDict]
     r"""An EIN (employer identification number) for the business. For sole proprietors, an SSN can be used as the EIN."""
     industry_codes: NotRequired[IndustryCodesTypedDict]
@@ -43,6 +47,8 @@ class CreateBusinessProfileTypedDict(TypedDict):
 
 
 class CreateBusinessProfile(BaseModel):
+    r"""Note - Sole proprietors need to be onboarded as business accounts."""
+
     legal_business_name: Annotated[str, pydantic.Field(alias="legalBusinessName")]
     r"""The legal name under which the entity is registered."""
 
@@ -57,6 +63,7 @@ class CreateBusinessProfile(BaseModel):
     r"""The type of entity represented by this business."""
 
     address: Optional[Address] = None
+    r"""Business address - cannot be a PO box, commercial mailing receiving agency, or registered agent."""
 
     phone: Optional[PhoneNumber] = None
 
@@ -65,6 +72,7 @@ class CreateBusinessProfile(BaseModel):
     website: Optional[str] = None
 
     description: Optional[str] = None
+    r"""A short description of the business."""
 
     tax_id: Annotated[Optional[TaxID], pydantic.Field(alias="taxID")] = None
     r"""An EIN (employer identification number) for the business. For sole proprietors, an SSN can be used as the EIN."""

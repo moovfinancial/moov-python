@@ -18,13 +18,19 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class TermsOfServicePayloadUpdateTypedDict(TypedDict):
+    r"""Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities."""
+
     token: NotRequired[str]
+    r"""Generate a token with the [Terms of Service endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/)."""
     manual: NotRequired[ManualTermsOfServiceUpdateTypedDict]
     r"""Describes the acceptance of the Terms of Service. All data is required, and must be from the user."""
 
 
 class TermsOfServicePayloadUpdate(BaseModel):
+    r"""Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities."""
+
     token: Optional[str] = None
+    r"""Generate a token with the [Terms of Service endpoint](https://docs.moov.io/api/moov-accounts/accounts/get-tos/)."""
 
     manual: Optional[ManualTermsOfServiceUpdate] = None
     r"""Describes the acceptance of the Terms of Service. All data is required, and must be from the user."""
