@@ -17,7 +17,7 @@ class FileUploadMetadataTypedDict(TypedDict):
     r"""Additional metadata to be stored with the file."""
 
     representative_id: NotRequired[str]
-    r"""The representative ID that the file is for. Required when filePurpose is `representativeVerification`."""
+    r"""The representative ID whom the file is for. Required when `filePurpose` is `representativeVerification`."""
     comment: NotRequired[str]
     r"""Comments or notes about the file."""
 
@@ -26,7 +26,7 @@ class FileUploadMetadata(BaseModel):
     r"""Additional metadata to be stored with the file."""
 
     representative_id: Optional[str] = None
-    r"""The representative ID that the file is for. Required when filePurpose is `representativeVerification`."""
+    r"""The representative ID whom the file is for. Required when `filePurpose` is `representativeVerification`."""
 
     comment: Optional[str] = None
     r"""Comments or notes about the file."""

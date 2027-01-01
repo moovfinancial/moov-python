@@ -18,7 +18,7 @@ class CardPaymentSettingsTypedDict(TypedDict):
     r"""User provided settings to manage card payments. This data is only allowed on a business account."""
 
     statement_descriptor: NotRequired[str]
-    r"""The description that shows up on credit card transactions. This will default to the accounts display name on account creation."""
+    r"""The description that shows up on credit card transactions. This will default to the account's display name on account creation. If `displayName` is longer than 22 characters, it will be truncated."""
 
 
 class CardPaymentSettings(BaseModel):
@@ -27,7 +27,7 @@ class CardPaymentSettings(BaseModel):
     statement_descriptor: Annotated[
         Optional[str], pydantic.Field(alias="statementDescriptor")
     ] = None
-    r"""The description that shows up on credit card transactions. This will default to the accounts display name on account creation."""
+    r"""The description that shows up on credit card transactions. This will default to the account's display name on account creation. If `displayName` is longer than 22 characters, it will be truncated."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

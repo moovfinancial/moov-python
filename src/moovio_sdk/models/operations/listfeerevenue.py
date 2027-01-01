@@ -20,8 +20,9 @@ class ListFeeRevenueRequestTypedDict(TypedDict):
     account_id: str
     r"""The Partner's AccountID."""
     skip: NotRequired[int]
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
     transfer_id: NotRequired[str]
     r"""Optional transfer ID to filter the results by."""
     dispute_id: NotRequired[str]
@@ -46,12 +47,13 @@ class ListFeeRevenueRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
 
     count: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     transfer_id: Annotated[
         Optional[str],
