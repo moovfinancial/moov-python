@@ -231,6 +231,8 @@ class UpdateRepresentativeItin(BaseModel):
 
 
 class UpdateRepresentativeGovernmentIDTypedDict(TypedDict):
+    r"""A government ID, such as an SSN or ITIN."""
+
     ssn: NotRequired[UpdateRepresentativeSsnTypedDict]
     r"""Social security number."""
     itin: NotRequired[UpdateRepresentativeItinTypedDict]
@@ -238,6 +240,8 @@ class UpdateRepresentativeGovernmentIDTypedDict(TypedDict):
 
 
 class UpdateRepresentativeGovernmentID(BaseModel):
+    r"""A government ID, such as an SSN or ITIN."""
+
     ssn: Optional[UpdateRepresentativeSsn] = None
     r"""Social security number."""
 

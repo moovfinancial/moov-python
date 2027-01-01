@@ -32,7 +32,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 python:
-  version: 26.7.9
+  version: 26.7.10
   additionalDependencies:
     dev: {}
     main: {}

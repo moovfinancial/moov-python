@@ -54,7 +54,7 @@ class Accounts(BaseSDK):
         :param account_type:
         :param profile:
         :param metadata: Free-form key-value pair list. Useful for storing information that is not captured elsewhere.
-        :param terms_of_service:
+        :param terms_of_service: Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
         :param foreign_id: Optional alias from a foreign/external system which can be used to reference this resource.
         :param customer_support: User-provided information that can be displayed on credit card transactions for customers to use when
             contacting a customer support team. This data is only allowed on a business account.
@@ -215,7 +215,7 @@ class Accounts(BaseSDK):
         :param account_type:
         :param profile:
         :param metadata: Free-form key-value pair list. Useful for storing information that is not captured elsewhere.
-        :param terms_of_service:
+        :param terms_of_service: Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
         :param foreign_id: Optional alias from a foreign/external system which can be used to reference this resource.
         :param customer_support: User-provided information that can be displayed on credit card transactions for customers to use when
             contacting a customer support team. This data is only allowed on a business account.
@@ -353,8 +353,9 @@ class Accounts(BaseSDK):
         r"""List or search accounts to which the caller is connected.
 
         All supported query parameters are optional. If none are provided the response will include all connected accounts.
-        Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and
-        return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+        Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+        Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
         To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
         to specify the `/accounts.read` scope.
@@ -385,8 +386,8 @@ class Accounts(BaseSDK):
             If true, the response will include disconnected accounts.
         :param capability: Filter connected accounts by the capability.
         :param capability_status: Filter connected accounts by the capability.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -496,8 +497,9 @@ class Accounts(BaseSDK):
         r"""List or search accounts to which the caller is connected.
 
         All supported query parameters are optional. If none are provided the response will include all connected accounts.
-        Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and
-        return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+        Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+        Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
         To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
         to specify the `/accounts.read` scope.
@@ -528,8 +530,8 @@ class Accounts(BaseSDK):
             If true, the response will include disconnected accounts.
         :param capability: Filter connected accounts by the capability.
         :param capability_status: Filter connected accounts by the capability.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -860,8 +862,8 @@ class Accounts(BaseSDK):
         :param profile: Describes the fields available when patching a profile.
             Each object can be patched independent of patching the other fields.
         :param metadata:
-        :param terms_of_service:
-        :param foreign_id:
+        :param terms_of_service: Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
+        :param foreign_id: Optional alias from a foreign/external system which can be used to reference this resource.
         :param customer_support:
         :param settings:
         :param retries: Override the default retry configuration for this method
@@ -1023,8 +1025,8 @@ class Accounts(BaseSDK):
         :param profile: Describes the fields available when patching a profile.
             Each object can be patched independent of patching the other fields.
         :param metadata:
-        :param terms_of_service:
-        :param foreign_id:
+        :param terms_of_service: Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities.
+        :param foreign_id: Optional alias from a foreign/external system which can be used to reference this resource.
         :param customer_support:
         :param settings:
         :param retries: Override the default retry configuration for this method
@@ -1360,8 +1362,9 @@ class Accounts(BaseSDK):
         r"""List or search accounts to which the caller is connected.
 
         All supported query parameters are optional. If none are provided the response will include all connected accounts.
-        Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and
-        return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+        Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+        Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
         To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
         to specify the `/accounts.read` scope.
@@ -1393,8 +1396,8 @@ class Accounts(BaseSDK):
             If true, the response will include disconnected accounts.
         :param capability: Filter connected accounts by the capability.
         :param capability_status: Filter connected accounts by the capability.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1506,8 +1509,9 @@ class Accounts(BaseSDK):
         r"""List or search accounts to which the caller is connected.
 
         All supported query parameters are optional. If none are provided the response will include all connected accounts.
-        Pagination is supported via the `skip` and `count` query parameters. Searching by name and email will overlap and
-        return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
+        Pagination is supported via the `skip` and `count` query parameters. For example, `skip=200&count=200` returns the second page.
+
+        Searching by name and email will overlap and return results based on relevance. Accounts with AccountType `guest` will not be included in the response.
 
         To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/) you'll need
         to specify the `/accounts.read` scope.
@@ -1539,8 +1543,8 @@ class Accounts(BaseSDK):
             If true, the response will include disconnected accounts.
         :param capability: Filter connected accounts by the capability.
         :param capability_status: Filter connected accounts by the capability.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

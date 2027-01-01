@@ -7,18 +7,26 @@ from typing_extensions import Annotated, TypedDict
 
 
 class VolumeByCustomerTypeTypedDict(TypedDict):
+    r"""The percentage of transactions by customer type. Should total 100."""
+
     business_to_business_percentage: int
+    r"""Percentage of transactions that are business-to-business (B2B). Minimum value is 0, maximum is 100."""
     consumer_to_business_percentage: int
+    r"""Percentage of transactions that are consumer-to-business (C2B). Minimum value is 0, maximum is 100."""
 
 
 class VolumeByCustomerType(BaseModel):
+    r"""The percentage of transactions by customer type. Should total 100."""
+
     business_to_business_percentage: Annotated[
         int, pydantic.Field(alias="businessToBusinessPercentage")
     ]
+    r"""Percentage of transactions that are business-to-business (B2B). Minimum value is 0, maximum is 100."""
 
     consumer_to_business_percentage: Annotated[
         int, pydantic.Field(alias="consumerToBusinessPercentage")
     ]
+    r"""Percentage of transactions that are consumer-to-business (C2B). Minimum value is 0, maximum is 100."""
 
 
 try:

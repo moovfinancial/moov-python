@@ -32,7 +32,7 @@ class ResolutionLinks(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/profile.write`, `/accounts/{accountID}/representatives.write` and `/accounts/{accountID}/files.write` scopes.
 
         :param account_id:
-        :param recipient: The recipient contact information for the resolution link.
+        :param recipient: Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but not both.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -156,7 +156,7 @@ class ResolutionLinks(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/profile.write`, `/accounts/{accountID}/representatives.write` and `/accounts/{accountID}/files.write` scopes.
 
         :param account_id:
-        :param recipient: The recipient contact information for the resolution link.
+        :param recipient: Contact information for the recipient of a resolution link. Provide either `email` or `phone`, but not both.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

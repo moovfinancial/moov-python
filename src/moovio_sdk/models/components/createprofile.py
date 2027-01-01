@@ -21,12 +21,14 @@ from typing_extensions import NotRequired, TypedDict
 class CreateProfileTypedDict(TypedDict):
     individual: NotRequired[CreateIndividualProfileTypedDict]
     business: NotRequired[CreateBusinessProfileTypedDict]
+    r"""Note - Sole proprietors need to be onboarded as business accounts."""
 
 
 class CreateProfile(BaseModel):
     individual: Optional[CreateIndividualProfile] = None
 
     business: Optional[CreateBusinessProfile] = None
+    r"""Note - Sole proprietors need to be onboarded as business accounts."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

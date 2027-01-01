@@ -6,6 +6,8 @@ from moovio_sdk import utils
 
 
 class BusinessPresence(str, Enum, metaclass=utils.OpenEnumMeta):
+    r"""How the business operates and interacts with its customers."""
+
     COMMERCIAL_OFFICE = "commercial-office"
     HOME_BASED = "home-based"
     MIXED_PRESENCE = "mixed-presence"

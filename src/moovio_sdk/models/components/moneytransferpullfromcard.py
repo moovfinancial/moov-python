@@ -17,12 +17,14 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class MoneyTransferPullFromCardTypedDict(TypedDict):
     estimated_activity: NotRequired[EstimatedActivityTypedDict]
+    r"""Estimated transaction activity for pull-from-card transfers."""
 
 
 class MoneyTransferPullFromCard(BaseModel):
     estimated_activity: Annotated[
         Optional[EstimatedActivity], pydantic.Field(alias="estimatedActivity")
     ] = None
+    r"""Estimated transaction activity for pull-from-card transfers."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
