@@ -28,8 +28,9 @@ class ListWalletsRequestTypedDict(TypedDict):
     wallet_type: NotRequired[components_wallettype.WalletType]
     r"""Optional parameter for filtering wallets by type."""
     skip: NotRequired[int]
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
 
 class ListWalletsRequest(BaseModel):
@@ -56,12 +57,13 @@ class ListWalletsRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
 
     count: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     @field_serializer("status")
     def serialize_status(self, value):

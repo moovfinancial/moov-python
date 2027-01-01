@@ -237,12 +237,12 @@ class Underwriting(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/profile.write` scope.
 
         :param account_id:
-        :param average_transaction_size:
-        :param max_transaction_size:
-        :param average_monthly_transaction_volume:
-        :param volume_by_customer_type:
-        :param card_volume_distribution:
-        :param fulfillment:
+        :param average_transaction_size: The average transaction amount, in whole US dollars.
+        :param max_transaction_size: The largest single transaction amount, in whole US dollars.
+        :param average_monthly_transaction_volume: The average total transaction volume per month, in whole US dollars.
+        :param volume_by_customer_type: The percentage of transactions by customer type. Should total 100.
+        :param card_volume_distribution: Describes the distribution of card transactions by payment type. Should total 100.
+        :param fulfillment: Details about how the business fulfills orders.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -384,12 +384,12 @@ class Underwriting(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/profile.write` scope.
 
         :param account_id:
-        :param average_transaction_size:
-        :param max_transaction_size:
-        :param average_monthly_transaction_volume:
-        :param volume_by_customer_type:
-        :param card_volume_distribution:
-        :param fulfillment:
+        :param average_transaction_size: The average transaction amount, in whole US dollars.
+        :param max_transaction_size: The largest single transaction amount, in whole US dollars.
+        :param average_monthly_transaction_volume: The average total transaction volume per month, in whole US dollars.
+        :param volume_by_customer_type: The percentage of transactions by customer type. Should total 100.
+        :param card_volume_distribution: Describes the distribution of card transactions by payment type. Should total 100.
+        :param fulfillment: Details about how the business fulfills orders.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

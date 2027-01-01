@@ -19,12 +19,18 @@ class UnderwritingTypedDict(TypedDict):
     r"""Describes underwriting values (in USD) used for card payment acceptance."""
 
     average_transaction_size: int
+    r"""The average transaction amount, in whole US dollars."""
     max_transaction_size: int
+    r"""The largest single transaction amount, in whole US dollars."""
     average_monthly_transaction_volume: int
+    r"""The average total transaction volume per month, in whole US dollars."""
     status: UnderwritingStatus
     volume_by_customer_type: VolumeByCustomerTypeTypedDict
+    r"""The percentage of transactions by customer type. Should total 100."""
     card_volume_distribution: CardVolumeDistributionTypedDict
+    r"""Describes the distribution of card transactions by payment type. Should total 100."""
     fulfillment: FulfillmentDetailsTypedDict
+    r"""Details about how the business fulfills orders."""
 
 
 class Underwriting(BaseModel):
@@ -33,12 +39,15 @@ class Underwriting(BaseModel):
     average_transaction_size: Annotated[
         int, pydantic.Field(alias="averageTransactionSize")
     ]
+    r"""The average transaction amount, in whole US dollars."""
 
     max_transaction_size: Annotated[int, pydantic.Field(alias="maxTransactionSize")]
+    r"""The largest single transaction amount, in whole US dollars."""
 
     average_monthly_transaction_volume: Annotated[
         int, pydantic.Field(alias="averageMonthlyTransactionVolume")
     ]
+    r"""The average total transaction volume per month, in whole US dollars."""
 
     status: Annotated[
         UnderwritingStatus,
@@ -50,12 +59,15 @@ class Underwriting(BaseModel):
     volume_by_customer_type: Annotated[
         VolumeByCustomerType, pydantic.Field(alias="volumeByCustomerType")
     ]
+    r"""The percentage of transactions by customer type. Should total 100."""
 
     card_volume_distribution: Annotated[
         CardVolumeDistribution, pydantic.Field(alias="cardVolumeDistribution")
     ]
+    r"""Describes the distribution of card transactions by payment type. Should total 100."""
 
     fulfillment: FulfillmentDetails
+    r"""Details about how the business fulfills orders."""
 
     @field_serializer("status")
     def serialize_status(self, value):

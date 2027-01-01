@@ -48,8 +48,8 @@ class Disputes(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/transfers.read` scope.
 
         :param account_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param start_date_time: Optional date-time parameter to filter all disputes created on and after the provided date and time.
         :param end_date_time: Optional date-time parameter to filter all disputes created on and before the provided date and time.
         :param respond_start_date_time: Optional date-time which filters all disputes with respond by at or after this date-time.
@@ -186,8 +186,8 @@ class Disputes(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/transfers.read` scope.
 
         :param account_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param start_date_time: Optional date-time parameter to filter all disputes created on and after the provided date and time.
         :param end_date_time: Optional date-time parameter to filter all disputes created on and before the provided date and time.
         :param respond_start_date_time: Optional date-time which filters all disputes with respond by at or after this date-time.

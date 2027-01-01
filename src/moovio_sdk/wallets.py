@@ -276,8 +276,8 @@ class Wallets(BaseSDK):
         :param account_id:
         :param status: Optional parameter for filtering wallets by status.
         :param wallet_type: Optional parameter for filtering wallets by type.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -392,8 +392,8 @@ class Wallets(BaseSDK):
         :param account_id:
         :param status: Optional parameter for filtering wallets by status.
         :param wallet_type: Optional parameter for filtering wallets by type.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
