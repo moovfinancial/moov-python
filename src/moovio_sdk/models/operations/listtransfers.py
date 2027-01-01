@@ -50,8 +50,9 @@ class ListTransfersRequestTypedDict(TypedDict):
     capture_i_ds: NotRequired[List[str]]
     r"""Optional comma-separated IDs to filter for transfers associated with specific card captures."""
     skip: NotRequired[int]
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
     cursor: NotRequired[str]
     r"""Opaque cursor from a previous response's `X-Next-Cursor` header. Reuse the same filters and `count` between pages.
     Cannot be combined with a nonzero `skip`.
@@ -157,12 +158,13 @@ class ListTransfersRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
 
     count: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     cursor: Annotated[
         Optional[str],

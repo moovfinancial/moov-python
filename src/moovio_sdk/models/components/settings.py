@@ -22,6 +22,7 @@ class SettingsTypedDict(TypedDict):
     card_payment: NotRequired[CardPaymentSettingsTypedDict]
     r"""User provided settings to manage card payments. This data is only allowed on a business account."""
     ach_payment: NotRequired[ACHPaymentSettingsTypedDict]
+    r"""User provided settings to manage ACH payments."""
 
 
 class Settings(BaseModel):
@@ -35,6 +36,7 @@ class Settings(BaseModel):
     ach_payment: Annotated[
         Optional[ACHPaymentSettings], pydantic.Field(alias="achPayment")
     ] = None
+    r"""User provided settings to manage ACH payments."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
