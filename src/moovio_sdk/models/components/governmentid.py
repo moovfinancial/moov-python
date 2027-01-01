@@ -99,6 +99,8 @@ class Itin(BaseModel):
 
 
 class GovernmentIDTypedDict(TypedDict):
+    r"""A government ID, such as an SSN or ITIN."""
+
     ssn: NotRequired[SsnTypedDict]
     r"""Social security number."""
     itin: NotRequired[ItinTypedDict]
@@ -106,6 +108,8 @@ class GovernmentIDTypedDict(TypedDict):
 
 
 class GovernmentID(BaseModel):
+    r"""A government ID, such as an SSN or ITIN."""
+
     ssn: Optional[Ssn] = None
     r"""Social security number."""
 

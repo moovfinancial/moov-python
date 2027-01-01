@@ -20,27 +20,41 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class SendFundsTypedDict(TypedDict):
+    r"""Underwriting data for the send-funds capabilities, grouped by payment method."""
+
     ach: NotRequired[SendFundsAchTypedDict]
+    r"""Underwriting data for the `send-funds.ach` capability."""
     push_to_card: NotRequired[SendFundsPushToCardTypedDict]
+    r"""Underwriting data for the `send-funds.push-to-card` capability."""
     rtp: NotRequired[SendFundsRtpTypedDict]
+    r"""Underwriting data for the `send-funds.rtp` capability."""
     instant_bank: NotRequired[SendFundsInstantBankTypedDict]
+    r"""Underwriting data for the `send-funds.instant-bank` capability."""
     wire: NotRequired[SendFundsWireTypedDict]
+    r"""Underwriting data for the `send-funds.wire` capability."""
 
 
 class SendFunds(BaseModel):
+    r"""Underwriting data for the send-funds capabilities, grouped by payment method."""
+
     ach: Optional[SendFundsAch] = None
+    r"""Underwriting data for the `send-funds.ach` capability."""
 
     push_to_card: Annotated[
         Optional[SendFundsPushToCard], pydantic.Field(alias="pushToCard")
     ] = None
+    r"""Underwriting data for the `send-funds.push-to-card` capability."""
 
     rtp: Optional[SendFundsRtp] = None
+    r"""Underwriting data for the `send-funds.rtp` capability."""
 
     instant_bank: Annotated[
         Optional[SendFundsInstantBank], pydantic.Field(alias="instantBank")
     ] = None
+    r"""Underwriting data for the `send-funds.instant-bank` capability."""
 
     wire: Optional[SendFundsWire] = None
+    r"""Underwriting data for the `send-funds.wire` capability."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

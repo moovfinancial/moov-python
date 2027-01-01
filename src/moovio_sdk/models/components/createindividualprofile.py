@@ -26,6 +26,7 @@ class CreateIndividualProfileTypedDict(TypedDict):
     address: NotRequired[AddressTypedDict]
     birth_date: NotRequired[BirthDateTypedDict]
     government_id: NotRequired[GovernmentIDTypedDict]
+    r"""A government ID, such as an SSN or ITIN."""
 
 
 class CreateIndividualProfile(BaseModel):
@@ -42,6 +43,7 @@ class CreateIndividualProfile(BaseModel):
     government_id: Annotated[
         Optional[GovernmentID], pydantic.Field(alias="governmentID")
     ] = None
+    r"""A government ID, such as an SSN or ITIN."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

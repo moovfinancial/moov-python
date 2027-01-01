@@ -733,11 +733,276 @@ class CardIssuing(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
+    def create_incremental(
+        self,
+        *,
+        account_id: str,
+        authorization_id: str,
+        amount: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.CreateIncrementalSimulationResponse:
+        r"""Create a simulated incremental authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+        guide for more information.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+        you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+        :param account_id: The Moov business account for which the card was issued.
+        :param authorization_id: The ID of the authorization to increment.
+        :param amount: The amount to add to the authorization.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.CreateIncrementalSimulationRequest(
+            account_id=account_id,
+            authorization_id=authorization_id,
+            create_incremental_authorization_simulation=components.CreateIncrementalAuthorizationSimulation(
+                amount=amount,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/issuing/simulations/{accountID}/authorizations/{authorizationID}/increments",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.create_incremental_authorization_simulation,
+                False,
+                False,
+                "json",
+                components.CreateIncrementalAuthorizationSimulation,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createIncrementalSimulation",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Card issuing"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.CreateIncrementalSimulationResponse(
+                result=unmarshal_json_response(
+                    components.IssuedCardAuthorization, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "202", "application/json"):
+            return operations.CreateIncrementalSimulationResponse(
+                result=unmarshal_json_response(
+                    components.AuthorizationSimulationAsyncResponse, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "409"], "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.IncrementalAuthorizationSimulationValidationErrorData, http_res
+            )
+            raise errors.IncrementalAuthorizationSimulationValidationError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def create_incremental_async(
+        self,
+        *,
+        account_id: str,
+        authorization_id: str,
+        amount: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.CreateIncrementalSimulationResponse:
+        r"""Create a simulated incremental authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
+        guide for more information.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+        you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+        :param account_id: The Moov business account for which the card was issued.
+        :param authorization_id: The ID of the authorization to increment.
+        :param amount: The amount to add to the authorization.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.CreateIncrementalSimulationRequest(
+            account_id=account_id,
+            authorization_id=authorization_id,
+            create_incremental_authorization_simulation=components.CreateIncrementalAuthorizationSimulation(
+                amount=amount,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/issuing/simulations/{accountID}/authorizations/{authorizationID}/increments",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.create_incremental_authorization_simulation,
+                False,
+                False,
+                "json",
+                components.CreateIncrementalAuthorizationSimulation,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createIncrementalSimulation",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Card issuing"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.CreateIncrementalSimulationResponse(
+                result=unmarshal_json_response(
+                    components.IssuedCardAuthorization, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "202", "application/json"):
+            return operations.CreateIncrementalSimulationResponse(
+                result=unmarshal_json_response(
+                    components.AuthorizationSimulationAsyncResponse, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "409"], "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.IncrementalAuthorizationSimulationValidationErrorData, http_res
+            )
+            raise errors.IncrementalAuthorizationSimulationValidationError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
     def create_reversal(
         self,
         *,
         account_id: str,
         authorization_id: str,
+        amount: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -746,11 +1011,17 @@ class CardIssuing(BaseSDK):
         r"""Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
         guide for more information.
 
+        To reverse part of the authorization, send an `amount`:
+        - With an `amount` less than the authorized amount, the reversal is partial and the authorization stays `pending`.
+        - If `amount` is omitted or equal to the authorized amount, the reversal is full and the status becomes `canceled`.
+        - An amount greater than the authorized amount or less than or equal to zero returns an error.
+
         To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
         you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 
         :param account_id: The Moov business account for which the card was issued.
         :param authorization_id: The ID of the authorization to reverse.
+        :param amount: The amount to reverse. Omit it to reverse the full authorized amount.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -769,6 +1040,9 @@ class CardIssuing(BaseSDK):
         request = operations.CreateReversalSimulationRequest(
             account_id=account_id,
             authorization_id=authorization_id,
+            create_reversal_simulation=components.CreateReversalSimulation(
+                amount=amount,
+            ),
         )
 
         req = self._build_request(
@@ -784,6 +1058,13 @@ class CardIssuing(BaseSDK):
             accept_header_value="application/json",
             http_headers=http_headers,
             security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.create_reversal_simulation if request is not None else None,
+                False,
+                True,
+                "json",
+                Optional[components.CreateReversalSimulation],
+            ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
         )
@@ -831,6 +1112,11 @@ class CardIssuing(BaseSDK):
         if utils.match_response(http_res, ["400", "409"], "application/json"):
             response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
             raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ReversalSimulationValidationErrorData, http_res
+            )
+            raise errors.ReversalSimulationValidationError(response_data, http_res)
         if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -851,6 +1137,7 @@ class CardIssuing(BaseSDK):
         *,
         account_id: str,
         authorization_id: str,
+        amount: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -859,11 +1146,17 @@ class CardIssuing(BaseSDK):
         r"""Create a simulated reversal for an authorization on an issued card in test mode. See our [test mode](https://docs.moov.io/guides/get-started/test-mode)
         guide for more information.
 
+        To reverse part of the authorization, send an `amount`:
+        - With an `amount` less than the authorized amount, the reversal is partial and the authorization stays `pending`.
+        - If `amount` is omitted or equal to the authorized amount, the reversal is full and the status becomes `canceled`.
+        - An amount greater than the authorized amount or less than or equal to zero returns an error.
+
         To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
         you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
 
         :param account_id: The Moov business account for which the card was issued.
         :param authorization_id: The ID of the authorization to reverse.
+        :param amount: The amount to reverse. Omit it to reverse the full authorized amount.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -882,6 +1175,9 @@ class CardIssuing(BaseSDK):
         request = operations.CreateReversalSimulationRequest(
             account_id=account_id,
             authorization_id=authorization_id,
+            create_reversal_simulation=components.CreateReversalSimulation(
+                amount=amount,
+            ),
         )
 
         req = self._build_request_async(
@@ -897,6 +1193,13 @@ class CardIssuing(BaseSDK):
             accept_header_value="application/json",
             http_headers=http_headers,
             security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.create_reversal_simulation if request is not None else None,
+                False,
+                True,
+                "json",
+                Optional[components.CreateReversalSimulation],
+            ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
         )
@@ -944,6 +1247,11 @@ class CardIssuing(BaseSDK):
         if utils.match_response(http_res, ["400", "409"], "application/json"):
             response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
             raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ReversalSimulationValidationErrorData, http_res
+            )
+            raise errors.ReversalSimulationValidationError(response_data, http_res)
         if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1258,8 +1566,8 @@ class CardIssuing(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which the cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param states: Optional, comma-separated states to filter the Moov list issued cards response. For example `active,closed`
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param retries: Override the default retry configuration for this method
@@ -1366,8 +1674,8 @@ class CardIssuing(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which the cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param states: Optional, comma-separated states to filter the Moov list issued cards response. For example `active,closed`
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param retries: Override the default retry configuration for this method

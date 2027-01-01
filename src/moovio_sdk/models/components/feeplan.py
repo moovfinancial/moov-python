@@ -28,7 +28,6 @@ class FeePlanTypedDict(TypedDict):
     card_acquiring_model: CardAcquiringModel
     r"""Specifies the card processing pricing model"""
     billable_fees: List[BillableFeeTypedDict]
-    r"""Additional usage-based fees for this plan."""
     minimum_commitment: MinimumCommitmentTypedDict
     r"""The minimum spending amount that must be met in the billing period. If actual usage is below the minimum amount, account is charged the difference."""
     monthly_platform_fee: MonthlyPlatformFeeTypedDict
@@ -51,7 +50,6 @@ class FeePlan(BaseModel):
     r"""Specifies the card processing pricing model"""
 
     billable_fees: Annotated[List[BillableFee], pydantic.Field(alias="billableFees")]
-    r"""Additional usage-based fees for this plan."""
 
     minimum_commitment: Annotated[
         MinimumCommitment, pydantic.Field(alias="minimumCommitment")

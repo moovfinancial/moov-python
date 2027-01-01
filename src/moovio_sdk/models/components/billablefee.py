@@ -19,6 +19,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class BillableFeeTypedDict(TypedDict):
+    r"""A usage-based fee charged when a specific billable event occurs."""
+
     fee_model: FeeModel
     r"""Specifies the pricing model used for the calculation of the final fee."""
     fee_category: FeeCategory
@@ -35,6 +37,8 @@ class BillableFeeTypedDict(TypedDict):
 
 
 class BillableFee(BaseModel):
+    r"""A usage-based fee charged when a specific billable event occurs."""
+
     fee_model: Annotated[FeeModel, pydantic.Field(alias="feeModel")]
     r"""Specifies the pricing model used for the calculation of the final fee."""
 

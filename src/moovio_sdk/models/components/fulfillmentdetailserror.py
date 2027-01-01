@@ -15,16 +15,24 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class FulfillmentDetailsErrorTypedDict(TypedDict):
+    r"""Validation errors for `fulfillment`."""
+
     shipment_duration_days: NotRequired[str]
+    r"""Error message for `shipmentDurationDays`."""
     return_policy: NotRequired[str]
+    r"""Error message for `returnPolicy`."""
 
 
 class FulfillmentDetailsError(BaseModel):
+    r"""Validation errors for `fulfillment`."""
+
     shipment_duration_days: Annotated[
         Optional[str], pydantic.Field(alias="shipmentDurationDays")
     ] = None
+    r"""Error message for `shipmentDurationDays`."""
 
     return_policy: Annotated[Optional[str], pydantic.Field(alias="returnPolicy")] = None
+    r"""Error message for `returnPolicy`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

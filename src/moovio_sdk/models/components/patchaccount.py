@@ -82,7 +82,9 @@ class PatchAccountTypedDict(TypedDict):
     """
     metadata: NotRequired[Nullable[Dict[str, str]]]
     terms_of_service: NotRequired[TermsOfServicePayloadUpdateTypedDict]
+    r"""Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities."""
     foreign_id: NotRequired[str]
+    r"""Optional alias from a foreign/external system which can be used to reference this resource."""
     customer_support: NotRequired[Nullable[PatchAccountCustomerSupportTypedDict]]
     settings: NotRequired[CreateAccountSettingsTypedDict]
 
@@ -100,8 +102,10 @@ class PatchAccount(BaseModel):
     terms_of_service: Annotated[
         Optional[TermsOfServicePayloadUpdate], pydantic.Field(alias="termsOfService")
     ] = None
+    r"""Terms of service acceptance is required for every Moov account that uses wallets, send-funds or collect-funds capabilities."""
 
     foreign_id: Annotated[Optional[str], pydantic.Field(alias="foreignID")] = None
+    r"""Optional alias from a foreign/external system which can be used to reference this resource."""
 
     customer_support: Annotated[
         OptionalNullable[PatchAccountCustomerSupport],

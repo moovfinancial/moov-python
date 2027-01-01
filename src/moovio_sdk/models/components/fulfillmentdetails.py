@@ -10,20 +10,32 @@ from typing_extensions import Annotated, TypedDict
 
 
 class FulfillmentDetailsTypedDict(TypedDict):
+    r"""Details about how the business fulfills orders."""
+
     has_physical_goods: bool
+    r"""Whether the business sells physical goods."""
     is_shipping_product: bool
+    r"""Whether the business ships products to its customers."""
     shipment_duration_days: int
+    r"""The typical number of days it takes to ship an order."""
     return_policy: ReturnPolicyType
+    r"""The business's return policy."""
 
 
 class FulfillmentDetails(BaseModel):
+    r"""Details about how the business fulfills orders."""
+
     has_physical_goods: Annotated[bool, pydantic.Field(alias="hasPhysicalGoods")]
+    r"""Whether the business sells physical goods."""
 
     is_shipping_product: Annotated[bool, pydantic.Field(alias="isShippingProduct")]
+    r"""Whether the business ships products to its customers."""
 
     shipment_duration_days: Annotated[int, pydantic.Field(alias="shipmentDurationDays")]
+    r"""The typical number of days it takes to ship an order."""
 
     return_policy: Annotated[ReturnPolicyType, pydantic.Field(alias="returnPolicy")]
+    r"""The business's return policy."""
 
     @field_serializer("return_policy")
     def serialize_return_policy(self, value):

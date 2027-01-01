@@ -347,8 +347,8 @@ class Invoices(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/invoices.read` scope.
 
         :param account_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param status:
         :param customer_account_id:
         :param created_start_date_time:
@@ -473,8 +473,8 @@ class Invoices(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/invoices.read` scope.
 
         :param account_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param status:
         :param customer_account_id:
         :param created_start_date_time:

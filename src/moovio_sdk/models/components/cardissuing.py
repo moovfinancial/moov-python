@@ -22,6 +22,7 @@ class CardIssuingTypedDict(TypedDict):
     """
 
     estimated_activity: NotRequired[EstimatedActivityTypedDict]
+    r"""Estimated transaction activity for spending on issued cards."""
 
 
 class CardIssuing(BaseModel):
@@ -33,6 +34,7 @@ class CardIssuing(BaseModel):
     estimated_activity: Annotated[
         Optional[EstimatedActivity], pydantic.Field(alias="estimatedActivity")
     ] = None
+    r"""Estimated transaction activity for spending on issued cards."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

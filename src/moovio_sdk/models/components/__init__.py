@@ -431,6 +431,10 @@ if TYPE_CHECKING:
         CreateFeePlanAgreement,
         CreateFeePlanAgreementTypedDict,
     )
+    from .createincrementalauthorizationsimulation import (
+        CreateIncrementalAuthorizationSimulation,
+        CreateIncrementalAuthorizationSimulationTypedDict,
+    )
     from .createindividualerror import (
         CreateIndividualError,
         CreateIndividualErrorGovernmentID,
@@ -540,6 +544,10 @@ if TYPE_CHECKING:
         CreateResolutionLinkTypedDict,
     )
     from .createreversal import CreateReversal, CreateReversalTypedDict
+    from .createreversalsimulation import (
+        CreateReversalSimulation,
+        CreateReversalSimulationTypedDict,
+    )
     from .createruntransfer import CreateRunTransfer, CreateRunTransferTypedDict
     from .createscheduledtransferlineitem import (
         CreateScheduledTransferLineItem,
@@ -2258,6 +2266,8 @@ __all__ = [
     "CreateEvidenceTextTypedDict",
     "CreateFeePlanAgreement",
     "CreateFeePlanAgreementTypedDict",
+    "CreateIncrementalAuthorizationSimulation",
+    "CreateIncrementalAuthorizationSimulationTypedDict",
     "CreateIndividualError",
     "CreateIndividualErrorGovernmentID",
     "CreateIndividualErrorGovernmentIDTypedDict",
@@ -2325,6 +2335,8 @@ __all__ = [
     "CreateResolutionLink",
     "CreateResolutionLinkTypedDict",
     "CreateReversal",
+    "CreateReversalSimulation",
+    "CreateReversalSimulationTypedDict",
     "CreateReversalTypedDict",
     "CreateRunTransfer",
     "CreateRunTransferTypedDict",
@@ -3732,6 +3744,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateEvidenceTextTypedDict": ".createevidencetext",
     "CreateFeePlanAgreement": ".createfeeplanagreement",
     "CreateFeePlanAgreementTypedDict": ".createfeeplanagreement",
+    "CreateIncrementalAuthorizationSimulation": ".createincrementalauthorizationsimulation",
+    "CreateIncrementalAuthorizationSimulationTypedDict": ".createincrementalauthorizationsimulation",
     "CreateIndividualError": ".createindividualerror",
     "CreateIndividualErrorGovernmentID": ".createindividualerror",
     "CreateIndividualErrorGovernmentIDTypedDict": ".createindividualerror",
@@ -3800,6 +3814,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateResolutionLinkTypedDict": ".createresolutionlink",
     "CreateReversal": ".createreversal",
     "CreateReversalTypedDict": ".createreversal",
+    "CreateReversalSimulation": ".createreversalsimulation",
+    "CreateReversalSimulationTypedDict": ".createreversalsimulation",
     "CreateRunTransfer": ".createruntransfer",
     "CreateRunTransferTypedDict": ".createruntransfer",
     "CreateScheduledTransferLineItem": ".createscheduledtransferlineitem",
