@@ -7,7 +7,7 @@ from moovio_sdk.models import components, errors, operations
 from moovio_sdk.types import OptionalNullable, UNSET
 from moovio_sdk.utils import get_security_from_env
 from moovio_sdk.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, List, Mapping, Optional
+from typing import Any, Iterable, List, Mapping, Optional
 
 
 class TerminalApplications(BaseSDK):
@@ -19,6 +19,7 @@ class TerminalApplications(BaseSDK):
         package_name: Optional[str] = None,
         sha256_digest: Optional[str] = None,
         version_code: Optional[str] = None,
+        sha256_digests: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -32,8 +33,17 @@ class TerminalApplications(BaseSDK):
         :param platform: Platform of the terminal application.
         :param app_bundle_id: The app bundle identifier of the terminal application. Required if platform is `ios`.
         :param package_name: The app package name of the terminal application. Required if platform is `android`.
-        :param sha256_digest: The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+        :param sha256_digest: The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint that Play Console lists for the Play app signing key. Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+
+            Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+            This field continues to work. In v2027.01 and later, use `sha256Digests`.
         :param version_code: The version code of the Android application. Required if platform is `android`.
+        :param sha256_digests: SHA-256 fingerprints of the Play app signing key certificates. For Android, send at least one of `sha256Digest` and `sha256Digests`. New integrations should use `sha256Digests` and register every SHA-256 fingerprint Play Console lists for the app signing key.
+
+            If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+            Each entry must be 64 hex characters or 32 pairs of hex characters joined by single colons. Uppercase and lowercase are accepted. In test mode, the same formats apply, and the fingerprint need not match the build.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -55,6 +65,7 @@ class TerminalApplications(BaseSDK):
             package_name=package_name,
             sha256_digest=sha256_digest,
             version_code=version_code,
+            sha256_digests=utils.unmarshal(sha256_digests, Optional[List[str]]),
         )
 
         req = self._build_request(
@@ -141,6 +152,7 @@ class TerminalApplications(BaseSDK):
         package_name: Optional[str] = None,
         sha256_digest: Optional[str] = None,
         version_code: Optional[str] = None,
+        sha256_digests: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -154,8 +166,17 @@ class TerminalApplications(BaseSDK):
         :param platform: Platform of the terminal application.
         :param app_bundle_id: The app bundle identifier of the terminal application. Required if platform is `ios`.
         :param package_name: The app package name of the terminal application. Required if platform is `android`.
-        :param sha256_digest: The SHA-256 digest of the signing key for the application. Required if platform is `android`.
+        :param sha256_digest: The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint that Play Console lists for the Play app signing key. Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+
+            Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+            This field continues to work. In v2027.01 and later, use `sha256Digests`.
         :param version_code: The version code of the Android application. Required if platform is `android`.
+        :param sha256_digests: SHA-256 fingerprints of the Play app signing key certificates. For Android, send at least one of `sha256Digest` and `sha256Digests`. New integrations should use `sha256Digests` and register every SHA-256 fingerprint Play Console lists for the app signing key.
+
+            If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+            Each entry must be 64 hex characters or 32 pairs of hex characters joined by single colons. Uppercase and lowercase are accepted. In test mode, the same formats apply, and the fingerprint need not match the build.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -177,6 +198,7 @@ class TerminalApplications(BaseSDK):
             package_name=package_name,
             sha256_digest=sha256_digest,
             version_code=version_code,
+            sha256_digests=utils.unmarshal(sha256_digests, Optional[List[str]]),
         )
 
         req = self._build_request_async(
@@ -816,6 +838,244 @@ class TerminalApplications(BaseSDK):
         if utils.match_response(http_res, ["400", "409"], "application/json"):
             response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
             raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    def add_signing_digests(
+        self,
+        *,
+        terminal_application_id: str,
+        sha256_digests: Iterable[str],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.AddTerminalApplicationSigningDigestsResponse:
+        r"""Add signing digests to an Android terminal application.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+        you'll need to specify the `/terminal-applications.write` scope.
+
+        :param terminal_application_id:
+        :param sha256_digests: SHA-256 fingerprints of the Play app signing key certificates to add. Each entry must be 64 hex characters or 32 pairs of hex characters joined by single colons. Uppercase and lowercase are accepted. In test mode, the same formats apply, and the fingerprint need not match the build.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.AddTerminalApplicationSigningDigestsRequest(
+            terminal_application_id=terminal_application_id,
+            add_terminal_application_signing_digests=components.AddTerminalApplicationSigningDigests(
+                sha256_digests=utils.unmarshal(sha256_digests, List[str]),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/terminal-applications/{terminalApplicationID}/sha256-digests",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.add_terminal_application_signing_digests,
+                False,
+                False,
+                "json",
+                components.AddTerminalApplicationSigningDigests,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="addTerminalApplicationSigningDigests",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Terminal Applications"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.AddTerminalApplicationSigningDigestsResponse(
+                result=unmarshal_json_response(
+                    components.TerminalApplication, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "409"], "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.TerminalApplicationErrorData, http_res
+            )
+            raise errors.TerminalApplicationError(response_data, http_res)
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def add_signing_digests_async(
+        self,
+        *,
+        terminal_application_id: str,
+        sha256_digests: Iterable[str],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.AddTerminalApplicationSigningDigestsResponse:
+        r"""Add signing digests to an Android terminal application.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
+        you'll need to specify the `/terminal-applications.write` scope.
+
+        :param terminal_application_id:
+        :param sha256_digests: SHA-256 fingerprints of the Play app signing key certificates to add. Each entry must be 64 hex characters or 32 pairs of hex characters joined by single colons. Uppercase and lowercase are accepted. In test mode, the same formats apply, and the fingerprint need not match the build.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.AddTerminalApplicationSigningDigestsRequest(
+            terminal_application_id=terminal_application_id,
+            add_terminal_application_signing_digests=components.AddTerminalApplicationSigningDigests(
+                sha256_digests=utils.unmarshal(sha256_digests, List[str]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/terminal-applications/{terminalApplicationID}/sha256-digests",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.add_terminal_application_signing_digests,
+                False,
+                False,
+                "json",
+                components.AddTerminalApplicationSigningDigests,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="addTerminalApplicationSigningDigests",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Terminal Applications"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.AddTerminalApplicationSigningDigestsResponse(
+                result=unmarshal_json_response(
+                    components.TerminalApplication, http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "409"], "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.TerminalApplicationErrorData, http_res
+            )
+            raise errors.TerminalApplicationError(response_data, http_res)
         if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

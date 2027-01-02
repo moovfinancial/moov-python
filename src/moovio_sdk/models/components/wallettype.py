@@ -15,3 +15,4 @@ class WalletType(str, Enum, metaclass=utils.OpenEnumMeta):
     DEFAULT = "default"
     GENERAL = "general"
     CARD_ISSUING = "card-issuing"
+    FEE = "fee"

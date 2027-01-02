@@ -61,8 +61,9 @@ class ListAccountsRequestTypedDict(TypedDict):
     capability_status: NotRequired[components_capabilitystatus.CapabilityStatus]
     r"""Filter connected accounts by the capability."""
     skip: NotRequired[int]
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
     count: NotRequired[int]
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
 
 class ListAccountsRequest(BaseModel):
@@ -138,12 +139,13 @@ class ListAccountsRequest(BaseModel):
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+    r"""The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`."""
 
     count: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
-    r"""Page size. When omitted, the server defaults to `200`."""
+    r"""Maximum number of results to return per page. When omitted, the server defaults to `200`."""
 
     @field_serializer("type")
     def serialize_type(self, value):

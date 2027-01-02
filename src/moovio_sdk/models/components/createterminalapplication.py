@@ -12,7 +12,7 @@ from moovio_sdk.types import (
 from moovio_sdk.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import field_serializer, model_serializer
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -26,9 +26,21 @@ class CreateTerminalApplicationTypedDict(TypedDict):
     package_name: NotRequired[str]
     r"""The app package name of the terminal application. Required if platform is `android`."""
     sha256_digest: NotRequired[str]
-    r"""The SHA-256 digest of the signing key for the application. Required if platform is `android`."""
+    r"""The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint that Play Console lists for the Play app signing key. Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+
+    Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+    This field continues to work. In v2027.01 and later, use `sha256Digests`.
+    """
     version_code: NotRequired[str]
     r"""The version code of the Android application. Required if platform is `android`."""
+    sha256_digests: NotRequired[List[str]]
+    r"""SHA-256 fingerprints of the Play app signing key certificates. For Android, send at least one of `sha256Digest` and `sha256Digests`. New integrations should use `sha256Digests` and register every SHA-256 fingerprint Play Console lists for the app signing key.
+
+    If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+    Each entry must be 64 hex characters or 32 pairs of hex characters joined by single colons. Uppercase and lowercase are accepted. In test mode, the same formats apply, and the fingerprint need not match the build.
+    """
 
 
 class CreateTerminalApplication(BaseModel):
@@ -44,10 +56,25 @@ class CreateTerminalApplication(BaseModel):
     r"""The app package name of the terminal application. Required if platform is `android`."""
 
     sha256_digest: Annotated[Optional[str], pydantic.Field(alias="sha256Digest")] = None
-    r"""The SHA-256 digest of the signing key for the application. Required if platform is `android`."""
+    r"""The SHA-256 fingerprint of the Play app signing key certificate. Register every SHA-256 fingerprint that Play Console lists for the Play app signing key. Do not register the upload key fingerprint, SHA-1 fingerprints, or fingerprints from local or debug keys (for example, those shown by `keytool -list`, `./gradlew signingReport`, or a debug keystore).
+
+    Before v2027.01, this field is required for Android. From v2027.01 onward, Android requests must include at least one of `sha256Digest` and `sha256Digests`. If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+    This field continues to work. In v2027.01 and later, use `sha256Digests`.
+    """
 
     version_code: Annotated[Optional[str], pydantic.Field(alias="versionCode")] = None
     r"""The version code of the Android application. Required if platform is `android`."""
+
+    sha256_digests: Annotated[
+        Optional[List[str]], pydantic.Field(alias="sha256Digests")
+    ] = None
+    r"""SHA-256 fingerprints of the Play app signing key certificates. For Android, send at least one of `sha256Digest` and `sha256Digests`. New integrations should use `sha256Digests` and register every SHA-256 fingerprint Play Console lists for the app signing key.
+
+    If you send only `sha256Digest`, Moov stores that digest. If you send only `sha256Digests`, Moov stores all entries and uses the first as the original digest. If you send both, Moov stores `sha256Digest` first, then the list. Each fingerprint counts once.
+
+    Each entry must be 64 hex characters or 32 pairs of hex characters joined by single colons. Uppercase and lowercase are accepted. In test mode, the same formats apply, and the fingerprint need not match the build.
+    """
 
     @field_serializer("platform")
     def serialize_platform(self, value):
@@ -64,7 +91,13 @@ class CreateTerminalApplication(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["appBundleID", "packageName", "sha256Digest", "versionCode"]
+            [
+                "appBundleID",
+                "packageName",
+                "sha256Digest",
+                "versionCode",
+                "sha256Digests",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

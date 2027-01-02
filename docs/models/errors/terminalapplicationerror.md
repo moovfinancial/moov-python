@@ -10,3 +10,4 @@
 | `package_name`     | *Optional[str]*    | :heavy_minus_sign: | N/A                |
 | `sha256_digest`    | *Optional[str]*    | :heavy_minus_sign: | N/A                |
 | `version_code`     | *Optional[str]*    | :heavy_minus_sign: | N/A                |
+| `sha256_digests`   | *Optional[str]*    | :heavy_minus_sign: | N/A                |

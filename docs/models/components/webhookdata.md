@@ -113,6 +113,18 @@ value: components.WebhookDataInvoiceUpdated = /* values here */
 value: components.WebhookDataNetworkIDUpdated = /* values here */
 ```
 
+### `components.WebhookDataPaymentLinkCreated`
+
+```python
+value: components.WebhookDataPaymentLinkCreated = /* values here */
+```
+
+### `components.WebhookDataPaymentLinkUpdated`
+
+```python
+value: components.WebhookDataPaymentLinkUpdated = /* values here */
+```
+
 ### `components.WebhookDataPaymentMethodEnabled`
 
 ```python

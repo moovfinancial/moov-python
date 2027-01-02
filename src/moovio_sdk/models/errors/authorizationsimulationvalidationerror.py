@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 import httpx
 from moovio_sdk.models.components import (
     simulationissuingmerchantdatavalidationerror as components_simulationissuingmerchantdatavalidationerror,
+    simulationverificationdatavalidationerror as components_simulationverificationdatavalidationerror,
 )
 from moovio_sdk.models.errors import MoovError
 from moovio_sdk.types import BaseModel
@@ -23,6 +24,12 @@ class AuthorizationSimulationValidationErrorData(BaseModel):
             components_simulationissuingmerchantdatavalidationerror.SimulationIssuingMerchantDataValidationError
         ],
         pydantic.Field(alias="merchantData"),
+    ] = None
+    verification_data: Annotated[
+        Optional[
+            components_simulationverificationdatavalidationerror.SimulationVerificationDataValidationError
+        ],
+        pydantic.Field(alias="verificationData"),
     ] = None
 
 

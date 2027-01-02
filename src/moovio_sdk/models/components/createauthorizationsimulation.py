@@ -5,6 +5,10 @@ from .simulationissuingmerchantdata import (
     SimulationIssuingMerchantData,
     SimulationIssuingMerchantDataTypedDict,
 )
+from .simulationverificationdata import (
+    SimulationVerificationData,
+    SimulationVerificationDataTypedDict,
+)
 from moovio_sdk.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -23,6 +27,18 @@ class CreateAuthorizationSimulationTypedDict(TypedDict):
     amount: str
     r"""A decimal-formatted numerical string that represents up to 2 decimal place precision. In USD for example, 12.34 is $12.34 and 0.99 is $0.99."""
     merchant_data: NotRequired[SimulationIssuingMerchantDataTypedDict]
+    verification_data: NotRequired[SimulationVerificationDataTypedDict]
+    r"""Address verification (AVS) data that the merchant sends with the authorization.
+
+    When provided, at least one of `address` or `postalCode` must be set.
+
+    Moov compares this data with the card's billing address, the account's address,
+    and the authorized user's address if there is one.
+
+    The result is in `avsResult` on the corresponding authorization and its activity record.
+
+    To get a match, send values that match one of those addresses. You cannot request a specific result directly.
+    """
 
 
 class CreateAuthorizationSimulation(BaseModel):
@@ -35,12 +51,27 @@ class CreateAuthorizationSimulation(BaseModel):
         Optional[SimulationIssuingMerchantData], pydantic.Field(alias="merchantData")
     ] = None
 
+    verification_data: Annotated[
+        Optional[SimulationVerificationData], pydantic.Field(alias="verificationData")
+    ] = None
+    r"""Address verification (AVS) data that the merchant sends with the authorization.
+
+    When provided, at least one of `address` or `postalCode` must be set.
+
+    Moov compares this data with the card's billing address, the account's address,
+    and the authorized user's address if there is one.
+
+    The result is in `avsResult` on the corresponding authorization and its activity record.
+
+    To get a match, send values that match one of those addresses. You cannot request a specific result directly.
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["merchantData"])
+        optional_fields = set(["merchantData", "verificationData"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

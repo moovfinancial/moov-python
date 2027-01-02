@@ -96,6 +96,10 @@ if TYPE_CHECKING:
     from .addresserror import AddressError, AddressErrorTypedDict
     from .addresssuggestion import AddressSuggestion, AddressSuggestionTypedDict
     from .addressupdate import AddressUpdate, AddressUpdateTypedDict
+    from .addterminalapplicationsigningdigests import (
+        AddTerminalApplicationSigningDigests,
+        AddTerminalApplicationSigningDigestsTypedDict,
+    )
     from .adjustment import Adjustment, AdjustmentTypedDict
     from .adjustmentfees import AdjustmentFees, AdjustmentFeesTypedDict
     from .allowedscheduleerror import (
@@ -437,6 +441,10 @@ if TYPE_CHECKING:
         CreateFeePlanAgreement,
         CreateFeePlanAgreementTypedDict,
     )
+    from .createincrementalauthorizationsimulation import (
+        CreateIncrementalAuthorizationSimulation,
+        CreateIncrementalAuthorizationSimulationTypedDict,
+    )
     from .createindividualerror import (
         CreateIndividualError,
         CreateIndividualErrorGovernmentID,
@@ -555,6 +563,10 @@ if TYPE_CHECKING:
         CreateResolutionLinkTypedDict,
     )
     from .createreversal import CreateReversal, CreateReversalTypedDict
+    from .createreversalsimulation import (
+        CreateReversalSimulation,
+        CreateReversalSimulationTypedDict,
+    )
     from .creatertaconfig import CreateRTAConfig, CreateRTAConfigTypedDict
     from .creatertafallback import CreateRTAFallback, CreateRTAFallbackTypedDict
     from .createruntransfer import CreateRunTransfer, CreateRunTransferTypedDict
@@ -1384,13 +1396,46 @@ if TYPE_CHECKING:
         TokenTypeHint,
     )
     from .riskverificationoutcome import RiskVerificationOutcome
+    from .rtaadvice import RTAAdvice, RTAAdviceTypedDict
+    from .rtaamounts import RTAAmounts, RTAAmountsTypedDict
+    from .rtaauthorizationnotification import (
+        RTAAuthorizationNotification,
+        RTAAuthorizationNotificationTypedDict,
+    )
+    from .rtaauthorizationoutcome import (
+        RTAAuthorizationOutcome,
+        RTAAuthorizationOutcomeTypedDict,
+    )
+    from .rtabalancechange import RTABalanceChange
+    from .rtaclearing import RTAClearing, RTAClearingTypedDict
     from .rtaconfig import RTAConfig, RTAConfigTypedDict
+    from .rtadecidedby import RTADecidedBy
+    from .rtadeclinereason import RTADeclineReason
+    from .rtadelivery import RTADelivery, RTADeliveryTypedDict
+    from .rtadeliveryoutcome import RTADeliveryOutcome
+    from .rtadeliverystate import RTADeliveryState, RTADeliveryStateTypedDict
+    from .rtadeliverystatestatus import RTADeliveryStateStatus
+    from .rtadeliverystatus import RTADeliveryStatus
+    from .rtaendpointkind import RTAEndpointKind
+    from .rtaenvelope import RTAEnvelope, RTAEnvelopeTypedDict
+    from .rtaexpiry import RTAExpiry, RTAExpiryTypedDict
+    from .rtaexpirysource import RTAExpirySource
     from .rtafallback import RTAFallback, RTAFallbackTypedDict
     from .rtafallbackaction import RTAFallbackAction
     from .rtafallbackerror import RTAFallbackError, RTAFallbackErrorTypedDict
     from .rtaledgertype import RTALedgerType
+    from .rtamessage import RTAMessage, RTAMessageTypedDict
+    from .rtamessagetype import RTAMessageType
+    from .rtametadata import RTAMetadata, RTAMetadataTypedDict
+    from .rtareplay import RTAReplay, RTAReplayTypedDict
+    from .rtareplayresult import RTAReplayResult, RTAReplayResultTypedDict
+    from .rtaresponsestatus import RTAResponseStatus
+    from .rtaresult import RTAResult
+    from .rtareversal import RTAReversal, RTAReversalTypedDict
+    from .rtareversaltype import RTAReversalType
     from .rtasigningsecret import RTASigningSecret, RTASigningSecretTypedDict
     from .rtasigningsecretstatus import RTASigningSecretStatus
+    from .rtatransactiontype import RTATransactionType
     from .rtpcreditpaymentmethod import (
         RtpCreditPaymentMethod,
         RtpCreditPaymentMethodPaymentMethodType,
@@ -1462,6 +1507,8 @@ if TYPE_CHECKING:
     from .sentreceipt import SentReceipt, SentReceiptTypedDict
     from .settings import Settings, SettingsTypedDict
     from .sharescopes import ShareScopes, ShareScopesTypedDict
+    from .signingdigest import SigningDigest, SigningDigestTypedDict
+    from .signingdigeststatus import SigningDigestStatus
     from .simulationissuingmerchantdata import (
         SimulationIssuingMerchantData,
         SimulationIssuingMerchantDataTypedDict,
@@ -1469,6 +1516,14 @@ if TYPE_CHECKING:
     from .simulationissuingmerchantdatavalidationerror import (
         SimulationIssuingMerchantDataValidationError,
         SimulationIssuingMerchantDataValidationErrorTypedDict,
+    )
+    from .simulationverificationdata import (
+        SimulationVerificationData,
+        SimulationVerificationDataTypedDict,
+    )
+    from .simulationverificationdatavalidationerror import (
+        SimulationVerificationDataValidationError,
+        SimulationVerificationDataValidationErrorTypedDict,
     )
     from .sourcedestinationoptions import (
         SourceDestinationOptions,
@@ -1861,6 +1916,14 @@ if TYPE_CHECKING:
         WebhookDataNetworkIDUpdated,
         WebhookDataNetworkIDUpdatedTypedDict,
     )
+    from .webhookdatapaymentlinkcreated import (
+        WebhookDataPaymentLinkCreated,
+        WebhookDataPaymentLinkCreatedTypedDict,
+    )
+    from .webhookdatapaymentlinkupdated import (
+        WebhookDataPaymentLinkUpdated,
+        WebhookDataPaymentLinkUpdatedTypedDict,
+    )
     from .webhookdatapaymentmethoddisabled import (
         WebhookDataPaymentMethodDisabled,
         WebhookDataPaymentMethodDisabledTypedDict,
@@ -2039,6 +2102,8 @@ __all__ = [
     "AchPaymentTypedDict",
     "AddCapabilities",
     "AddCapabilitiesTypedDict",
+    "AddTerminalApplicationSigningDigests",
+    "AddTerminalApplicationSigningDigestsTypedDict",
     "Address",
     "AddressError",
     "AddressErrorTypedDict",
@@ -2330,6 +2395,8 @@ __all__ = [
     "CreateEvidenceTextTypedDict",
     "CreateFeePlanAgreement",
     "CreateFeePlanAgreementTypedDict",
+    "CreateIncrementalAuthorizationSimulation",
+    "CreateIncrementalAuthorizationSimulationTypedDict",
     "CreateIndividualError",
     "CreateIndividualErrorGovernmentID",
     "CreateIndividualErrorGovernmentIDTypedDict",
@@ -2407,6 +2474,8 @@ __all__ = [
     "CreateResolutionLink",
     "CreateResolutionLinkTypedDict",
     "CreateReversal",
+    "CreateReversalSimulation",
+    "CreateReversalSimulationTypedDict",
     "CreateReversalTypedDict",
     "CreateRunTransfer",
     "CreateRunTransferTypedDict",
@@ -3007,17 +3076,58 @@ __all__ = [
     "PutTransferConfigTypedDict",
     "QRCode",
     "QRCodeTypedDict",
+    "RTAAdvice",
+    "RTAAdviceTypedDict",
+    "RTAAmounts",
+    "RTAAmountsTypedDict",
+    "RTAAuthorizationNotification",
+    "RTAAuthorizationNotificationTypedDict",
+    "RTAAuthorizationOutcome",
+    "RTAAuthorizationOutcomeTypedDict",
+    "RTABalanceChange",
+    "RTAClearing",
+    "RTAClearingTypedDict",
     "RTAConfig",
     "RTAConfigTypedDict",
+    "RTADecidedBy",
+    "RTADeclineReason",
+    "RTADelivery",
+    "RTADeliveryOutcome",
+    "RTADeliveryState",
+    "RTADeliveryStateStatus",
+    "RTADeliveryStateTypedDict",
+    "RTADeliveryStatus",
+    "RTADeliveryTypedDict",
+    "RTAEndpointKind",
+    "RTAEnvelope",
+    "RTAEnvelopeTypedDict",
+    "RTAExpiry",
+    "RTAExpirySource",
+    "RTAExpiryTypedDict",
     "RTAFallback",
     "RTAFallbackAction",
     "RTAFallbackError",
     "RTAFallbackErrorTypedDict",
     "RTAFallbackTypedDict",
     "RTALedgerType",
+    "RTAMessage",
+    "RTAMessageType",
+    "RTAMessageTypedDict",
+    "RTAMetadata",
+    "RTAMetadataTypedDict",
+    "RTAReplay",
+    "RTAReplayResult",
+    "RTAReplayResultTypedDict",
+    "RTAReplayTypedDict",
+    "RTAResponseStatus",
+    "RTAResult",
+    "RTAReversal",
+    "RTAReversalType",
+    "RTAReversalTypedDict",
     "RTASigningSecret",
     "RTASigningSecretStatus",
     "RTASigningSecretTypedDict",
+    "RTATransactionType",
     "RTPInstitution",
     "RTPInstitutionTypedDict",
     "RTPRejectionCode",
@@ -3138,10 +3248,17 @@ __all__ = [
     "SettingsTypedDict",
     "ShareScopes",
     "ShareScopesTypedDict",
+    "SigningDigest",
+    "SigningDigestStatus",
+    "SigningDigestTypedDict",
     "SimulationIssuingMerchantData",
     "SimulationIssuingMerchantDataTypedDict",
     "SimulationIssuingMerchantDataValidationError",
     "SimulationIssuingMerchantDataValidationErrorTypedDict",
+    "SimulationVerificationData",
+    "SimulationVerificationDataTypedDict",
+    "SimulationVerificationDataValidationError",
+    "SimulationVerificationDataValidationErrorTypedDict",
     "SourceDestinationOptions",
     "SourceDestinationOptionsTypedDict",
     "SourceSystem",
@@ -3436,6 +3553,10 @@ __all__ = [
     "WebhookDataInvoiceUpdatedTypedDict",
     "WebhookDataNetworkIDUpdated",
     "WebhookDataNetworkIDUpdatedTypedDict",
+    "WebhookDataPaymentLinkCreated",
+    "WebhookDataPaymentLinkCreatedTypedDict",
+    "WebhookDataPaymentLinkUpdated",
+    "WebhookDataPaymentLinkUpdatedTypedDict",
     "WebhookDataPaymentMethodDisabled",
     "WebhookDataPaymentMethodDisabledTypedDict",
     "WebhookDataPaymentMethodEnabled",
@@ -3582,6 +3703,8 @@ _dynamic_imports: dict[str, str] = {
     "AddressSuggestionTypedDict": ".addresssuggestion",
     "AddressUpdate": ".addressupdate",
     "AddressUpdateTypedDict": ".addressupdate",
+    "AddTerminalApplicationSigningDigests": ".addterminalapplicationsigningdigests",
+    "AddTerminalApplicationSigningDigestsTypedDict": ".addterminalapplicationsigningdigests",
     "Adjustment": ".adjustment",
     "AdjustmentTypedDict": ".adjustment",
     "AdjustmentFees": ".adjustmentfees",
@@ -3868,6 +3991,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateEvidenceTextTypedDict": ".createevidencetext",
     "CreateFeePlanAgreement": ".createfeeplanagreement",
     "CreateFeePlanAgreementTypedDict": ".createfeeplanagreement",
+    "CreateIncrementalAuthorizationSimulation": ".createincrementalauthorizationsimulation",
+    "CreateIncrementalAuthorizationSimulationTypedDict": ".createincrementalauthorizationsimulation",
     "CreateIndividualError": ".createindividualerror",
     "CreateIndividualErrorGovernmentID": ".createindividualerror",
     "CreateIndividualErrorGovernmentIDTypedDict": ".createindividualerror",
@@ -3942,6 +4067,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateResolutionLinkTypedDict": ".createresolutionlink",
     "CreateReversal": ".createreversal",
     "CreateReversalTypedDict": ".createreversal",
+    "CreateReversalSimulation": ".createreversalsimulation",
+    "CreateReversalSimulationTypedDict": ".createreversalsimulation",
     "CreateRTAConfig": ".creatertaconfig",
     "CreateRTAConfigTypedDict": ".creatertaconfig",
     "CreateRTAFallback": ".creatertafallback",
@@ -4592,17 +4719,58 @@ _dynamic_imports: dict[str, str] = {
     "RevokeTokenRequestTypedDict": ".revoketokenrequest",
     "TokenTypeHint": ".revoketokenrequest",
     "RiskVerificationOutcome": ".riskverificationoutcome",
+    "RTAAdvice": ".rtaadvice",
+    "RTAAdviceTypedDict": ".rtaadvice",
+    "RTAAmounts": ".rtaamounts",
+    "RTAAmountsTypedDict": ".rtaamounts",
+    "RTAAuthorizationNotification": ".rtaauthorizationnotification",
+    "RTAAuthorizationNotificationTypedDict": ".rtaauthorizationnotification",
+    "RTAAuthorizationOutcome": ".rtaauthorizationoutcome",
+    "RTAAuthorizationOutcomeTypedDict": ".rtaauthorizationoutcome",
+    "RTABalanceChange": ".rtabalancechange",
+    "RTAClearing": ".rtaclearing",
+    "RTAClearingTypedDict": ".rtaclearing",
     "RTAConfig": ".rtaconfig",
     "RTAConfigTypedDict": ".rtaconfig",
+    "RTADecidedBy": ".rtadecidedby",
+    "RTADeclineReason": ".rtadeclinereason",
+    "RTADelivery": ".rtadelivery",
+    "RTADeliveryTypedDict": ".rtadelivery",
+    "RTADeliveryOutcome": ".rtadeliveryoutcome",
+    "RTADeliveryState": ".rtadeliverystate",
+    "RTADeliveryStateTypedDict": ".rtadeliverystate",
+    "RTADeliveryStateStatus": ".rtadeliverystatestatus",
+    "RTADeliveryStatus": ".rtadeliverystatus",
+    "RTAEndpointKind": ".rtaendpointkind",
+    "RTAEnvelope": ".rtaenvelope",
+    "RTAEnvelopeTypedDict": ".rtaenvelope",
+    "RTAExpiry": ".rtaexpiry",
+    "RTAExpiryTypedDict": ".rtaexpiry",
+    "RTAExpirySource": ".rtaexpirysource",
     "RTAFallback": ".rtafallback",
     "RTAFallbackTypedDict": ".rtafallback",
     "RTAFallbackAction": ".rtafallbackaction",
     "RTAFallbackError": ".rtafallbackerror",
     "RTAFallbackErrorTypedDict": ".rtafallbackerror",
     "RTALedgerType": ".rtaledgertype",
+    "RTAMessage": ".rtamessage",
+    "RTAMessageTypedDict": ".rtamessage",
+    "RTAMessageType": ".rtamessagetype",
+    "RTAMetadata": ".rtametadata",
+    "RTAMetadataTypedDict": ".rtametadata",
+    "RTAReplay": ".rtareplay",
+    "RTAReplayTypedDict": ".rtareplay",
+    "RTAReplayResult": ".rtareplayresult",
+    "RTAReplayResultTypedDict": ".rtareplayresult",
+    "RTAResponseStatus": ".rtaresponsestatus",
+    "RTAResult": ".rtaresult",
+    "RTAReversal": ".rtareversal",
+    "RTAReversalTypedDict": ".rtareversal",
+    "RTAReversalType": ".rtareversaltype",
     "RTASigningSecret": ".rtasigningsecret",
     "RTASigningSecretTypedDict": ".rtasigningsecret",
     "RTASigningSecretStatus": ".rtasigningsecretstatus",
+    "RTATransactionType": ".rtatransactiontype",
     "RtpCreditPaymentMethod": ".rtpcreditpaymentmethod",
     "RtpCreditPaymentMethodPaymentMethodType": ".rtpcreditpaymentmethod",
     "RtpCreditPaymentMethodTypedDict": ".rtpcreditpaymentmethod",
@@ -4671,10 +4839,17 @@ _dynamic_imports: dict[str, str] = {
     "SettingsTypedDict": ".settings",
     "ShareScopes": ".sharescopes",
     "ShareScopesTypedDict": ".sharescopes",
+    "SigningDigest": ".signingdigest",
+    "SigningDigestTypedDict": ".signingdigest",
+    "SigningDigestStatus": ".signingdigeststatus",
     "SimulationIssuingMerchantData": ".simulationissuingmerchantdata",
     "SimulationIssuingMerchantDataTypedDict": ".simulationissuingmerchantdata",
     "SimulationIssuingMerchantDataValidationError": ".simulationissuingmerchantdatavalidationerror",
     "SimulationIssuingMerchantDataValidationErrorTypedDict": ".simulationissuingmerchantdatavalidationerror",
+    "SimulationVerificationData": ".simulationverificationdata",
+    "SimulationVerificationDataTypedDict": ".simulationverificationdata",
+    "SimulationVerificationDataValidationError": ".simulationverificationdatavalidationerror",
+    "SimulationVerificationDataValidationErrorTypedDict": ".simulationverificationdatavalidationerror",
     "SourceDestinationOptions": ".sourcedestinationoptions",
     "SourceDestinationOptionsTypedDict": ".sourcedestinationoptions",
     "SourceSystem": ".sourcesystem",
@@ -4975,6 +5150,10 @@ _dynamic_imports: dict[str, str] = {
     "WebhookDataInvoiceUpdatedTypedDict": ".webhookdatainvoiceupdated",
     "WebhookDataNetworkIDUpdated": ".webhookdatanetworkidupdated",
     "WebhookDataNetworkIDUpdatedTypedDict": ".webhookdatanetworkidupdated",
+    "WebhookDataPaymentLinkCreated": ".webhookdatapaymentlinkcreated",
+    "WebhookDataPaymentLinkCreatedTypedDict": ".webhookdatapaymentlinkcreated",
+    "WebhookDataPaymentLinkUpdated": ".webhookdatapaymentlinkupdated",
+    "WebhookDataPaymentLinkUpdatedTypedDict": ".webhookdatapaymentlinkupdated",
     "WebhookDataPaymentMethodDisabled": ".webhookdatapaymentmethoddisabled",
     "WebhookDataPaymentMethodDisabledTypedDict": ".webhookdatapaymentmethoddisabled",
     "WebhookDataPaymentMethodEnabled": ".webhookdatapaymentmethodenabled",

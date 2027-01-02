@@ -15,28 +15,40 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CardVolumeDistributionErrorTypedDict(TypedDict):
+    r"""Validation errors for `cardVolumeDistribution`."""
+
     ecommerce_percentage: NotRequired[str]
+    r"""Error message for `ecommercePercentage`."""
     card_present_percentage: NotRequired[str]
+    r"""Error message for `cardPresentPercentage`."""
     mail_or_phone_percentage: NotRequired[str]
+    r"""Error message for `mailOrPhonePercentage`."""
     debt_repayment_percentage: NotRequired[str]
+    r"""Error message for `debtRepaymentPercentage`."""
 
 
 class CardVolumeDistributionError(BaseModel):
+    r"""Validation errors for `cardVolumeDistribution`."""
+
     ecommerce_percentage: Annotated[
         Optional[str], pydantic.Field(alias="ecommercePercentage")
     ] = None
+    r"""Error message for `ecommercePercentage`."""
 
     card_present_percentage: Annotated[
         Optional[str], pydantic.Field(alias="cardPresentPercentage")
     ] = None
+    r"""Error message for `cardPresentPercentage`."""
 
     mail_or_phone_percentage: Annotated[
         Optional[str], pydantic.Field(alias="mailOrPhonePercentage")
     ] = None
+    r"""Error message for `mailOrPhonePercentage`."""
 
     debt_repayment_percentage: Annotated[
         Optional[str], pydantic.Field(alias="debtRepaymentPercentage")
     ] = None
+    r"""Error message for `debtRepaymentPercentage`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

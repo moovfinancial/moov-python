@@ -768,6 +768,908 @@ class IssuingTransactions(BaseSDK):
 
         raise errors.APIError("Unexpected response received", http_res)
 
+    def list_rta_delivery_states(
+        self,
+        *,
+        account_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.ListRTADeliveryStatesResponse:
+        r"""List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is sending messages to the endpoint or has paused after repeated failures.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.ListRTADeliveryStatesRequest(
+            account_id=account_id,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/issuing/real-time-authorization/{accountID}/delivery-states",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listRTADeliveryStates",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.ListRTADeliveryStatesResponse(
+                result=unmarshal_json_response(
+                    List[components.RTADeliveryState], http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def list_rta_delivery_states_async(
+        self,
+        *,
+        account_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.ListRTADeliveryStatesResponse:
+        r"""List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is sending messages to the endpoint or has paused after repeated failures.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.ListRTADeliveryStatesRequest(
+            account_id=account_id,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/issuing/real-time-authorization/{accountID}/delivery-states",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listRTADeliveryStates",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.ListRTADeliveryStatesResponse(
+                result=unmarshal_json_response(
+                    List[components.RTADeliveryState], http_res
+                ),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    def list_rta_messages(
+        self,
+        *,
+        account_id: str,
+        after_message_id: Optional[str] = None,
+        count: Optional[int] = None,
+        start_date_time: Optional[datetime] = None,
+        end_date_time: Optional[datetime] = None,
+        statuses: Optional[Iterable[components.RTADeliveryStatus]] = None,
+        authorization_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.ListRTAMessagesResponse:
+        r"""List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param after_message_id: Optional `messageID` of one of the account's messages. Returns only the messages created after it.
+        :param count: Page size. Defaults to `20`, maximum `200`.
+        :param start_date_time: Optional date-time which inclusively filters all messages created after this date-time.
+        :param end_date_time: Optional date-time which exclusively filters all messages created before this date-time.
+        :param statuses: Optional, comma-separated delivery statuses to filter results.
+        :param authorization_id: Optional ID of an authorization to return the messages about.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.ListRTAMessagesRequest(
+            account_id=account_id,
+            after_message_id=after_message_id,
+            count=count,
+            start_date_time=start_date_time,
+            end_date_time=end_date_time,
+            statuses=utils.unmarshal(
+                statuses, Optional[List[components.RTADeliveryStatus]]
+            ),
+            authorization_id=authorization_id,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/issuing/real-time-authorization/{accountID}/messages",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listRTAMessages",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.ListRTAMessagesResponse(
+                result=unmarshal_json_response(List[components.RTAMessage], http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListRTAMessagesErrorData, http_res
+            )
+            raise errors.ListRTAMessagesError(response_data, http_res)
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def list_rta_messages_async(
+        self,
+        *,
+        account_id: str,
+        after_message_id: Optional[str] = None,
+        count: Optional[int] = None,
+        start_date_time: Optional[datetime] = None,
+        end_date_time: Optional[datetime] = None,
+        statuses: Optional[Iterable[components.RTADeliveryStatus]] = None,
+        authorization_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.ListRTAMessagesResponse:
+        r"""List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param after_message_id: Optional `messageID` of one of the account's messages. Returns only the messages created after it.
+        :param count: Page size. Defaults to `20`, maximum `200`.
+        :param start_date_time: Optional date-time which inclusively filters all messages created after this date-time.
+        :param end_date_time: Optional date-time which exclusively filters all messages created before this date-time.
+        :param statuses: Optional, comma-separated delivery statuses to filter results.
+        :param authorization_id: Optional ID of an authorization to return the messages about.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.ListRTAMessagesRequest(
+            account_id=account_id,
+            after_message_id=after_message_id,
+            count=count,
+            start_date_time=start_date_time,
+            end_date_time=end_date_time,
+            statuses=utils.unmarshal(
+                statuses, Optional[List[components.RTADeliveryStatus]]
+            ),
+            authorization_id=authorization_id,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/issuing/real-time-authorization/{accountID}/messages",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listRTAMessages",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.ListRTAMessagesResponse(
+                result=unmarshal_json_response(List[components.RTAMessage], http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListRTAMessagesErrorData, http_res
+            )
+            raise errors.ListRTAMessagesError(response_data, http_res)
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    def get_rta_message(
+        self,
+        *,
+        account_id: str,
+        message_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.GetRTAMessageResponse:
+        r"""Retrieve a real-time authorization (RTA) message with its delivery status.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param message_id: The ID of the message.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.GetRTAMessageRequest(
+            account_id=account_id,
+            message_id=message_id,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/issuing/real-time-authorization/{accountID}/messages/{messageID}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getRTAMessage",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.GetRTAMessageResponse(
+                result=unmarshal_json_response(components.RTAMessage, http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def get_rta_message_async(
+        self,
+        *,
+        account_id: str,
+        message_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.GetRTAMessageResponse:
+        r"""Retrieve a real-time authorization (RTA) message with its delivery status.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param message_id: The ID of the message.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.GetRTAMessageRequest(
+            account_id=account_id,
+            message_id=message_id,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/issuing/real-time-authorization/{accountID}/messages/{messageID}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getRTAMessage",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return operations.GetRTAMessageResponse(
+                result=unmarshal_json_response(components.RTAMessage, http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    def replay_rta_messages(
+        self,
+        *,
+        account_id: str,
+        message_i_ds: Optional[Iterable[str]] = None,
+        authorization_id: Optional[str] = None,
+        start_date_time: Optional[datetime] = None,
+        end_date_time: Optional[datetime] = None,
+        statuses: Optional[Iterable[components.RTADeliveryStatus]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.ReplayRTAMessagesResponse:
+        r"""Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the same `messageID`.
+
+        Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+
+        Requires an existing configuration with `notificationsEnabled` set to `true`.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param message_i_ds: The IDs of the messages to replay.
+        :param authorization_id: Replay every message about this authorization.
+        :param start_date_time: Inclusive start of the time range of messages to replay. Requires `endDateTime`.
+        :param end_date_time: Exclusive end of the time range of messages to replay. Requires `startDateTime`.
+        :param statuses: Only replay messages with these delivery statuses. Defaults to all statuses.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.ReplayRTAMessagesRequest(
+            account_id=account_id,
+            rta_replay=components.RTAReplay(
+                message_i_ds=utils.unmarshal(message_i_ds, Optional[List[str]]),
+                authorization_id=authorization_id,
+                start_date_time=start_date_time,
+                end_date_time=end_date_time,
+                statuses=utils.unmarshal(
+                    statuses, Optional[List[components.RTADeliveryStatus]]
+                ),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/issuing/real-time-authorization/{accountID}/replays",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.rta_replay, False, False, "json", components.RTAReplay
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="replayRTAMessages",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "202", "application/json"):
+            return operations.ReplayRTAMessagesResponse(
+                result=unmarshal_json_response(components.RTAReplayResult, http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "409"], "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(errors.RTAReplayErrorData, http_res)
+            raise errors.RTAReplayError(response_data, http_res)
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
+    async def replay_rta_messages_async(
+        self,
+        *,
+        account_id: str,
+        message_i_ds: Optional[Iterable[str]] = None,
+        authorization_id: Optional[str] = None,
+        start_date_time: Optional[datetime] = None,
+        end_date_time: Optional[datetime] = None,
+        statuses: Optional[Iterable[components.RTADeliveryStatus]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> operations.ReplayRTAMessagesResponse:
+        r"""Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the same `messageID`.
+
+        Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+
+        Requires an existing configuration with `notificationsEnabled` set to `true`.
+
+        To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+        specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+        :param account_id: The Moov account that receives real-time authorization (RTA) messages.
+        :param message_i_ds: The IDs of the messages to replay.
+        :param authorization_id: Replay every message about this authorization.
+        :param start_date_time: Inclusive start of the time range of messages to replay. Requires `endDateTime`.
+        :param end_date_time: Exclusive end of the time range of messages to replay. Requires `startDateTime`.
+        :param statuses: Only replay messages with these delivery statuses. Defaults to all statuses.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = operations.ReplayRTAMessagesRequest(
+            account_id=account_id,
+            rta_replay=components.RTAReplay(
+                message_i_ds=utils.unmarshal(message_i_ds, Optional[List[str]]),
+                authorization_id=authorization_id,
+                start_date_time=start_date_time,
+                end_date_time=end_date_time,
+                statuses=utils.unmarshal(
+                    statuses, Optional[List[components.RTADeliveryStatus]]
+                ),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/issuing/real-time-authorization/{accountID}/replays",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.rta_replay, False, False, "json", components.RTAReplay
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="replayRTAMessages",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, components.Security
+                ),
+                tags=["Issuing transactions"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "202", "application/json"):
+            return operations.ReplayRTAMessagesResponse(
+                result=unmarshal_json_response(components.RTAReplayResult, http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "409"], "application/json"):
+            response_data = unmarshal_json_response(errors.GenericErrorData, http_res)
+            raise errors.GenericError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(errors.RTAReplayErrorData, http_res)
+            raise errors.RTAReplayError(response_data, http_res)
+        if utils.match_response(http_res, ["401", "403", "404", "429"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, ["500", "504"], "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.APIError("API error occurred", http_res, http_res_text)
+
+        raise errors.APIError("Unexpected response received", http_res)
+
     def create_rta_signing_secret(
         self,
         *,
@@ -1410,8 +2312,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param statuses: Optional, comma-separated statuses of the activity to filter results.
@@ -1533,8 +2435,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param statuses: Optional, comma-separated statuses of the activity to filter results.
@@ -1852,8 +2754,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param start_date_time: Optional date-time which inclusively filters all authorizations created after this date-time.
@@ -1973,8 +2875,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param start_date_time: Optional date-time which inclusively filters all authorizations created after this date-time.
@@ -2293,8 +3195,8 @@ class IssuingTransactions(BaseSDK):
 
         :param account_id: The Moov business account for which cards have been issued.
         :param authorization_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2400,8 +3302,8 @@ class IssuingTransactions(BaseSDK):
 
         :param account_id: The Moov business account for which cards have been issued.
         :param authorization_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2510,8 +3412,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param merchant_name: Optional case-insensitive substring match on the merchant name to filter results.
@@ -2629,8 +3531,8 @@ class IssuingTransactions(BaseSDK):
         you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
         :param account_id: The Moov business account for which cards have been issued.
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param issued_card_id: Optional ID of the issued card to filter results.
         :param authorized_user_account_id: Optional identifier for the account of the card's authorized user.
         :param merchant_name: Optional case-insensitive substring match on the merchant name to filter results.

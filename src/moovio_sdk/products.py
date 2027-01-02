@@ -31,8 +31,8 @@ class Products(BaseSDK):
         :param category: Filter products by category. Accepts a category ID at any level of the taxonomy;
             a product matches when the given category is anywhere in its category's breadcrumb
             (i.e. filtering by a top-level category returns products in any of its descendants).
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -138,8 +138,8 @@ class Products(BaseSDK):
         :param category: Filter products by category. Accepts a category ID at any level of the taxonomy;
             a product matches when the given category is anywhere in its category's breadcrumb
             (i.e. filtering by a top-level category returns products in any of its descendants).
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

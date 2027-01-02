@@ -31,7 +31,7 @@ class ResolutionLinkTypedDict(TypedDict):
     url: str
     r"""The URL of the resolution link."""
     status: ResolutionLinkStatus
-    r"""The current status of the resolution link."""
+    r"""The status of a resolution link."""
     created_on: datetime
     r"""The date and time the resolution link was created."""
     updated_on: datetime
@@ -61,7 +61,7 @@ class ResolutionLink(BaseModel):
     r"""The URL of the resolution link."""
 
     status: ResolutionLinkStatus
-    r"""The current status of the resolution link."""
+    r"""The status of a resolution link."""
 
     created_on: Annotated[datetime, pydantic.Field(alias="createdOn")]
     r"""The date and time the resolution link was created."""

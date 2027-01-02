@@ -103,6 +103,10 @@ if TYPE_CHECKING:
         ImageRequestValidationError,
         ImageRequestValidationErrorData,
     )
+    from .incrementalauthorizationsimulationvalidationerror import (
+        IncrementalAuthorizationSimulationValidationError,
+        IncrementalAuthorizationSimulationValidationErrorData,
+    )
     from .invoicenotificationerror import (
         InvoiceNotificationError,
         InvoiceNotificationErrorData,
@@ -118,6 +122,7 @@ if TYPE_CHECKING:
         ListInvoicesValidationError,
         ListInvoicesValidationErrorData,
     )
+    from .listrtamessageserror import ListRTAMessagesError, ListRTAMessagesErrorData
     from .listtransfersvalidationerror import (
         ListTransfersValidationError,
         ListTransfersValidationErrorData,
@@ -159,6 +164,10 @@ if TYPE_CHECKING:
     )
     from .requestcarderror import RequestCardError, RequestCardErrorData
     from .responsevalidationerror import ResponseValidationError
+    from .reversalsimulationvalidationerror import (
+        ReversalSimulationValidationError,
+        ReversalSimulationValidationErrorData,
+    )
     from .reversalvalidationerror import (
         ReversalValidationError,
         ReversalValidationErrorData,
@@ -168,6 +177,7 @@ if TYPE_CHECKING:
         RevokeTokenRequestErrorData,
     )
     from .rtaconfigerror import RTAConfigError, RTAConfigErrorData
+    from .rtareplayerror import RTAReplayError, RTAReplayErrorData
     from .schedulevalidationerror import (
         ScheduleValidationError,
         ScheduleValidationErrorData,
@@ -286,6 +296,8 @@ __all__ = [
     "ImageMetadataValidationErrorData",
     "ImageRequestValidationError",
     "ImageRequestValidationErrorData",
+    "IncrementalAuthorizationSimulationValidationError",
+    "IncrementalAuthorizationSimulationValidationErrorData",
     "InvoiceNotificationError",
     "InvoiceNotificationErrorData",
     "InvoiceNotificationRateLimitedError",
@@ -298,6 +310,8 @@ __all__ = [
     "LinkGooglePayErrorData",
     "ListInvoicesValidationError",
     "ListInvoicesValidationErrorData",
+    "ListRTAMessagesError",
+    "ListRTAMessagesErrorData",
     "ListTransfersValidationError",
     "ListTransfersValidationErrorData",
     "ListWalletTransactionsValidationError",
@@ -322,6 +336,8 @@ __all__ = [
     "ProductRequestValidationErrorData",
     "RTAConfigError",
     "RTAConfigErrorData",
+    "RTAReplayError",
+    "RTAReplayErrorData",
     "RefundValidationError",
     "RefundValidationErrorData",
     "RepresentativeValidationError",
@@ -329,6 +345,8 @@ __all__ = [
     "RequestCardError",
     "RequestCardErrorData",
     "ResponseValidationError",
+    "ReversalSimulationValidationError",
+    "ReversalSimulationValidationErrorData",
     "ReversalValidationError",
     "ReversalValidationErrorData",
     "RevokeTokenRequestError",
@@ -437,6 +455,8 @@ _dynamic_imports: dict[str, str] = {
     "ImageMetadataValidationErrorData": ".imagemetadatavalidationerror",
     "ImageRequestValidationError": ".imagerequestvalidationerror",
     "ImageRequestValidationErrorData": ".imagerequestvalidationerror",
+    "IncrementalAuthorizationSimulationValidationError": ".incrementalauthorizationsimulationvalidationerror",
+    "IncrementalAuthorizationSimulationValidationErrorData": ".incrementalauthorizationsimulationvalidationerror",
     "InvoiceNotificationError": ".invoicenotificationerror",
     "InvoiceNotificationErrorData": ".invoicenotificationerror",
     "InvoiceNotificationRateLimitedError": ".invoicenotificationratelimitederror",
@@ -449,6 +469,8 @@ _dynamic_imports: dict[str, str] = {
     "LinkGooglePayErrorData": ".linkgooglepayerror",
     "ListInvoicesValidationError": ".listinvoicesvalidationerror",
     "ListInvoicesValidationErrorData": ".listinvoicesvalidationerror",
+    "ListRTAMessagesError": ".listrtamessageserror",
+    "ListRTAMessagesErrorData": ".listrtamessageserror",
     "ListTransfersValidationError": ".listtransfersvalidationerror",
     "ListTransfersValidationErrorData": ".listtransfersvalidationerror",
     "ListWalletsValidationError": ".listwalletsvalidationerror",
@@ -479,12 +501,16 @@ _dynamic_imports: dict[str, str] = {
     "RequestCardError": ".requestcarderror",
     "RequestCardErrorData": ".requestcarderror",
     "ResponseValidationError": ".responsevalidationerror",
+    "ReversalSimulationValidationError": ".reversalsimulationvalidationerror",
+    "ReversalSimulationValidationErrorData": ".reversalsimulationvalidationerror",
     "ReversalValidationError": ".reversalvalidationerror",
     "ReversalValidationErrorData": ".reversalvalidationerror",
     "RevokeTokenRequestError": ".revoketokenrequesterror",
     "RevokeTokenRequestErrorData": ".revoketokenrequesterror",
     "RTAConfigError": ".rtaconfigerror",
     "RTAConfigErrorData": ".rtaconfigerror",
+    "RTAReplayError": ".rtareplayerror",
+    "RTAReplayErrorData": ".rtareplayerror",
     "ScheduleValidationError": ".schedulevalidationerror",
     "ScheduleValidationErrorData": ".schedulevalidationerror",
     "TerminalApplicationError": ".terminalapplicationerror",

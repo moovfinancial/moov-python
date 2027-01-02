@@ -29,12 +29,18 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class UpsertUnderwritingTypedDict(TypedDict):
     geographic_reach: NotRequired[GeographicReach]
+    r"""Where the business's customers are located."""
     business_presence: NotRequired[BusinessPresence]
+    r"""How the business operates and interacts with its customers."""
     pending_litigation: NotRequired[PendingLitigation]
     volume_share_by_customer_type: NotRequired[VolumeShareByCustomerTypeTypedDict]
+    r"""The percentage of transactions by customer type. The percentages should total 100."""
     collect_funds: NotRequired[CollectFundsTypedDict]
+    r"""Underwriting data for the collect-funds capabilities, grouped by payment method."""
     money_transfer: NotRequired[MoneyTransferTypedDict]
+    r"""Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card` capabilities."""
     send_funds: NotRequired[SendFundsTypedDict]
+    r"""Underwriting data for the send-funds capabilities, grouped by payment method."""
     card_issuing: NotRequired[CardIssuingTypedDict]
     r"""Underwriting data for the `card-issuing` capability.
 
@@ -48,10 +54,12 @@ class UpsertUnderwriting(BaseModel):
     geographic_reach: Annotated[
         Optional[GeographicReach], pydantic.Field(alias="geographicReach")
     ] = None
+    r"""Where the business's customers are located."""
 
     business_presence: Annotated[
         Optional[BusinessPresence], pydantic.Field(alias="businessPresence")
     ] = None
+    r"""How the business operates and interacts with its customers."""
 
     pending_litigation: Annotated[
         Optional[PendingLitigation], pydantic.Field(alias="pendingLitigation")
@@ -61,16 +69,20 @@ class UpsertUnderwriting(BaseModel):
         Optional[VolumeShareByCustomerType],
         pydantic.Field(alias="volumeShareByCustomerType"),
     ] = None
+    r"""The percentage of transactions by customer type. The percentages should total 100."""
 
     collect_funds: Annotated[
         Optional[CollectFunds], pydantic.Field(alias="collectFunds")
     ] = None
+    r"""Underwriting data for the collect-funds capabilities, grouped by payment method."""
 
     money_transfer: Annotated[
         Optional[MoneyTransfer], pydantic.Field(alias="moneyTransfer")
     ] = None
+    r"""Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card` capabilities."""
 
     send_funds: Annotated[Optional[SendFunds], pydantic.Field(alias="sendFunds")] = None
+    r"""Underwriting data for the send-funds capabilities, grouped by payment method."""
 
     card_issuing: Annotated[
         Optional[CardIssuing], pydantic.Field(alias="cardIssuing")

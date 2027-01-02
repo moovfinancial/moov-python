@@ -16,6 +16,26 @@ you'll need to specify the `/accounts/{accountID}/issued-cards.read` scope.
 
 To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/)
 you'll need to specify the `/accounts/{accountID}/issued-cards.write` scope.
+* [list_rta_delivery_states](#list_rta_delivery_states) - List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is sending messages to the endpoint or has paused after repeated failures.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [list_rta_messages](#list_rta_messages) - List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [get_rta_message](#get_rta_message) - Retrieve a real-time authorization (RTA) message with its delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+* [replay_rta_messages](#replay_rta_messages) - Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the same `messageID`.
+
+Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+
+Requires an existing configuration with `notificationsEnabled` set to `true`.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.write` scope.
 * [create_rta_signing_secret](#create_rta_signing_secret) - Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
 earlier secondary secret is retired. The response is the only time Moov returns the secret value.
 
@@ -224,6 +244,210 @@ with Moov(
 | errors.RTAConfigError | 422                   | application/json      |
 | errors.APIError       | 4XX, 5XX              | \*/\*                 |
 
+## list_rta_delivery_states
+
+List the delivery state of each of the account's endpoints. A delivery state shows whether Moov is sending messages to the endpoint or has paused after repeated failures.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="listRTADeliveryStates" method="get" path="/issuing/real-time-authorization/{accountID}/delivery-states" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.list_rta_delivery_states(account_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |
+
+### Response
+
+**[operations.ListRTADeliveryStatesResponse](../../models/operations/listrtadeliverystatesresponse.md)**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.APIError | 4XX, 5XX        | \*/\*           |
+
+## list_rta_messages
+
+List the account's real-time authorization (RTA) messages, oldest first, with their delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="listRTAMessages" method="get" path="/issuing/real-time-authorization/{accountID}/messages" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.list_rta_messages(account_id="<id>", count=20)
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        | Example                                                                                            |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                       | *str*                                                                                              | :heavy_check_mark:                                                                                 | The Moov account that receives real-time authorization (RTA) messages.                             |                                                                                                    |
+| `after_message_id`                                                                                 | *Optional[str]*                                                                                    | :heavy_minus_sign:                                                                                 | Optional `messageID` of one of the account's messages. Returns only the messages created after it. |                                                                                                    |
+| `count`                                                                                            | *Optional[int]*                                                                                    | :heavy_minus_sign:                                                                                 | Page size. Defaults to `20`, maximum `200`.                                                        | 20                                                                                                 |
+| `start_date_time`                                                                                  | [date](https://docs.python.org/3/library/datetime.html#date-objects)                               | :heavy_minus_sign:                                                                                 | Optional date-time which inclusively filters all messages created after this date-time.            |                                                                                                    |
+| `end_date_time`                                                                                    | [date](https://docs.python.org/3/library/datetime.html#date-objects)                               | :heavy_minus_sign:                                                                                 | Optional date-time which exclusively filters all messages created before this date-time.           |                                                                                                    |
+| `statuses`                                                                                         | List[[components.RTADeliveryStatus](../../models/components/rtadeliverystatus.md)]                 | :heavy_minus_sign:                                                                                 | Optional, comma-separated delivery statuses to filter results.                                     |                                                                                                    |
+| `authorization_id`                                                                                 | *Optional[str]*                                                                                    | :heavy_minus_sign:                                                                                 | Optional ID of an authorization to return the messages about.                                      |                                                                                                    |
+| `retries`                                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                   | :heavy_minus_sign:                                                                                 | Configuration to override the default retry behavior of the client.                                |                                                                                                    |
+
+### Response
+
+**[operations.ListRTAMessagesResponse](../../models/operations/listrtamessagesresponse.md)**
+
+### Errors
+
+| Error Type                  | Status Code                 | Content Type                |
+| --------------------------- | --------------------------- | --------------------------- |
+| errors.GenericError         | 400                         | application/json            |
+| errors.ListRTAMessagesError | 422                         | application/json            |
+| errors.APIError             | 4XX, 5XX                    | \*/\*                       |
+
+## get_rta_message
+
+Retrieve a real-time authorization (RTA) message with its delivery status.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.read` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getRTAMessage" method="get" path="/issuing/real-time-authorization/{accountID}/messages/{messageID}" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.get_rta_message(account_id="<id>", message_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `account_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | The Moov account that receives real-time authorization (RTA) messages. |
+| `message_id`                                                           | *str*                                                                  | :heavy_check_mark:                                                     | The ID of the message.                                                 |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |
+
+### Response
+
+**[operations.GetRTAMessageResponse](../../models/operations/getrtamessageresponse.md)**
+
+### Errors
+
+| Error Type      | Status Code     | Content Type    |
+| --------------- | --------------- | --------------- |
+| errors.APIError | 4XX, 5XX        | \*/\*           |
+
+## replay_rta_messages
+
+Replay real-time authorization (RTA) messages. Moov delivers them to the endpoint again with the same `messageID`.
+
+Moov may deliver a replayed message more than once, so use the `messageID` to ignore duplicates.
+
+Requires an existing configuration with `notificationsEnabled` set to `true`.
+
+To access this endpoint using an [access token](https://docs.moov.io/api/authentication/access-tokens/),
+specify the `/accounts/{accountID}/issued-cards.write` scope.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="replayRTAMessages" method="post" path="/issuing/real-time-authorization/{accountID}/replays" -->
+```python
+from moovio_sdk import Moov
+from moovio_sdk.models import components
+
+
+with Moov(
+    security=components.Security(
+        username="",
+        password="",
+    ),
+) as moov:
+
+    res = moov.issuing_transactions.replay_rta_messages(account_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `account_id`                                                                       | *str*                                                                              | :heavy_check_mark:                                                                 | The Moov account that receives real-time authorization (RTA) messages.             |
+| `message_i_ds`                                                                     | List[*str*]                                                                        | :heavy_minus_sign:                                                                 | The IDs of the messages to replay.                                                 |
+| `authorization_id`                                                                 | *Optional[str]*                                                                    | :heavy_minus_sign:                                                                 | Replay every message about this authorization.                                     |
+| `start_date_time`                                                                  | [date](https://docs.python.org/3/library/datetime.html#date-objects)               | :heavy_minus_sign:                                                                 | Inclusive start of the time range of messages to replay. Requires `endDateTime`.   |
+| `end_date_time`                                                                    | [date](https://docs.python.org/3/library/datetime.html#date-objects)               | :heavy_minus_sign:                                                                 | Exclusive end of the time range of messages to replay. Requires `startDateTime`.   |
+| `statuses`                                                                         | List[[components.RTADeliveryStatus](../../models/components/rtadeliverystatus.md)] | :heavy_minus_sign:                                                                 | Only replay messages with these delivery statuses. Defaults to all statuses.       |
+| `retries`                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                   | :heavy_minus_sign:                                                                 | Configuration to override the default retry behavior of the client.                |
+
+### Response
+
+**[operations.ReplayRTAMessagesResponse](../../models/operations/replayrtamessagesresponse.md)**
+
+### Errors
+
+| Error Type            | Status Code           | Content Type          |
+| --------------------- | --------------------- | --------------------- |
+| errors.GenericError   | 400, 409              | application/json      |
+| errors.RTAReplayError | 422                   | application/json      |
+| errors.APIError       | 4XX, 5XX              | \*/\*                 |
+
 ## create_rta_signing_secret
 
 Generate a new primary signing secret. The previous primary secret becomes the secondary secret, and any
@@ -405,17 +629,17 @@ with Moov(
 
 ### Parameters
 
-| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          | Example                                                                                              |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `account_id`                                                                                         | *str*                                                                                                | :heavy_check_mark:                                                                                   | The Moov business account for which cards have been issued.                                          |                                                                                                      |
-| `skip`                                                                                               | *Optional[int]*                                                                                      | :heavy_minus_sign:                                                                                   | N/A                                                                                                  | 60                                                                                                   |
-| `count`                                                                                              | *Optional[int]*                                                                                      | :heavy_minus_sign:                                                                                   | Page size. When omitted, the server defaults to `200`.                                               | 20                                                                                                   |
-| `issued_card_id`                                                                                     | *Optional[str]*                                                                                      | :heavy_minus_sign:                                                                                   | Optional ID of the issued card to filter results.                                                    |                                                                                                      |
-| `authorized_user_account_id`                                                                         | *Optional[str]*                                                                                      | :heavy_minus_sign:                                                                                   | Optional identifier for the account of the card's authorized user.                                   |                                                                                                      |
-| `statuses`                                                                                           | List[[components.IssuingAuthorizationStatus](../../models/components/issuingauthorizationstatus.md)] | :heavy_minus_sign:                                                                                   | Optional, comma-separated statuses of the activity to filter results.                                |                                                                                                      |
-| `start_date_time`                                                                                    | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                 | :heavy_minus_sign:                                                                                   | Optional date-time which inclusively filters all activity created after this date-time.              |                                                                                                      |
-| `end_date_time`                                                                                      | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                 | :heavy_minus_sign:                                                                                   | Optional date-time which exclusively filters all activity created before this date-time.             |                                                                                                      |
-| `retries`                                                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                     | :heavy_minus_sign:                                                                                   | Configuration to override the default retry behavior of the client.                                  |                                                                                                      |
+| Parameter                                                                                                   | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 | Example                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                                | *str*                                                                                                       | :heavy_check_mark:                                                                                          | The Moov business account for which cards have been issued.                                                 |                                                                                                             |
+| `skip`                                                                                                      | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`. | 60                                                                                                          |
+| `count`                                                                                                     | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | Maximum number of results to return per page. When omitted, the server defaults to `200`.                   | 20                                                                                                          |
+| `issued_card_id`                                                                                            | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | Optional ID of the issued card to filter results.                                                           |                                                                                                             |
+| `authorized_user_account_id`                                                                                | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | Optional identifier for the account of the card's authorized user.                                          |                                                                                                             |
+| `statuses`                                                                                                  | List[[components.IssuingAuthorizationStatus](../../models/components/issuingauthorizationstatus.md)]        | :heavy_minus_sign:                                                                                          | Optional, comma-separated statuses of the activity to filter results.                                       |                                                                                                             |
+| `start_date_time`                                                                                           | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                        | :heavy_minus_sign:                                                                                          | Optional date-time which inclusively filters all activity created after this date-time.                     |                                                                                                             |
+| `end_date_time`                                                                                             | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                        | :heavy_minus_sign:                                                                                          | Optional date-time which exclusively filters all activity created before this date-time.                    |                                                                                                             |
+| `retries`                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                            | :heavy_minus_sign:                                                                                          | Configuration to override the default retry behavior of the client.                                         |                                                                                                             |
 
 ### Response
 
@@ -505,17 +729,17 @@ with Moov(
 
 ### Parameters
 
-| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          | Example                                                                                              |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `account_id`                                                                                         | *str*                                                                                                | :heavy_check_mark:                                                                                   | The Moov business account for which cards have been issued.                                          |                                                                                                      |
-| `skip`                                                                                               | *Optional[int]*                                                                                      | :heavy_minus_sign:                                                                                   | N/A                                                                                                  | 60                                                                                                   |
-| `count`                                                                                              | *Optional[int]*                                                                                      | :heavy_minus_sign:                                                                                   | Page size. When omitted, the server defaults to `200`.                                               | 20                                                                                                   |
-| `issued_card_id`                                                                                     | *Optional[str]*                                                                                      | :heavy_minus_sign:                                                                                   | Optional ID of the issued card to filter results.                                                    |                                                                                                      |
-| `authorized_user_account_id`                                                                         | *Optional[str]*                                                                                      | :heavy_minus_sign:                                                                                   | Optional identifier for the account of the card's authorized user.                                   |                                                                                                      |
-| `start_date_time`                                                                                    | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                 | :heavy_minus_sign:                                                                                   | Optional date-time which inclusively filters all authorizations created after this date-time.        |                                                                                                      |
-| `end_date_time`                                                                                      | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                 | :heavy_minus_sign:                                                                                   | Optional date-time which exclusively filters all authorizations created before this date-time.       |                                                                                                      |
-| `statuses`                                                                                           | List[[components.IssuingAuthorizationStatus](../../models/components/issuingauthorizationstatus.md)] | :heavy_minus_sign:                                                                                   | Optional, comma-separated statuses of the authorization to filter results.                           |                                                                                                      |
-| `retries`                                                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                     | :heavy_minus_sign:                                                                                   | Configuration to override the default retry behavior of the client.                                  |                                                                                                      |
+| Parameter                                                                                                   | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 | Example                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                                | *str*                                                                                                       | :heavy_check_mark:                                                                                          | The Moov business account for which cards have been issued.                                                 |                                                                                                             |
+| `skip`                                                                                                      | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`. | 60                                                                                                          |
+| `count`                                                                                                     | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | Maximum number of results to return per page. When omitted, the server defaults to `200`.                   | 20                                                                                                          |
+| `issued_card_id`                                                                                            | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | Optional ID of the issued card to filter results.                                                           |                                                                                                             |
+| `authorized_user_account_id`                                                                                | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | Optional identifier for the account of the card's authorized user.                                          |                                                                                                             |
+| `start_date_time`                                                                                           | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                        | :heavy_minus_sign:                                                                                          | Optional date-time which inclusively filters all authorizations created after this date-time.               |                                                                                                             |
+| `end_date_time`                                                                                             | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                        | :heavy_minus_sign:                                                                                          | Optional date-time which exclusively filters all authorizations created before this date-time.              |                                                                                                             |
+| `statuses`                                                                                                  | List[[components.IssuingAuthorizationStatus](../../models/components/issuingauthorizationstatus.md)]        | :heavy_minus_sign:                                                                                          | Optional, comma-separated statuses of the authorization to filter results.                                  |                                                                                                             |
+| `retries`                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                            | :heavy_minus_sign:                                                                                          | Configuration to override the default retry behavior of the client.                                         |                                                                                                             |
 
 ### Response
 
@@ -605,13 +829,13 @@ with Moov(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `account_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | The Moov business account for which cards have been issued.         |                                                                     |
-| `authorization_id`                                                  | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |                                                                     |
-| `skip`                                                              | *Optional[int]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 | 60                                                                  |
-| `count`                                                             | *Optional[int]*                                                     | :heavy_minus_sign:                                                  | Page size. When omitted, the server defaults to `200`.              | 20                                                                  |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |                                                                     |
+| Parameter                                                                                                   | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 | Example                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                                | *str*                                                                                                       | :heavy_check_mark:                                                                                          | The Moov business account for which cards have been issued.                                                 |                                                                                                             |
+| `authorization_id`                                                                                          | *str*                                                                                                       | :heavy_check_mark:                                                                                          | N/A                                                                                                         |                                                                                                             |
+| `skip`                                                                                                      | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`. | 60                                                                                                          |
+| `count`                                                                                                     | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | Maximum number of results to return per page. When omitted, the server defaults to `200`.                   | 20                                                                                                          |
+| `retries`                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                            | :heavy_minus_sign:                                                                                          | Configuration to override the default retry behavior of the client.                                         |                                                                                                             |
 
 ### Response
 
@@ -654,17 +878,17 @@ with Moov(
 
 ### Parameters
 
-| Parameter                                                                                         | Type                                                                                              | Required                                                                                          | Description                                                                                       | Example                                                                                           |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `account_id`                                                                                      | *str*                                                                                             | :heavy_check_mark:                                                                                | The Moov business account for which cards have been issued.                                       |                                                                                                   |
-| `skip`                                                                                            | *Optional[int]*                                                                                   | :heavy_minus_sign:                                                                                | N/A                                                                                               | 60                                                                                                |
-| `count`                                                                                           | *Optional[int]*                                                                                   | :heavy_minus_sign:                                                                                | Page size. When omitted, the server defaults to `200`.                                            | 20                                                                                                |
-| `issued_card_id`                                                                                  | *Optional[str]*                                                                                   | :heavy_minus_sign:                                                                                | Optional ID of the issued card to filter results.                                                 |                                                                                                   |
-| `authorized_user_account_id`                                                                      | *Optional[str]*                                                                                   | :heavy_minus_sign:                                                                                | Optional identifier for the account of the card's authorized user.                                |                                                                                                   |
-| `merchant_name`                                                                                   | *Optional[str]*                                                                                   | :heavy_minus_sign:                                                                                | Optional case-insensitive substring match on the merchant name to filter results.                 |                                                                                                   |
-| `start_date_time`                                                                                 | [date](https://docs.python.org/3/library/datetime.html#date-objects)                              | :heavy_minus_sign:                                                                                | Optional date-time which inclusively filters all card transactions created after this date-time.  |                                                                                                   |
-| `end_date_time`                                                                                   | [date](https://docs.python.org/3/library/datetime.html#date-objects)                              | :heavy_minus_sign:                                                                                | Optional date-time which exclusively filters all card transactions created before this date-time. |                                                                                                   |
-| `retries`                                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                  | :heavy_minus_sign:                                                                                | Configuration to override the default retry behavior of the client.                               |                                                                                                   |
+| Parameter                                                                                                   | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 | Example                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `account_id`                                                                                                | *str*                                                                                                       | :heavy_check_mark:                                                                                          | The Moov business account for which cards have been issued.                                                 |                                                                                                             |
+| `skip`                                                                                                      | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`. | 60                                                                                                          |
+| `count`                                                                                                     | *Optional[int]*                                                                                             | :heavy_minus_sign:                                                                                          | Maximum number of results to return per page. When omitted, the server defaults to `200`.                   | 20                                                                                                          |
+| `issued_card_id`                                                                                            | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | Optional ID of the issued card to filter results.                                                           |                                                                                                             |
+| `authorized_user_account_id`                                                                                | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | Optional identifier for the account of the card's authorized user.                                          |                                                                                                             |
+| `merchant_name`                                                                                             | *Optional[str]*                                                                                             | :heavy_minus_sign:                                                                                          | Optional case-insensitive substring match on the merchant name to filter results.                           |                                                                                                             |
+| `start_date_time`                                                                                           | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                        | :heavy_minus_sign:                                                                                          | Optional date-time which inclusively filters all card transactions created after this date-time.            |                                                                                                             |
+| `end_date_time`                                                                                             | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                        | :heavy_minus_sign:                                                                                          | Optional date-time which exclusively filters all card transactions created before this date-time.           |                                                                                                             |
+| `retries`                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                            | :heavy_minus_sign:                                                                                          | Configuration to override the default retry behavior of the client.                                         |                                                                                                             |
 
 ### Response
 

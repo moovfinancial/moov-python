@@ -53,7 +53,7 @@ class Representatives(BaseSDK):
         :param email:
         :param address:
         :param birth_date:
-        :param government_id:
+        :param government_id: A government ID, such as an SSN or ITIN.
         :param responsibilities: Describes the job responsibilities of a business representative.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -210,7 +210,7 @@ class Representatives(BaseSDK):
         :param email:
         :param address:
         :param birth_date:
-        :param government_id:
+        :param government_id: A government ID, such as an SSN or ITIN.
         :param responsibilities: Describes the job responsibilities of a business representative.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

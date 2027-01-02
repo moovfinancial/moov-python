@@ -43,8 +43,8 @@ class WalletTransactions(BaseSDK):
 
         :param account_id:
         :param wallet_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param transaction_type: Optional parameter to filter by transaction type.
         :param transaction_types: Optional, comma-separated parameter to filter by transaction types.
         :param source_type: Optional parameter to filter by source type (i.e. transfer, dispute, issuing-transaction).
@@ -190,8 +190,8 @@ class WalletTransactions(BaseSDK):
 
         :param account_id:
         :param wallet_id:
-        :param skip:
-        :param count: Page size. When omitted, the server defaults to `200`.
+        :param skip: The number of entries to skip when paginating a large result set. When omitted, the server defaults to `0`.
+        :param count: Maximum number of results to return per page. When omitted, the server defaults to `200`.
         :param transaction_type: Optional parameter to filter by transaction type.
         :param transaction_types: Optional, comma-separated parameter to filter by transaction types.
         :param source_type: Optional parameter to filter by source type (i.e. transfer, dispute, issuing-transaction).

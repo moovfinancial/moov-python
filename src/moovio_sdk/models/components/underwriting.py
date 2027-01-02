@@ -37,19 +37,31 @@ class UnderwritingTypedDict(TypedDict):
     r"""Describes underwriting values (in USD) used for card payment acceptance."""
 
     average_transaction_size: NotRequired[int]
+    r"""The average transaction amount, in whole US dollars."""
     max_transaction_size: NotRequired[int]
+    r"""The largest single transaction amount, in whole US dollars."""
     average_monthly_transaction_volume: NotRequired[int]
+    r"""The average total transaction volume per month, in whole US dollars."""
     status: NotRequired[UnderwritingStatus]
     volume_by_customer_type: NotRequired[VolumeByCustomerTypeTypedDict]
+    r"""The percentage of transactions by customer type. Should total 100."""
     card_volume_distribution: NotRequired[CardVolumeDistributionTypedDict]
+    r"""Describes the distribution of card transactions by payment type. Should total 100."""
     fulfillment: NotRequired[FulfillmentDetailsTypedDict]
+    r"""Details about how the business fulfills orders."""
     geographic_reach: NotRequired[GeographicReach]
+    r"""Where the business's customers are located."""
     business_presence: NotRequired[BusinessPresence]
+    r"""How the business operates and interacts with its customers."""
     pending_litigation: NotRequired[PendingLitigation]
     volume_share_by_customer_type: NotRequired[VolumeShareByCustomerTypeTypedDict]
+    r"""The percentage of transactions by customer type. The percentages should total 100."""
     collect_funds: NotRequired[CollectFundsTypedDict]
+    r"""Underwriting data for the collect-funds capabilities, grouped by payment method."""
     money_transfer: NotRequired[MoneyTransferTypedDict]
+    r"""Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card` capabilities."""
     send_funds: NotRequired[SendFundsTypedDict]
+    r"""Underwriting data for the send-funds capabilities, grouped by payment method."""
     card_issuing: NotRequired[CardIssuingTypedDict]
     r"""Underwriting data for the `card-issuing` capability.
 
@@ -63,14 +75,17 @@ class Underwriting(BaseModel):
     average_transaction_size: Annotated[
         Optional[int], pydantic.Field(alias="averageTransactionSize")
     ] = None
+    r"""The average transaction amount, in whole US dollars."""
 
     max_transaction_size: Annotated[
         Optional[int], pydantic.Field(alias="maxTransactionSize")
     ] = None
+    r"""The largest single transaction amount, in whole US dollars."""
 
     average_monthly_transaction_volume: Annotated[
         Optional[int], pydantic.Field(alias="averageMonthlyTransactionVolume")
     ] = None
+    r"""The average total transaction volume per month, in whole US dollars."""
 
     status: Annotated[
         Optional[UnderwritingStatus],
@@ -82,20 +97,25 @@ class Underwriting(BaseModel):
     volume_by_customer_type: Annotated[
         Optional[VolumeByCustomerType], pydantic.Field(alias="volumeByCustomerType")
     ] = None
+    r"""The percentage of transactions by customer type. Should total 100."""
 
     card_volume_distribution: Annotated[
         Optional[CardVolumeDistribution], pydantic.Field(alias="cardVolumeDistribution")
     ] = None
+    r"""Describes the distribution of card transactions by payment type. Should total 100."""
 
     fulfillment: Optional[FulfillmentDetails] = None
+    r"""Details about how the business fulfills orders."""
 
     geographic_reach: Annotated[
         Optional[GeographicReach], pydantic.Field(alias="geographicReach")
     ] = None
+    r"""Where the business's customers are located."""
 
     business_presence: Annotated[
         Optional[BusinessPresence], pydantic.Field(alias="businessPresence")
     ] = None
+    r"""How the business operates and interacts with its customers."""
 
     pending_litigation: Annotated[
         Optional[PendingLitigation], pydantic.Field(alias="pendingLitigation")
@@ -105,16 +125,20 @@ class Underwriting(BaseModel):
         Optional[VolumeShareByCustomerType],
         pydantic.Field(alias="volumeShareByCustomerType"),
     ] = None
+    r"""The percentage of transactions by customer type. The percentages should total 100."""
 
     collect_funds: Annotated[
         Optional[CollectFunds], pydantic.Field(alias="collectFunds")
     ] = None
+    r"""Underwriting data for the collect-funds capabilities, grouped by payment method."""
 
     money_transfer: Annotated[
         Optional[MoneyTransfer], pydantic.Field(alias="moneyTransfer")
     ] = None
+    r"""Underwriting details for the `money-transfer.push-to-card` and `money-transfer.pull-from-card` capabilities."""
 
     send_funds: Annotated[Optional[SendFunds], pydantic.Field(alias="sendFunds")] = None
+    r"""Underwriting data for the send-funds capabilities, grouped by payment method."""
 
     card_issuing: Annotated[
         Optional[CardIssuing], pydantic.Field(alias="cardIssuing")

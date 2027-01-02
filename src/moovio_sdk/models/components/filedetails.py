@@ -24,15 +24,18 @@ class FileDetailsTypedDict(TypedDict):
     file_id: str
     file_name: str
     account_id: str
+    r"""The ID of the account the file belongs to."""
     file_purpose: FilePurpose
     r"""The purpose of the file being uploaded."""
     file_status: FileStatus
-    r"""The file's status."""
     metadata: str
+    r"""Additional metadata stored with the file, as a JSON-encoded string."""
     file_size_bytes: int
+    r"""The size of the file in bytes."""
     created_on: datetime
     updated_on: datetime
     decision_reason: NotRequired[str]
+    r"""The reason for the review decision on the file, such as why it was rejected."""
 
 
 class FileDetails(BaseModel):
@@ -43,16 +46,18 @@ class FileDetails(BaseModel):
     file_name: Annotated[str, pydantic.Field(alias="fileName")]
 
     account_id: Annotated[str, pydantic.Field(alias="accountID")]
+    r"""The ID of the account the file belongs to."""
 
     file_purpose: Annotated[FilePurpose, pydantic.Field(alias="filePurpose")]
     r"""The purpose of the file being uploaded."""
 
     file_status: Annotated[FileStatus, pydantic.Field(alias="fileStatus")]
-    r"""The file's status."""
 
     metadata: str
+    r"""Additional metadata stored with the file, as a JSON-encoded string."""
 
     file_size_bytes: Annotated[int, pydantic.Field(alias="fileSizeBytes")]
+    r"""The size of the file in bytes."""
 
     created_on: Annotated[datetime, pydantic.Field(alias="createdOn")]
 
@@ -61,6 +66,7 @@ class FileDetails(BaseModel):
     decision_reason: Annotated[
         Optional[str], pydantic.Field(alias="decisionReason")
     ] = None
+    r"""The reason for the review decision on the file, such as why it was rejected."""
 
     @field_serializer("file_purpose")
     def serialize_file_purpose(self, value):
